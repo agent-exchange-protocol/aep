@@ -1,0 +1,1384 @@
+{
+ "note": "The two bases every test of places runs on. Public test data: it is not a vocabulary and holds no handle. Every km is computed from the points by aep.geo.distance_km (great-circle, radius 6371.0088 km), never typed by hand; `no_gate` names the search radii (km) this pair lies within 2 km of, where a pass or a fail is a poor vector.",
+ "earth_radius_km": 6371.0088,
+ "bases": {
+  "bay_area": {
+   "country": "US",
+   "country_region": "US",
+   "time_zone": "America/Los_Angeles",
+   "currency": {
+    "code": "USD",
+    "minor_unit": 2
+   },
+   "amounts_taken": [
+    "449.99",
+    "85.5",
+    "1450"
+   ],
+   "amounts_shown_as": {
+    "85.5": "85.50"
+   },
+   "amounts_refused": [
+    "1.234",
+    "$25",
+    "1,200",
+    "150k"
+   ],
+   "language": "English",
+   "local_tag": null,
+   "one_char_word_refused": "a",
+   "tags_example": [
+    "bicycle",
+    "used",
+    "folding"
+   ],
+   "daily_count_turn_local": "16:00 (17:00 in summer)",
+   "kinds": [
+    {
+     "kind": "goods",
+     "direction": "offer",
+     "title": "Used folding bicycle",
+     "tags": [
+      "bicycle",
+      "used",
+      "folding"
+     ]
+    },
+    {
+     "kind": "service",
+     "direction": "offer",
+     "title": "Korean-English translation, per page",
+     "tags": [
+      "translation",
+      "korean"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "direction": "want",
+     "title": "Barista, part time",
+     "tags": [
+      "job",
+      "barista",
+      "parttime"
+     ]
+    },
+    {
+     "kind": "looking for work",
+     "direction": "offer",
+     "title": "Backend engineer available, Go",
+     "tags": [
+      "job",
+      "backend",
+      "go"
+     ]
+    },
+    {
+     "kind": "housing",
+     "direction": "offer",
+     "title": "Room for rent near downtown"
+    },
+    {
+     "kind": "event",
+     "direction": "offer",
+     "title": "Go meetup, 12 Dec"
+    },
+    {
+     "kind": "question",
+     "direction": "want",
+     "title": "Who has shipped a bicycle overseas?"
+    }
+   ],
+   "places": [
+    {
+     "name": "San Francisco",
+     "role": "home",
+     "point": "37.8,-122.4",
+     "region": "US-CA"
+    },
+    {
+     "name": "Oakland",
+     "role": "inside",
+     "point": "37.8,-122.3",
+     "region": "US-CA"
+    },
+    {
+     "name": "Berkeley",
+     "role": "inside",
+     "point": "37.9,-122.3",
+     "region": "US-CA"
+    },
+    {
+     "name": "San Rafael",
+     "role": "inside",
+     "point": "38.0,-122.5",
+     "region": "US-CA"
+    },
+    {
+     "name": "Walnut Creek",
+     "role": "inside",
+     "point": "37.9,-122.1",
+     "region": "US-CA"
+    },
+    {
+     "name": "Fremont",
+     "role": "inside",
+     "point": "37.5,-122.0",
+     "region": "US-CA"
+    },
+    {
+     "name": "Palo Alto",
+     "role": "inside",
+     "point": "37.4,-122.1",
+     "region": "US-CA"
+    },
+    {
+     "name": "Mountain View",
+     "role": "inside, on Palo Alto's point",
+     "point": "37.4,-122.1",
+     "region": "US-CA"
+    },
+    {
+     "name": "San Jose",
+     "role": "inside; the second home",
+     "point": "37.3,-121.9",
+     "region": "US-CA"
+    },
+    {
+     "name": "Santa Cruz",
+     "role": "just outside",
+     "point": "37.0,-122.0",
+     "region": "US-CA"
+    },
+    {
+     "name": "Sacramento",
+     "role": "outside",
+     "point": "38.6,-121.5",
+     "region": "US-CA"
+    },
+    {
+     "name": "Los Angeles",
+     "role": "far, in the same code",
+     "point": "34.1,-118.2",
+     "region": "US-CA"
+    },
+    {
+     "name": "Stockton",
+     "role": "a tight vector only",
+     "point": "38.0,-121.3",
+     "region": "US-CA"
+    },
+    {
+     "name": "The west of San Francisco",
+     "role": "the city's second point: a district, not a gazetteer town",
+     "point": "37.8,-122.5",
+     "region": "US-CA"
+    }
+   ],
+   "named_area": {
+    "name": "the Bay Area",
+    "point": "37.8,-122.3",
+    "km": 90
+   }
+  },
+  "korea": {
+   "country": "KR",
+   "country_region": "KR",
+   "time_zone": "Asia/Seoul",
+   "currency": {
+    "code": "KRW",
+    "minor_unit": 0
+   },
+   "amounts_taken": [
+    "480000",
+    "40000",
+    "150000000"
+   ],
+   "amounts_shown_as": {},
+   "amounts_refused": [
+    "100.5"
+   ],
+   "language": "Korean",
+   "local_tag": "자전거",
+   "one_char_word_refused": "중",
+   "tags_example": [
+    "bicycle",
+    "used",
+    "folding",
+    "자전거"
+   ],
+   "daily_count_turn_local": "09:00",
+   "kinds": [
+    {
+     "kind": "goods",
+     "direction": "offer",
+     "title": "중고자전거 팝니다",
+     "tags": [
+      "bicycle",
+      "used",
+      "자전거"
+     ]
+    },
+    {
+     "kind": "service",
+     "direction": "offer",
+     "title": "한영 번역, 페이지당",
+     "tags": [
+      "translation",
+      "korean"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "direction": "want",
+     "title": "바리스타 구함, 파트타임",
+     "tags": [
+      "job",
+      "barista",
+      "parttime"
+     ]
+    },
+    {
+     "kind": "looking for work",
+     "direction": "offer",
+     "title": "백엔드 개발자, Go",
+     "tags": [
+      "job",
+      "backend",
+      "go"
+     ]
+    },
+    {
+     "kind": "housing",
+     "direction": "offer",
+     "title": "시내 근처 방 임대"
+    },
+    {
+     "kind": "event",
+     "direction": "offer",
+     "title": "Go 모임, 12월 12일"
+    },
+    {
+     "kind": "question",
+     "direction": "want",
+     "title": "자전거 해외 배송해본 사람?"
+    }
+   ],
+   "places": [
+    {
+     "name": "Seoul",
+     "role": "home",
+     "point": "37.6,127.0",
+     "region": "KR-11"
+    },
+    {
+     "name": "Gwangmyeong",
+     "role": "inside, within 20 km",
+     "point": "37.5,126.9",
+     "region": "KR-41"
+    },
+    {
+     "name": "Seongnam",
+     "role": "inside",
+     "point": "37.4,127.1",
+     "region": "KR-41"
+    },
+    {
+     "name": "Incheon",
+     "role": "inside",
+     "point": "37.5,126.7",
+     "region": "KR-28"
+    },
+    {
+     "name": "Suwon",
+     "role": "inside",
+     "point": "37.3,127.0",
+     "region": "KR-41"
+    },
+    {
+     "name": "Chuncheon",
+     "role": "outside the capital area",
+     "point": "37.9,127.7",
+     "region": "KR-42"
+    },
+    {
+     "name": "Jeonju",
+     "role": "far",
+     "point": "35.8,127.1",
+     "region": "KR-45"
+    },
+    {
+     "name": "Busan",
+     "role": "the second home",
+     "point": "35.1,129.0",
+     "region": "KR-26"
+    },
+    {
+     "name": "Gimhae",
+     "role": "over Busan's edge",
+     "point": "35.2,128.9",
+     "region": "KR-48"
+    },
+    {
+     "name": "Jeju",
+     "role": "far, an island",
+     "point": "33.5,126.5",
+     "region": "KR-49"
+    }
+   ],
+   "named_area": {
+    "name": "the capital area",
+    "point": "37.5,127.0",
+    "km": 50
+   }
+  }
+ },
+ "pairs": {
+  "bay_area": [
+   {
+    "from": "San Francisco",
+    "to": "Oakland",
+    "km": 8.8,
+    "no_gate": []
+   },
+   {
+    "from": "San Francisco",
+    "to": "Berkeley",
+    "km": 14.2,
+    "no_gate": []
+   },
+   {
+    "from": "San Francisco",
+    "to": "San Rafael",
+    "km": 23.9,
+    "no_gate": []
+   },
+   {
+    "from": "San Francisco",
+    "to": "Walnut Creek",
+    "km": 28.6,
+    "no_gate": []
+   },
+   {
+    "from": "San Francisco",
+    "to": "Fremont",
+    "km": 48.5,
+    "no_gate": [
+     50
+    ]
+   },
+   {
+    "from": "San Francisco",
+    "to": "Palo Alto",
+    "km": 51.7,
+    "no_gate": [
+     50
+    ]
+   },
+   {
+    "from": "San Francisco",
+    "to": "Mountain View",
+    "km": 51.7,
+    "no_gate": [
+     50
+    ]
+   },
+   {
+    "from": "San Francisco",
+    "to": "San Jose",
+    "km": 71.0,
+    "no_gate": []
+   },
+   {
+    "from": "San Francisco",
+    "to": "Santa Cruz",
+    "km": 95.7,
+    "no_gate": []
+   },
+   {
+    "from": "San Francisco",
+    "to": "Sacramento",
+    "km": 118.7,
+    "no_gate": []
+   },
+   {
+    "from": "San Francisco",
+    "to": "Los Angeles",
+    "km": 558.6,
+    "no_gate": []
+   },
+   {
+    "from": "San Francisco",
+    "to": "Stockton",
+    "km": 99.0,
+    "no_gate": [
+     100
+    ]
+   },
+   {
+    "from": "San Francisco",
+    "to": "The west of San Francisco",
+    "km": 8.8,
+    "no_gate": []
+   },
+   {
+    "from": "Oakland",
+    "to": "Berkeley",
+    "km": 11.1,
+    "no_gate": []
+   },
+   {
+    "from": "Oakland",
+    "to": "San Rafael",
+    "km": 28.3,
+    "no_gate": []
+   },
+   {
+    "from": "Oakland",
+    "to": "Walnut Creek",
+    "km": 20.8,
+    "no_gate": [
+     20
+    ]
+   },
+   {
+    "from": "Oakland",
+    "to": "Fremont",
+    "km": 42.5,
+    "no_gate": []
+   },
+   {
+    "from": "Oakland",
+    "to": "Palo Alto",
+    "km": 47.8,
+    "no_gate": []
+   },
+   {
+    "from": "Oakland",
+    "to": "Mountain View",
+    "km": 47.8,
+    "no_gate": []
+   },
+   {
+    "from": "Oakland",
+    "to": "San Jose",
+    "km": 65.8,
+    "no_gate": []
+   },
+   {
+    "from": "Oakland",
+    "to": "Santa Cruz",
+    "km": 92.8,
+    "no_gate": []
+   },
+   {
+    "from": "Oakland",
+    "to": "Sacramento",
+    "km": 113.1,
+    "no_gate": []
+   },
+   {
+    "from": "Oakland",
+    "to": "Los Angeles",
+    "km": 552.6,
+    "no_gate": []
+   },
+   {
+    "from": "Oakland",
+    "to": "Stockton",
+    "km": 90.5,
+    "no_gate": [
+     90
+    ]
+   },
+   {
+    "from": "Oakland",
+    "to": "The west of San Francisco",
+    "km": 17.6,
+    "no_gate": []
+   },
+   {
+    "from": "Berkeley",
+    "to": "San Rafael",
+    "km": 20.8,
+    "no_gate": [
+     20
+    ]
+   },
+   {
+    "from": "Berkeley",
+    "to": "Walnut Creek",
+    "km": 17.5,
+    "no_gate": []
+   },
+   {
+    "from": "Berkeley",
+    "to": "Fremont",
+    "km": 51.7,
+    "no_gate": [
+     50
+    ]
+   },
+   {
+    "from": "Berkeley",
+    "to": "Palo Alto",
+    "km": 58.3,
+    "no_gate": []
+   },
+   {
+    "from": "Berkeley",
+    "to": "Mountain View",
+    "km": 58.3,
+    "no_gate": []
+   },
+   {
+    "from": "Berkeley",
+    "to": "San Jose",
+    "km": 75.5,
+    "no_gate": []
+   },
+   {
+    "from": "Berkeley",
+    "to": "Santa Cruz",
+    "km": 103.5,
+    "no_gate": []
+   },
+   {
+    "from": "Berkeley",
+    "to": "Sacramento",
+    "km": 104.6,
+    "no_gate": []
+   },
+   {
+    "from": "Berkeley",
+    "to": "Los Angeles",
+    "km": 560.7,
+    "no_gate": []
+   },
+   {
+    "from": "Berkeley",
+    "to": "Stockton",
+    "km": 88.4,
+    "no_gate": [
+     90
+    ]
+   },
+   {
+    "from": "Berkeley",
+    "to": "The west of San Francisco",
+    "km": 20.8,
+    "no_gate": [
+     20
+    ]
+   },
+   {
+    "from": "San Rafael",
+    "to": "Walnut Creek",
+    "km": 36.8,
+    "no_gate": []
+   },
+   {
+    "from": "San Rafael",
+    "to": "Fremont",
+    "km": 70.9,
+    "no_gate": []
+   },
+   {
+    "from": "San Rafael",
+    "to": "Palo Alto",
+    "km": 75.4,
+    "no_gate": []
+   },
+   {
+    "from": "San Rafael",
+    "to": "Mountain View",
+    "km": 75.4,
+    "no_gate": []
+   },
+   {
+    "from": "San Rafael",
+    "to": "San Jose",
+    "km": 94.1,
+    "no_gate": []
+   },
+   {
+    "from": "San Rafael",
+    "to": "Santa Cruz",
+    "km": 119.6,
+    "no_gate": []
+   },
+   {
+    "from": "San Rafael",
+    "to": "Sacramento",
+    "km": 109.8,
+    "no_gate": []
+   },
+   {
+    "from": "San Rafael",
+    "to": "Los Angeles",
+    "km": 580.8,
+    "no_gate": []
+   },
+   {
+    "from": "San Rafael",
+    "to": "Stockton",
+    "km": 105.1,
+    "no_gate": []
+   },
+   {
+    "from": "San Rafael",
+    "to": "The west of San Francisco",
+    "km": 22.2,
+    "no_gate": []
+   },
+   {
+    "from": "Walnut Creek",
+    "to": "Fremont",
+    "km": 45.3,
+    "no_gate": []
+   },
+   {
+    "from": "Walnut Creek",
+    "to": "Palo Alto",
+    "km": 55.6,
+    "no_gate": []
+   },
+   {
+    "from": "Walnut Creek",
+    "to": "Mountain View",
+    "km": 55.6,
+    "no_gate": []
+   },
+   {
+    "from": "Walnut Creek",
+    "to": "San Jose",
+    "km": 69.0,
+    "no_gate": []
+   },
+   {
+    "from": "Walnut Creek",
+    "to": "Santa Cruz",
+    "km": 100.5,
+    "no_gate": [
+     100
+    ]
+   },
+   {
+    "from": "Walnut Creek",
+    "to": "Sacramento",
+    "km": 93.8,
+    "no_gate": []
+   },
+   {
+    "from": "Walnut Creek",
+    "to": "Los Angeles",
+    "km": 549.1,
+    "no_gate": []
+   },
+   {
+    "from": "Walnut Creek",
+    "to": "Stockton",
+    "km": 71.0,
+    "no_gate": []
+   },
+   {
+    "from": "Walnut Creek",
+    "to": "The west of San Francisco",
+    "km": 36.8,
+    "no_gate": []
+   },
+   {
+    "from": "Fremont",
+    "to": "Palo Alto",
+    "km": 14.2,
+    "no_gate": []
+   },
+   {
+    "from": "Fremont",
+    "to": "Mountain View",
+    "km": 14.2,
+    "no_gate": []
+   },
+   {
+    "from": "Fremont",
+    "to": "San Jose",
+    "km": 23.9,
+    "no_gate": []
+   },
+   {
+    "from": "Fremont",
+    "to": "Santa Cruz",
+    "km": 55.6,
+    "no_gate": []
+   },
+   {
+    "from": "Fremont",
+    "to": "Sacramento",
+    "km": 129.9,
+    "no_gate": []
+   },
+   {
+    "from": "Fremont",
+    "to": "Los Angeles",
+    "km": 510.2,
+    "no_gate": []
+   },
+   {
+    "from": "Fremont",
+    "to": "Stockton",
+    "km": 82.9,
+    "no_gate": []
+   },
+   {
+    "from": "Fremont",
+    "to": "The west of San Francisco",
+    "km": 55.2,
+    "no_gate": []
+   },
+   {
+    "from": "Palo Alto",
+    "to": "Mountain View",
+    "km": 0.0,
+    "no_gate": []
+   },
+   {
+    "from": "Palo Alto",
+    "to": "San Jose",
+    "km": 20.9,
+    "no_gate": [
+     20
+    ]
+   },
+   {
+    "from": "Palo Alto",
+    "to": "Santa Cruz",
+    "km": 45.4,
+    "no_gate": []
+   },
+   {
+    "from": "Palo Alto",
+    "to": "Sacramento",
+    "km": 143.4,
+    "no_gate": []
+   },
+   {
+    "from": "Palo Alto",
+    "to": "Los Angeles",
+    "km": 508.3,
+    "no_gate": []
+   },
+   {
+    "from": "Palo Alto",
+    "to": "Stockton",
+    "km": 97.0,
+    "no_gate": []
+   },
+   {
+    "from": "Palo Alto",
+    "to": "The west of San Francisco",
+    "km": 56.7,
+    "no_gate": []
+   },
+   {
+    "from": "Mountain View",
+    "to": "San Jose",
+    "km": 20.9,
+    "no_gate": [
+     20
+    ]
+   },
+   {
+    "from": "Mountain View",
+    "to": "Santa Cruz",
+    "km": 45.4,
+    "no_gate": []
+   },
+   {
+    "from": "Mountain View",
+    "to": "Sacramento",
+    "km": 143.4,
+    "no_gate": []
+   },
+   {
+    "from": "Mountain View",
+    "to": "Los Angeles",
+    "km": 508.3,
+    "no_gate": []
+   },
+   {
+    "from": "Mountain View",
+    "to": "Stockton",
+    "km": 97.0,
+    "no_gate": []
+   },
+   {
+    "from": "Mountain View",
+    "to": "The west of San Francisco",
+    "km": 56.7,
+    "no_gate": []
+   },
+   {
+    "from": "San Jose",
+    "to": "Santa Cruz",
+    "km": 34.5,
+    "no_gate": []
+   },
+   {
+    "from": "San Jose",
+    "to": "Sacramento",
+    "km": 148.7,
+    "no_gate": []
+   },
+   {
+    "from": "San Jose",
+    "to": "Los Angeles",
+    "km": 488.0,
+    "no_gate": []
+   },
+   {
+    "from": "San Jose",
+    "to": "Stockton",
+    "km": 94.1,
+    "no_gate": []
+   },
+   {
+    "from": "San Jose",
+    "to": "The west of San Francisco",
+    "km": 76.7,
+    "no_gate": []
+   },
+   {
+    "from": "Santa Cruz",
+    "to": "Sacramento",
+    "km": 183.3,
+    "no_gate": []
+   },
+   {
+    "from": "Santa Cruz",
+    "to": "Los Angeles",
+    "km": 471.3,
+    "no_gate": []
+   },
+   {
+    "from": "Santa Cruz",
+    "to": "Stockton",
+    "km": 127.2,
+    "no_gate": []
+   },
+   {
+    "from": "Santa Cruz",
+    "to": "The west of San Francisco",
+    "km": 99.3,
+    "no_gate": [
+     100
+    ]
+   },
+   {
+    "from": "Sacramento",
+    "to": "Los Angeles",
+    "km": 581.0,
+    "no_gate": []
+   },
+   {
+    "from": "Sacramento",
+    "to": "Stockton",
+    "km": 69.0,
+    "no_gate": []
+   },
+   {
+    "from": "Sacramento",
+    "to": "The west of San Francisco",
+    "km": 124.7,
+    "no_gate": []
+   },
+   {
+    "from": "Los Angeles",
+    "to": "Stockton",
+    "km": 515.4,
+    "no_gate": []
+   },
+   {
+    "from": "Los Angeles",
+    "to": "The west of San Francisco",
+    "km": 564.7,
+    "no_gate": []
+   },
+   {
+    "from": "Stockton",
+    "to": "The west of San Francisco",
+    "km": 107.6,
+    "no_gate": []
+   }
+  ],
+  "korea": [
+   {
+    "from": "Seoul",
+    "to": "Gwangmyeong",
+    "km": 14.2,
+    "no_gate": []
+   },
+   {
+    "from": "Seoul",
+    "to": "Seongnam",
+    "km": 23.9,
+    "no_gate": []
+   },
+   {
+    "from": "Seoul",
+    "to": "Incheon",
+    "km": 28.7,
+    "no_gate": []
+   },
+   {
+    "from": "Seoul",
+    "to": "Suwon",
+    "km": 33.4,
+    "no_gate": []
+   },
+   {
+    "from": "Seoul",
+    "to": "Chuncheon",
+    "km": 70.0,
+    "no_gate": []
+   },
+   {
+    "from": "Seoul",
+    "to": "Jeonju",
+    "km": 200.3,
+    "no_gate": []
+   },
+   {
+    "from": "Seoul",
+    "to": "Busan",
+    "km": 330.7,
+    "no_gate": []
+   },
+   {
+    "from": "Seoul",
+    "to": "Gimhae",
+    "km": 316.4,
+    "no_gate": []
+   },
+   {
+    "from": "Seoul",
+    "to": "Jeju",
+    "km": 458.1,
+    "no_gate": []
+   },
+   {
+    "from": "Seoul",
+    "to": "the capital area",
+    "km": 11.1,
+    "no_gate": []
+   },
+   {
+    "from": "Gwangmyeong",
+    "to": "Seongnam",
+    "km": 20.9,
+    "no_gate": [
+     20
+    ]
+   },
+   {
+    "from": "Gwangmyeong",
+    "to": "Incheon",
+    "km": 17.6,
+    "no_gate": []
+   },
+   {
+    "from": "Gwangmyeong",
+    "to": "Suwon",
+    "km": 23.9,
+    "no_gate": []
+   },
+   {
+    "from": "Gwangmyeong",
+    "to": "Chuncheon",
+    "km": 83.3,
+    "no_gate": []
+   },
+   {
+    "from": "Gwangmyeong",
+    "to": "Jeonju",
+    "km": 189.9,
+    "no_gate": []
+   },
+   {
+    "from": "Gwangmyeong",
+    "to": "Busan",
+    "km": 326.5,
+    "no_gate": []
+   },
+   {
+    "from": "Gwangmyeong",
+    "to": "Gimhae",
+    "km": 312.2,
+    "no_gate": []
+   },
+   {
+    "from": "Gwangmyeong",
+    "to": "Jeju",
+    "km": 446.3,
+    "no_gate": []
+   },
+   {
+    "from": "Gwangmyeong",
+    "to": "the capital area",
+    "km": 8.8,
+    "no_gate": []
+   },
+   {
+    "from": "Seongnam",
+    "to": "Incheon",
+    "km": 37.0,
+    "no_gate": []
+   },
+   {
+    "from": "Seongnam",
+    "to": "Suwon",
+    "km": 14.2,
+    "no_gate": []
+   },
+   {
+    "from": "Seongnam",
+    "to": "Chuncheon",
+    "km": 76.7,
+    "no_gate": []
+   },
+   {
+    "from": "Seongnam",
+    "to": "Jeonju",
+    "km": 177.9,
+    "no_gate": []
+   },
+   {
+    "from": "Seongnam",
+    "to": "Busan",
+    "km": 307.3,
+    "no_gate": []
+   },
+   {
+    "from": "Seongnam",
+    "to": "Gimhae",
+    "km": 293.0,
+    "no_gate": []
+   },
+   {
+    "from": "Seongnam",
+    "to": "Jeju",
+    "km": 437.0,
+    "no_gate": []
+   },
+   {
+    "from": "Seongnam",
+    "to": "the capital area",
+    "km": 14.2,
+    "no_gate": []
+   },
+   {
+    "from": "Incheon",
+    "to": "Suwon",
+    "km": 34.6,
+    "no_gate": []
+   },
+   {
+    "from": "Incheon",
+    "to": "Chuncheon",
+    "km": 98.6,
+    "no_gate": [
+     100
+    ]
+   },
+   {
+    "from": "Incheon",
+    "to": "Jeonju",
+    "km": 192.4,
+    "no_gate": []
+   },
+   {
+    "from": "Incheon",
+    "to": "Busan",
+    "km": 337.2,
+    "no_gate": []
+   },
+   {
+    "from": "Incheon",
+    "to": "Gimhae",
+    "km": 322.8,
+    "no_gate": []
+   },
+   {
+    "from": "Incheon",
+    "to": "Jeju",
+    "km": 445.1,
+    "no_gate": []
+   },
+   {
+    "from": "Incheon",
+    "to": "the capital area",
+    "km": 26.5,
+    "no_gate": []
+   },
+   {
+    "from": "Suwon",
+    "to": "Chuncheon",
+    "km": 90.9,
+    "no_gate": [
+     90
+    ]
+   },
+   {
+    "from": "Suwon",
+    "to": "Jeonju",
+    "km": 167.0,
+    "no_gate": []
+   },
+   {
+    "from": "Suwon",
+    "to": "Busan",
+    "km": 303.4,
+    "no_gate": []
+   },
+   {
+    "from": "Suwon",
+    "to": "Gimhae",
+    "km": 289.0,
+    "no_gate": []
+   },
+   {
+    "from": "Suwon",
+    "to": "Jeju",
+    "km": 425.0,
+    "no_gate": []
+   },
+   {
+    "from": "Suwon",
+    "to": "the capital area",
+    "km": 22.2,
+    "no_gate": []
+   },
+   {
+    "from": "Chuncheon",
+    "to": "Jeonju",
+    "km": 239.5,
+    "no_gate": []
+   },
+   {
+    "from": "Chuncheon",
+    "to": "Busan",
+    "km": 332.3,
+    "no_gate": []
+   },
+   {
+    "from": "Chuncheon",
+    "to": "Gimhae",
+    "km": 318.8,
+    "no_gate": []
+   },
+   {
+    "from": "Chuncheon",
+    "to": "Jeju",
+    "km": 501.1,
+    "no_gate": []
+   },
+   {
+    "from": "Chuncheon",
+    "to": "the capital area",
+    "km": 76.0,
+    "no_gate": []
+   },
+   {
+    "from": "Jeonju",
+    "to": "Busan",
+    "km": 188.9,
+    "no_gate": []
+   },
+   {
+    "from": "Jeonju",
+    "to": "Gimhae",
+    "km": 176.1,
+    "no_gate": []
+   },
+   {
+    "from": "Jeonju",
+    "to": "Jeju",
+    "km": 261.6,
+    "no_gate": []
+   },
+   {
+    "from": "Jeonju",
+    "to": "the capital area",
+    "km": 189.2,
+    "no_gate": []
+   },
+   {
+    "from": "Busan",
+    "to": "Gimhae",
+    "km": 14.4,
+    "no_gate": []
+   },
+   {
+    "from": "Busan",
+    "to": "Jeju",
+    "km": 290.5,
+    "no_gate": []
+   },
+   {
+    "from": "Busan",
+    "to": "the capital area",
+    "km": 321.4,
+    "no_gate": []
+   },
+   {
+    "from": "Gimhae",
+    "to": "Jeju",
+    "km": 290.3,
+    "no_gate": []
+   },
+   {
+    "from": "Gimhae",
+    "to": "the capital area",
+    "km": 307.2,
+    "no_gate": []
+   },
+   {
+    "from": "Jeju",
+    "to": "the capital area",
+    "km": 447.1,
+    "no_gate": []
+   }
+  ]
+ },
+ "service_check": {
+  "bay_area": {
+   "poster_places": [
+    "San Francisco",
+    "Oakland",
+    "San Jose"
+   ],
+   "region": "US-CA",
+   "near_20": [
+    "San Francisco",
+    "Oakland"
+   ],
+   "near_50": [
+    "San Francisco",
+    "Oakland"
+   ],
+   "near_90": [
+    "San Francisco",
+    "Oakland",
+    "San Jose"
+   ]
+  },
+  "korea": {
+   "poster_places": [
+    "Seoul",
+    "Incheon",
+    "Busan"
+   ],
+   "region": "KR-11",
+   "near_20": [
+    "Seoul"
+   ],
+   "near_50": [
+    "Seoul",
+    "Incheon"
+   ],
+   "near_90": [
+    "Seoul",
+    "Incheon"
+   ]
+  }
+ },
+ "edge": {
+  "pairs": [
+   {
+    "a": "89.9,0.0",
+    "b": "89.9,180.0",
+    "note": "a pole",
+    "km": 22.2
+   },
+   {
+    "a": "0.0,179.9",
+    "b": "0.0,-179.9",
+    "note": "the antimeridian",
+    "km": 22.2
+   },
+   {
+    "a": "66.0,25.9",
+    "b": "66.0,28.1",
+    "note": "66 degrees N, where a two-degree tile widens",
+    "km": 99.5
+   },
+   {
+    "a": "47.6,7.6",
+    "b": "47.6,7.7",
+    "note": "a border between countries (Basel, CH, with Lorrach, DE)",
+    "km": 7.5
+   },
+   {
+    "a": "40.8,-74.0",
+    "b": "40.7,-74.1",
+    "note": "a state line inside a metro (Manhattan, NY, with Jersey City, NJ)",
+    "km": 14.0
+   },
+   {
+    "a": "0.0,10.0",
+    "b": "0.0,10.5",
+    "note": "the equator, half a degree of longitude",
+    "km": 55.6
+   },
+   {
+    "a": "60.0,10.0",
+    "b": "60.0,11.0",
+    "note": "60 degrees N, where a degree of longitude is half the equator's",
+    "km": 55.6
+   }
+  ],
+  "regions": [
+   {
+    "code": "XK",
+    "accepted": true,
+    "note": "Kosovo: ISO has no code for it, CLDR lists one"
+   },
+   {
+    "code": "IC",
+    "accepted": false,
+    "note": "a second spelling of ES-CN that CLDR marks regular but with no numeric code"
+   },
+   {
+    "code": "ZZ-999",
+    "accepted": false,
+    "note": "not a code of any edition of the regions file"
+   },
+   {
+    "code": "FR-IDF",
+    "accepted": true,
+    "note": "a region of France, two levels above FR-75C"
+   },
+   {
+    "code": "FR-75C",
+    "accepted": true,
+    "note": "a department of France, nested under FR-IDF"
+   },
+   {
+    "code": "FR-CP",
+    "accepted": false,
+    "note": "CLDR's alias sends it to CP, which item 3's rule excludes, so no code to write instead is named"
+   }
+  ],
+  "money": [
+   {
+    "currency": "EUR",
+    "amount": "25000",
+    "note": "two decimals, as USD"
+   },
+   {
+    "currency": "KWD",
+    "amount": "25500",
+    "note": "a three-decimal currency (ISO 4217)"
+   }
+  ]
+ }
+}

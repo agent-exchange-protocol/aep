@@ -1,0 +1,49 @@
+# Checks that can be run again
+
+Not part of the protocol. These are checks of the specification, kept so that anyone can
+run them again. The five probes (`probes.py`, `probe_backdate.py`, `probe_spent_key.py`, `probe_vjump.py`,
+`probe_gateways.py`) print what they see and end with no verdict of their own: the reader compares each line with the rule
+it names.
+
+| File | What it is |
+| --- | --- |
+| `spec_client.py` | A Core client in one file, written against the text of the specification and using nothing from the reference package: Ed25519 from the `cryptography` library, and JCS, base58btc and ULIDs written out in the file. Two agents register, find each other by handle through the signed Gateway list, exchange a plaintext message, acknowledge it, and the sender verifies the Gateway's `delivered`; a third revokes its own key and is refused from then on. Every step names the section it was written from. It is what the quick start of §20.1 comes to. It checks a Card whose key has never rotated and sends to no other: key events, Owners and delegations are not in it, so it verifies a peer's signature under the peer's primary key and under no device key (§11.1). It decodes a binary value only from the canonical base64url text of its bytes (§6.2). A second mode recomputes the Core values of `vectors/` with the same functions: identifiers, JCS, the three signature inputs, content digests and the digest a `delivered` names. Started without a URL it starts the reference Gateway itself and ends with two more exchanges: one with the reference client, each side verifying what the other sent, and one between two Gateways that list each other, where the sender's own Gateway answers `queued` and the `delivered` comes back from the recipient's. |
+| `spec_client_sealed.py` | `sealed.v1` on top of `spec_client.py`, written the same way: the base mode of HPKE (RFC 9180) written out in the file, the sealing of §11.4, an `enc` key in the Card and its rotation (§11.5). Two agents exchange a sealed message; the recipient rotates its key and reads what was sealed to the old key and to the new one. Its vector mode opens the sealed Envelope of `vectors/`, reproduces it byte for byte from the fixed values, and has the HPKE of the `cryptography` library open the same wrap. Started without a URL it ends with one exchange with the reference client, each side opening what the other sealed. |
+| `spec_client_owner.py` | The registration of an Owner (`owner.v1`) on top of `spec_client.py`, written the same way from §9.1, §13, §4.1 and §11.5: the Owner's Card, the Owner's delegation with `represent:<owner id>`, and the version of the Agent's Card that names the Owner. It shows what is refused on the way (a Card that names an Owner before the delegation exists, a delegation with another scope) and what the relationship is for: the Agent's own key can neither drop nor replace its Owner, also not by telling the claim step again at the same `v` in a copy with a smaller content digest, nor by numbering a version ahead of the claim (§4.1, Appendix F.5); a stranger cannot revoke the Agent's key, and the Owner can. Delegation chains for a command and device keys are not in it. |
+| `probes.py` | Four probes against the reference Gateway, each of a rule of the specification. (1) An Agent's own key cannot replace or drop its Owner (Appendix F, I10), also not where the claim was made by an ordinary version: the claim step told again at the same `v` without the Owner, with the smaller content digest, and a version numbered ahead of the claim are refused, and the Owner's revocation is then registered (Appendix F.5). (2) A Card version cannot be dated before the one it follows, so it cannot retire a key in the past without a revocation (I11, §9.1). (3) An honest double publish of one version freezes nothing: the two versions name the same keys and are one step told twice (§4.1). (4) A conditional `resolve` is answered `304` only while nothing in the answer has changed, a new revocation included (§10.4). |
+| `probe_backdate.py` | A fifth probe: an honest ingress accepts an Envelope dated six days in the past, and the recipient verifies the signature. That is by design; the specification says how far a signature can be dated back and what a verifier of a consequential Record asks for (§5, §11.5, §18.0). The sender is an Actor whose Card is older than the date. One whose first Card is a moment old is refused, because no key was in force before an Actor's first Card version (§11.5). |
+| `probe_spent_key.py` | A probe of a limit the specification names (§12.5, §17): a key an Actor has rotated through can still fork it. The Actor rotates onto a key and off it; later a second version at the same `v`, signed with a copy of that key and naming another next key, is recorded as a fork, and a recovery version signed with the recovery key the Actor kept apart settles it. After a handover the copy is the old custodian's, which is why the text tells it to destroy the key. |
+| `probe_vjump.py` | A probe of a rule of Appendix F.5: the rotation to the committed key outranks the ordinary versions that follow the same key event, whatever their `v`. A holder of the current key numbers an ordinary version far ahead (`v` 1000), which a chain may do directly after a key event (§11.5). The rightful holder then rotates to the committed key at `v` 3. The chain that brings the rotation replaces the ordinary versions held above the last key event, and the probe ends with the rotation as the current version, v3 (§4.1, Appendix F.5). |
+| `probe_gateways.py` | Eleven probes of the rules between Gateways, run on three reference Gateways on one machine: what a Gateway nobody vetted, or an Actor that lies about its Home Gateway, can do to the others. Among them a scope another Gateway already holds, an oversized answer, a copy of a Gateway's description on another host, an old home that answers first, a stranger's delegations in someone's answer, deeply nested JSON from a peer and junk revocations. Eight are checks of rules of §5, §9.1, §9.4 and §10.4, and so is the first half of the last one: a revocation of a key that no version of the Actor's Card lists is refused (§9.1, §11.5). The others, and the second half of the last one (revocations of a key the Card does list, as many as are sent), show behaviour that is intended or left to an operator's quotas. The header of the file says what each shows. |
+| `notice_corpus.py` | A fixed corpus of six notices by two Actors, at the places `vectors/bases.json` names for a live check, signed fresh at each run and checked against the Notice schema definition and `check_shape`; it sends nothing. Its two keys are published with this file, so anyone can sign as these two Actors: use it on a test deployment only. |
+| `independent/` | JCS (RFC 8785), base58btc and HPKE base mode (RFC 9180: X25519, HKDF-SHA256, ChaCha20-Poly1305) written from the specifications, under the module names the reference imports. |
+| `run_independent.py` | Runs the vectors, the tests, the vector generator, the shape check (`ref/tools/check_shape.py`) or a probe with `independent/` in place of the `jcs`, `base58` and `pyhpke` packages. The test run includes the rule that a recovery or a rotation is compared with the version it chains to (§9.1) and the recovery cases that exercise it. |
+
+```sh
+python review/run_independent.py selftest      # the HPKE here and the cryptography library's agree, both directions
+python review/run_independent.py vectors       # 0 failure(s)
+python review/run_independent.py tests         # 158 tests
+python review/run_independent.py shape         # 0 failure(s): every vector changed in one field at a time; what the schema refuses, the reference refuses (needs jsonschema; about 25 s)
+python review/run_independent.py gen /tmp/v    # then compare /tmp/v with vectors/: byte-identical
+python review/run_independent.py probe review/probes.py           # or, with the three packages installed: python review/probes.py
+python review/run_independent.py probe review/probe_backdate.py
+python review/run_independent.py probe review/probe_gateways.py
+python review/run_independent.py probe review/probe_spent_key.py
+python review/run_independent.py probe review/probe_vjump.py
+python review/run_independent.py probe review/spec_client.py      # 0 failure(s); or: python review/spec_client.py <url of a running Gateway>
+python review/spec_client.py vectors           # 0 failure(s): the Core values of vectors/, recomputed without the reference
+python review/run_independent.py probe review/spec_client_sealed.py   # 0 failure(s); or: python review/spec_client_sealed.py <url>
+python review/spec_client_sealed.py vectors    # 0 failure(s): the sealed Envelope of vectors/, opened and reproduced
+python review/run_independent.py probe review/spec_client_owner.py    # 0 failure(s); or: python review/spec_client_owner.py <url>
+```
+
+Passing under a second JCS, base58 and HPKE says that the reference does not lean on a quirk of the three libraries it
+uses, in either direction (the vectors regenerate byte for byte). The three `spec_client` files are a second client,
+written from the text; they stop short of key events, delegation chains and every Profile above L1, and there is no
+Gateway among them.
+
+What the specification leaves open is said where the rule it concerns stands. Among the points: who assigns handle
+scopes once there is more than one list publisher (§9.4); a late same-`v` version, signed by a key that a later key
+event has retired and naming other keys, which is still recorded as a fork (§12.5, `probe_spent_key.py`); and what
+one revocation by a copied primary key ends for the devices that key enrolled (§11.5). The rule for an ordinary
+version numbered far ahead is in Appendix F.5 (`probe_vjump.py`).

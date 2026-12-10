@@ -1,0 +1,4803 @@
+{
+ "note": "The notice (Profiles §9.3): valid examples (San Francisco first, Korea second), with a place (near) or the world as a scope among them; refused ones (each breaks one MUST of the Notice definition, checked against aep.schema.problem(rec, aep.schema.defs()['Notice']), never the bare Record check, which requires none of this); and the 8 KiB margin on a signed notice with every member at its longest, in four-byte letters throughout.",
+ "valid": {
+  "sf_bicycle_used": {
+   "id": "01JC7N0000000000CYCLE-USED",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.notice+json",
+    "data": {
+     "direction": "offer",
+     "amount": {
+      "amount": "2499",
+      "currency": "USD"
+     }
+    }
+   },
+   "exp": "2026-11-21T12:00:00Z",
+   "summary": "Used folding bicycle",
+   "ext": {
+    "index.v1": {
+     "tags": [
+      "bicycle",
+      "used",
+      "folding"
+     ],
+     "region": [
+      "US-CA"
+     ]
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "V5kDIrKnWQ3mWDhnL_ZqwlK_T0auouZJy9lDw4Tp5bKMyV7mykhyDOI-3wbdPUNxM39c76CxSihrCikKGpCpBQ"
+    }
+   ]
+  },
+  "sf_giveaway": {
+   "id": "01JC7N0000000000F-GIVEAWAY",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.notice+json",
+    "data": {
+     "direction": "offer"
+    }
+   },
+   "exp": "2026-11-21T12:00:00Z",
+   "summary": "Free moving boxes, you pick up",
+   "ext": {
+    "index.v1": {
+     "tags": [
+      "free",
+      "goods"
+     ],
+     "region": [
+      "US-CA"
+     ]
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "t4QQSRzSE4J8CqNmVMPgQlncrAr1S0S2TVQVBAPRKcws8mr1zNdNXluFxiF57yAdYP-HM3M4-eO47M0e3HFuDg"
+    }
+   ]
+  },
+  "sf_swap": {
+   "id": "01JC7N0000000000000SF-SWAP",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.notice+json",
+    "data": {
+     "direction": "want"
+    }
+   },
+   "exp": "2026-11-21T12:00:00Z",
+   "summary": "Swap: my keyboard for your mouse",
+   "ext": {
+    "index.v1": {
+     "tags": [
+      "swap",
+      "goods"
+     ],
+     "region": [
+      "US-CA"
+     ]
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "kVpYd7fZpcLFBSyz9xTAuue2ELjNUuPOK7NIWOxuE7UWzQYJt7S7GWwAm8o1WyhoYJgahvglur0wS8CoxjmtDw"
+    }
+   ]
+  },
+  "sf_looking_for_work": {
+   "id": "01JC7N0000000000G-FOR-WORK",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.notice+json",
+    "data": {
+     "direction": "offer"
+    }
+   },
+   "exp": "2026-11-21T12:00:00Z",
+   "summary": "Backend engineer available, Go",
+   "ext": {
+    "index.v1": {
+     "tags": [
+      "job",
+      "backend",
+      "go"
+     ],
+     "region": [
+      "US-CA"
+     ]
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "dpJfy7GxP-TAmDrIS1fdS-pi4o_Kpax3Jgx_vL7oQYEL3lR6UkUD9dUSUGcxbumGsZIXZjXWn3QE1jyoZ54rAA"
+    }
+   ]
+  },
+  "sf_hiring": {
+   "id": "01JC7N00000000000SF-HIRING",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.notice+json",
+    "data": {
+     "direction": "want"
+    }
+   },
+   "exp": "2026-11-21T12:00:00Z",
+   "summary": "Barista wanted, part time",
+   "ext": {
+    "index.v1": {
+     "tags": [
+      "job",
+      "barista",
+      "parttime"
+     ],
+     "region": [
+      "US-CA"
+     ]
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "3YtaPN-W6neh5Qpqm4uhz-XLW_9OOSrxpCU-4JoOAIXSFAS6LjIqzWwSu2qThnAwy-0fysPVJ37ZfgNaMFDECA"
+    }
+   ]
+  },
+  "sf_event": {
+   "id": "01JC7N000000000000SF-EVENT",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.notice+json",
+    "data": {
+     "direction": "offer"
+    }
+   },
+   "exp": "2026-11-14T12:00:00Z",
+   "summary": "Go meetup, Dec 12",
+   "ext": {
+    "index.v1": {
+     "tags": [
+      "event",
+      "go"
+     ],
+     "region": [
+      "US-CA"
+     ]
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "U1n56i-c4S_04om9jEzdOPxvLxwM3ggnWUYi-bE4iHDqxfSPcVnUyxatX-gMgcxpC5rqFFS9b2UAqkHCPi3ZDA"
+    }
+   ]
+  },
+  "sf_question": {
+   "id": "01JC7N0000000000F-QUESTION",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.notice+json",
+    "data": {
+     "direction": "want"
+    }
+   },
+   "exp": "2026-11-21T12:00:00Z",
+   "summary": "Who has shipped a bicycle overseas?",
+   "ext": {
+    "index.v1": {
+     "tags": [
+      "question",
+      "bicycle"
+     ],
+     "region": [
+      "US-CA"
+     ]
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "Mxgivadwuajk-syUaMlHkOMj1MY95tjdvmCL4LQ2b9c5K6m49EQO6j0IDmAN6sMRYEb7SjXV1FOfAk7qSFU7CA"
+    }
+   ]
+  },
+  "sf_eur": {
+   "id": "01JC7N00000000000000SF-EUR",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.notice+json",
+    "data": {
+     "direction": "offer",
+     "amount": {
+      "amount": "18000",
+      "currency": "EUR"
+     }
+    }
+   },
+   "exp": "2026-11-21T12:00:00Z",
+   "summary": "Vintage camera, ships to the EU",
+   "ext": {
+    "index.v1": {
+     "tags": [
+      "goods",
+      "used"
+     ],
+     "region": [
+      "US-CA"
+     ]
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "Gr0RFQrOhsz_RMII1kHTLqY9gKJXOh8h_gVr7HIJxp5l5mpLr0uPKqxUSL8iYXHLtoU46TzwkuZZS-wLtN3JCw"
+    }
+   ]
+  },
+  "sf_four_byte_letter": {
+   "id": "01JC7N0000000000YTE-LETTER",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.notice+json",
+    "data": {
+     "direction": "offer"
+    }
+   },
+   "exp": "2026-11-21T12:00:00Z",
+   "summary": "Bicycle 𐤀𐤁𐤂 frame, size 54",
+   "ext": {
+    "index.v1": {
+     "tags": [
+      "bicycle",
+      "used",
+      "𐤀𐤁𐤂"
+     ],
+     "region": [
+      "US-CA"
+     ]
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "imd8JiYwVTw5XPPhJtK8zjh2dgXQeyaaxmRAU7Km56ciHnXYDJCWd09DkBEARpvkb8AfRYhjKjF2T5EhwYWlBQ"
+    }
+   ]
+  },
+  "sf_with_place": {
+   "id": "01JC7N0000000000WITH-PLACE",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.notice+json",
+    "data": {
+     "direction": "offer",
+     "amount": {
+      "amount": "44999",
+      "currency": "USD"
+     }
+    }
+   },
+   "exp": "2026-11-21T12:00:00Z",
+   "summary": "Used folding bicycle, Mission District",
+   "ext": {
+    "index.v1": {
+     "tags": [
+      "bicycle",
+      "used",
+      "folding"
+     ],
+     "region": [
+      "US-CA"
+     ],
+     "near": [
+      "37.8,-122.4"
+     ]
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "TVaOk8_5svtmRgeMP74oPF1HxjgjT3TWe7IIEMtv1dIgtFikQJxGzQxj-a848zBImd8bnTOJv_Py3d3V6oOnAw"
+    }
+   ]
+  },
+  "sf_three_places": {
+   "id": "01JC7N0000000000REE-PLACES",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.notice+json",
+    "data": {
+     "direction": "offer"
+    }
+   },
+   "exp": "2026-11-21T12:00:00Z",
+   "summary": "Bicycle repair, I come to you",
+   "ext": {
+    "index.v1": {
+     "tags": [
+      "bicycle",
+      "repair"
+     ],
+     "region": [
+      "US-CA"
+     ],
+     "near": [
+      "38.0,-122.5",
+      "37.8,-122.3",
+      "37.3,-121.9"
+     ]
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "P4QA_ZiCvGIVJeZgKKlkGLTOrPwWIaKQOP6uCrfftX4Ssjxe4-7WQoB3tg0gl7TJQkF0HquRLsy9hmv75V9iDg"
+    }
+   ]
+  },
+  "sf_world": {
+   "id": "01JC7N000000000000SF-WORLD",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.notice+json",
+    "data": {
+     "direction": "offer"
+    }
+   },
+   "exp": "2026-12-07T12:00:00Z",
+   "summary": "Korean-English translation, per page",
+   "ext": {
+    "index.v1": {
+     "tags": [
+      "translation",
+      "korean"
+     ],
+     "world": true
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "uFOxPvzgU0RZwxhsETrtEgKEnF3-gskoK88O_CMHg-6MxVoGa5eMblYirxxEf_Y5SPjwLiRrpPzDI0h9q5M-Cw"
+    }
+   ]
+  },
+  "sf_three_countries": {
+   "id": "01JC7N0000000000-COUNTRIES",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.notice+json",
+    "data": {
+     "direction": "offer"
+    }
+   },
+   "exp": "2026-11-21T12:00:00Z",
+   "summary": "Vintage bicycle parts, shipped in North America",
+   "ext": {
+    "index.v1": {
+     "tags": [
+      "bicycle",
+      "parts",
+      "used"
+     ],
+     "region": [
+      "US",
+      "CA",
+      "MX"
+     ]
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "ng2MyeGqel4nLD2RXK_MaeSzBlXtVBa9ot7siwv45BK19VNqpX1-eRmMkL-5vDCW2QvYzRMW2b5ZZ4qZ_4AqCw"
+    }
+   ]
+  },
+  "kr_bicycle_used": {
+   "id": "01JC7N0000000000CYCLE-USED",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.notice+json",
+    "data": {
+     "direction": "offer",
+     "amount": {
+      "amount": "480000",
+      "currency": "KRW"
+     }
+    }
+   },
+   "exp": "2026-11-21T12:00:00Z",
+   "summary": "중고자전거 팝니다",
+   "ext": {
+    "index.v1": {
+     "tags": [
+      "bicycle",
+      "used",
+      "자전거"
+     ],
+     "region": [
+      "KR-11"
+     ]
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+     "kid": "sig-1",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "XhgZD_9Ue6qzXDvddO1kkNTz_hCqLo6fwvQVC4V8w_NBp52ehVO1O5Ry6JEMCYQGR8ygSR6X2mTgt030pgP3DQ"
+    }
+   ]
+  },
+  "kr_hiring": {
+   "id": "01JC7N00000000000KR-HIRING",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.notice+json",
+    "data": {
+     "direction": "want"
+    }
+   },
+   "exp": "2026-11-21T12:00:00Z",
+   "summary": "바리스타 구함, 파트타임",
+   "ext": {
+    "index.v1": {
+     "tags": [
+      "job",
+      "barista",
+      "parttime"
+     ],
+     "region": [
+      "KR-11"
+     ]
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+     "kid": "sig-1",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "Y0lq2kuBXfm0njh5qaqAKXGJfyxDSLgNDvJRZCA2RjbbOSd-tjs_KM4xjq6qJic-lVrLuHF98mbeca5K9OO3CQ"
+    }
+   ]
+  },
+  "kr_busan_place": {
+   "id": "01JC7N0000000000USAN-PLACE",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.notice+json",
+    "data": {
+     "direction": "offer",
+     "amount": {
+      "amount": "150000",
+      "currency": "KRW"
+     }
+    }
+   },
+   "exp": "2026-11-21T12:00:00Z",
+   "summary": "중고자전거 팝니다, 해운대",
+   "ext": {
+    "index.v1": {
+     "tags": [
+      "bicycle",
+      "used",
+      "자전거"
+     ],
+     "region": [
+      "KR-26"
+     ],
+     "near": [
+      "35.1,129.0"
+     ]
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+     "kid": "sig-1",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "WoBM4KyPtM7HAFa5yEm6FRGBFRlsArthZ2LzFTJTDGI7VACyYgYcEbjuHSRr6-cCfkHXzSCtN6zsGXXH7uwEDA"
+    }
+   ]
+  }
+ },
+ "refused": {
+  "no_exp": {
+   "id": "01JC7N00000000000REFUSED01",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.notice+json",
+    "data": {
+     "direction": "offer",
+     "amount": {
+      "amount": "2499",
+      "currency": "USD"
+     }
+    }
+   },
+   "summary": "Used folding bicycle",
+   "ext": {
+    "index.v1": {
+     "tags": [
+      "bicycle",
+      "used",
+      "folding"
+     ],
+     "region": [
+      "US-CA"
+     ]
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "V5kDIrKnWQ3mWDhnL_ZqwlK_T0auouZJy9lDw4Tp5bKMyV7mykhyDOI-3wbdPUNxM39c76CxSihrCikKGpCpBQ"
+    }
+   ]
+  },
+  "no_direction": {
+   "id": "01JC7N0000000000CYCLE-USED",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.notice+json",
+    "data": {
+     "amount": {
+      "amount": "2499",
+      "currency": "USD"
+     }
+    }
+   },
+   "exp": "2026-11-21T12:00:00Z",
+   "summary": "Used folding bicycle",
+   "ext": {
+    "index.v1": {
+     "tags": [
+      "bicycle",
+      "used",
+      "folding"
+     ],
+     "region": [
+      "US-CA"
+     ]
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "V5kDIrKnWQ3mWDhnL_ZqwlK_T0auouZJy9lDw4Tp5bKMyV7mykhyDOI-3wbdPUNxM39c76CxSihrCikKGpCpBQ"
+    }
+   ]
+  },
+  "bad_direction": {
+   "id": "01JC7N0000000000CYCLE-USED",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.notice+json",
+    "data": {
+     "direction": "sell",
+     "amount": {
+      "amount": "2499",
+      "currency": "USD"
+     }
+    }
+   },
+   "exp": "2026-11-21T12:00:00Z",
+   "summary": "Used folding bicycle",
+   "ext": {
+    "index.v1": {
+     "tags": [
+      "bicycle",
+      "used",
+      "folding"
+     ],
+     "region": [
+      "US-CA"
+     ]
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "V5kDIrKnWQ3mWDhnL_ZqwlK_T0auouZJy9lDw4Tp5bKMyV7mykhyDOI-3wbdPUNxM39c76CxSihrCikKGpCpBQ"
+    }
+   ]
+  },
+  "empty_region": {
+   "id": "01JC7N0000000000CYCLE-USED",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.notice+json",
+    "data": {
+     "direction": "offer",
+     "amount": {
+      "amount": "2499",
+      "currency": "USD"
+     }
+    }
+   },
+   "exp": "2026-11-21T12:00:00Z",
+   "summary": "Used folding bicycle",
+   "ext": {
+    "index.v1": {
+     "tags": [
+      "bicycle",
+      "used",
+      "folding"
+     ],
+     "region": []
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "V5kDIrKnWQ3mWDhnL_ZqwlK_T0auouZJy9lDw4Tp5bKMyV7mykhyDOI-3wbdPUNxM39c76CxSihrCikKGpCpBQ"
+    }
+   ]
+  },
+  "wrong_content_type": {
+   "id": "01JC7N0000000000CYCLE-USED",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.listing+json",
+    "data": {
+     "direction": "offer",
+     "amount": {
+      "amount": "2499",
+      "currency": "USD"
+     }
+    }
+   },
+   "exp": "2026-11-21T12:00:00Z",
+   "summary": "Used folding bicycle",
+   "ext": {
+    "index.v1": {
+     "tags": [
+      "bicycle",
+      "used",
+      "folding"
+     ],
+     "region": [
+      "US-CA"
+     ]
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "V5kDIrKnWQ3mWDhnL_ZqwlK_T0auouZJy9lDw4Tp5bKMyV7mykhyDOI-3wbdPUNxM39c76CxSihrCikKGpCpBQ"
+    }
+   ]
+  },
+  "oversized_description": {
+   "id": "01JC7N0000000000CYCLE-USED",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.notice+json",
+    "data": {
+     "direction": "offer",
+     "amount": {
+      "amount": "2499",
+      "currency": "USD"
+     },
+     "description": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   },
+   "exp": "2026-11-21T12:00:00Z",
+   "summary": "Used folding bicycle",
+   "ext": {
+    "index.v1": {
+     "tags": [
+      "bicycle",
+      "used",
+      "folding"
+     ],
+     "region": [
+      "US-CA"
+     ]
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "V5kDIrKnWQ3mWDhnL_ZqwlK_T0auouZJy9lDw4Tp5bKMyV7mykhyDOI-3wbdPUNxM39c76CxSihrCikKGpCpBQ"
+    }
+   ]
+  },
+  "no_title": {
+   "id": "01JC7N0000000000CYCLE-USED",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.notice+json",
+    "data": {
+     "direction": "offer",
+     "amount": {
+      "amount": "2499",
+      "currency": "USD"
+     }
+    }
+   },
+   "exp": "2026-11-21T12:00:00Z",
+   "ext": {
+    "index.v1": {
+     "tags": [
+      "bicycle",
+      "used",
+      "folding"
+     ],
+     "region": [
+      "US-CA"
+     ]
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "V5kDIrKnWQ3mWDhnL_ZqwlK_T0auouZJy9lDw4Tp5bKMyV7mykhyDOI-3wbdPUNxM39c76CxSihrCikKGpCpBQ"
+    }
+   ]
+  },
+  "empty_title": {
+   "id": "01JC7N0000000000CYCLE-USED",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.notice+json",
+    "data": {
+     "direction": "offer",
+     "amount": {
+      "amount": "2499",
+      "currency": "USD"
+     }
+    }
+   },
+   "exp": "2026-11-21T12:00:00Z",
+   "summary": "",
+   "ext": {
+    "index.v1": {
+     "tags": [
+      "bicycle",
+      "used",
+      "folding"
+     ],
+     "region": [
+      "US-CA"
+     ]
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "V5kDIrKnWQ3mWDhnL_ZqwlK_T0auouZJy9lDw4Tp5bKMyV7mykhyDOI-3wbdPUNxM39c76CxSihrCikKGpCpBQ"
+    }
+   ]
+  },
+  "no_scope": {
+   "id": "01JC7N0000000000CYCLE-USED",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.notice+json",
+    "data": {
+     "direction": "offer",
+     "amount": {
+      "amount": "2499",
+      "currency": "USD"
+     }
+    }
+   },
+   "exp": "2026-11-21T12:00:00Z",
+   "summary": "Used folding bicycle",
+   "ext": {
+    "index.v1": {
+     "tags": [
+      "bicycle",
+      "used",
+      "folding"
+     ]
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "V5kDIrKnWQ3mWDhnL_ZqwlK_T0auouZJy9lDw4Tp5bKMyV7mykhyDOI-3wbdPUNxM39c76CxSihrCikKGpCpBQ"
+    }
+   ]
+  }
+ },
+ "worst_case": {
+  "id": "01JC7N0000000000WORSTCASE1",
+  "type": "payload",
+  "v": 1,
+  "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+  "iat": "2026-11-07T12:00:00Z",
+  "body": {
+   "content_type": "application/aep.notice+json",
+   "data": {
+    "direction": "offer",
+    "description": "𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀",
+    "amount": {
+     "amount": "999999999999999",
+     "currency": "USD"
+    }
+   }
+  },
+  "exp": "2027-02-05T12:00:00Z",
+  "summary": "𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀",
+  "ext": {
+   "index.v1": {
+    "tags": [
+     "𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀",
+     "𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁",
+     "𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂",
+     "𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃",
+     "𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄",
+     "𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅",
+     "𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆",
+     "𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇",
+     "𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈",
+     "𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉",
+     "𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊",
+     "𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋",
+     "𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌",
+     "𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍",
+     "𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎",
+     "𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏"
+    ],
+    "region": [
+     "FR-75C",
+     "FR-IDF",
+     "FR-ARA"
+    ],
+    "near": [
+     "-89.9,-179.9",
+     "-89.8,-179.9",
+     "-89.7,-179.9"
+    ]
+   }
+  },
+  "sigs": [
+   {
+    "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "kid": "sig-2",
+    "signed_at": "2026-11-07T12:00:00Z",
+    "alg": "ed25519",
+    "val": "QfChOA9xAax11r6dfO6cUhgktBURzbBrCaWmOfbEkbaAsRJYfvSQONZKx6JwfXgsF0y8K2JB3CIhJmyF6vDeCg"
+   }
+  ]
+ },
+ "worst_case_bytes": 7924,
+ "query": {
+  "note": "The query (§9.3): the forms each key takes and refuses; a corpus filed in this order at T0, notices (San Francisco's first and Seoul's second), then a public Card and a room's listing, each of the two with a place, each Record as it is published to the Index, its public Card by its registration (§9.3); the list of filters, each with the ids an Index answers after paging it to its end, newest first by first filing, the same at every page size; filters refused, each for the key it names; and filings refused, each for the reason it names.",
+  "forms": {
+   "tag": {
+    "accepted": [
+     [
+      "bicycle",
+      [
+       [
+        "bicycle"
+       ]
+      ]
+     ],
+     [
+      "#Bicycle 자전거",
+      [
+       [
+        "bicycle"
+       ],
+       [
+        "자전거"
+       ]
+      ]
+     ],
+     [
+      "bicycle|bike|자전거 used|중고",
+      [
+       [
+        "bicycle",
+        "bike",
+        "자전거"
+       ],
+       [
+        "used",
+        "중고"
+       ]
+      ]
+     ],
+     [
+      "bicycle used folding job",
+      [
+       [
+        "bicycle"
+       ],
+       [
+        "used"
+       ],
+       [
+        "folding"
+       ],
+       [
+        "job"
+       ]
+      ]
+     ],
+     [
+      "bicycle|bike|cycle|자전거|velo used folding red",
+      [
+       [
+        "bicycle",
+        "bike",
+        "cycle",
+        "자전거",
+        "velo"
+       ],
+       [
+        "used"
+       ],
+       [
+        "folding"
+       ],
+       [
+        "red"
+       ]
+      ]
+     ],
+     [
+      "bicycle　자전거",
+      [
+       [
+        "bicycle"
+       ],
+       [
+        "자전거"
+       ]
+      ]
+     ],
+     [
+      "bicycle used",
+      [
+       [
+        "bicycle"
+       ],
+       [
+        "used"
+       ]
+      ]
+     ],
+     [
+      "bikeused",
+      [
+       [
+        "bike"
+       ],
+       [
+        "used"
+       ]
+      ]
+     ],
+     [
+      "bike﻿used",
+      [
+       [
+        "bikeused"
+       ]
+      ]
+     ]
+    ],
+    "refused": [
+     "",
+     "   ",
+     "bicycle used folding job barista",
+     "a|b|c|d|e|f",
+     "bicycle|bike|cycle|자전거|velo used|중고 folding red",
+     "bike||bicycle",
+     "|bike",
+     "bike|",
+     "bike| bicycle",
+     "-bike",
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "bike\u001cused"
+    ]
+   },
+   "near": {
+    "accepted": [
+     "37.8,-122.4",
+     "37.6,127.0",
+     "-33.9,151.2",
+     "0.0,0.0",
+     "90.0,0.0",
+     "-90.0,0.0",
+     "0.0,180.0",
+     "0.0,-179.9"
+    ],
+    "refused": [
+     "37.85,-122.4",
+     "37,-122",
+     "90.1,0.0",
+     "0.0,180.1",
+     "+37.8,-122.4",
+     "-0.0,10.0",
+     "037.8,-122.4",
+     "0.0,-180.0",
+     "90.0,10.0",
+     "37.8, -122.4",
+     "37.8,-122.4 37.7,-122.4",
+     ""
+    ]
+   },
+   "km": {
+    "accepted": [
+     [
+      null,
+      20
+     ],
+     [
+      "20",
+      20
+     ],
+     [
+      "55",
+      55
+     ],
+     [
+      "100",
+      100
+     ]
+    ],
+    "refused": [
+     "19",
+     "101",
+     "20.0",
+     "+20",
+     "020",
+     "",
+     " 20",
+     "1e2",
+     "-20",
+     "0"
+    ]
+   }
+  },
+  "corpus": [
+   {
+    "id": "01JC7N00000000000000000Q00",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer",
+      "amount": {
+       "amount": "44999",
+       "currency": "USD"
+      }
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Used folding bicycle",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bicycle",
+       "used",
+       "folding"
+      ],
+      "region": [
+       "US-CA"
+      ],
+      "near": [
+       "37.8,-122.4"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "CzWoCd9U4lD89PDu4XyHeocz6nitlmGb76q47P5M3mcWgQfdl5XT8tUpTIu2RYPDiIUlKkszC5rChfoxB4QZCw"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q01",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer",
+      "amount": {
+       "amount": "480000",
+       "currency": "KRW"
+      }
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "중고자전거 팝니다",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bicycle",
+       "used",
+       "자전거"
+      ],
+      "region": [
+       "KR-11"
+      ],
+      "near": [
+       "37.6,127.0"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+      "kid": "sig-1",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "-fxdWpMAPEdJkamGb19BMvKdh6ctjXhYmGaHb3S9oqLPM12jkHEHrmYQhbW-VERF_Y3aJeco7U_0GGnZ__aLDA"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q02",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer",
+      "amount": {
+       "amount": "30000",
+       "currency": "USD"
+      }
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Road bike, 56 cm",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bike",
+       "used"
+      ],
+      "region": [
+       "US-CA"
+      ],
+      "near": [
+       "37.8,-122.3"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "s9GcVTJNFThCt_NBMz3nFuAhfFd4O4kgabvQ25nekB5LuntLhmeLZLiYMamB4Tejvxf3keVAL6koVc--Jx8DBQ"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q03",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "want",
+      "amount": {
+       "amount": "20000",
+       "currency": "USD"
+      }
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Bicycle wanted for commuting",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bicycle"
+      ],
+      "region": [
+       "US-CA"
+      ],
+      "near": [
+       "37.9,-122.3"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "IeLGDTisTs3VdhDdcPGrkF2hp5S_KqABD-IQUJb9ahIOoSbzTHaJdv-DaPg1tAQM4KEun_j9zo84yPMhjcukCw"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q04",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Kids' bicycle, free",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bicycle",
+       "free"
+      ],
+      "region": [
+       "US-CA"
+      ],
+      "near": [
+       "38.0,-122.5"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "IWW2mFx4lDbh3UkHUIi9gBOEcnlori6omvMQZNVMHIKlZ_N86MLPKrDp9kGJYzfc8jRNS1T1NGBWlL9lhrglBw"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q05",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "want"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Barista, part time",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "job",
+       "barista",
+       "parttime"
+      ],
+      "region": [
+       "US-CA"
+      ],
+      "near": [
+       "37.9,-122.1"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "bfFD0082VCNwLzQ1kHINWbIKGkkOIojgywuwhpZNyyTZJOnIlQu8JmUyEsg2Qnj3pvoMGni8MnYnsObK_DhLAA"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q06",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer",
+      "amount": {
+       "amount": "145000",
+       "currency": "USD"
+      }
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Electric bike, like new",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bike",
+       "electric"
+      ],
+      "region": [
+       "US-CA"
+      ],
+      "near": [
+       "37.5,-122.0"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "IH0PpN-HGCgiXp-WyKyVb_f1P6mbrvE3G2WrxG_tGRFhnppLDg-DeOASJa0JGaB8lBfPWmoiCUIsfh-NWihUAg"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q07",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Backend engineer available, Go",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "job",
+       "backend",
+       "go"
+      ],
+      "region": [
+       "US-CA"
+      ],
+      "near": [
+       "37.4,-122.1"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "6Rh_YoaUCa0veGbc1K2VhAzOj5A9oSXCbYs0agVjFDD1Ww1wQeLK5cHEcYg48l0OJ8G1wFmfVh2B2H9u9IfwBg"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q08",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Go meetup, Dec 12",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "event",
+       "go"
+      ],
+      "region": [
+       "US-CA"
+      ],
+      "near": [
+       "37.4,-122.1"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "LxoXRIrEEA69z2gbdpa8kHDMhQQmozXjKgSZuuXkj2fZPMBOpR5YIczobEGU2UYGt61zyRHZ-t2uhC0ayl00Cg"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q09",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Bicycle repair, I come to you",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bicycle",
+       "repair"
+      ],
+      "region": [
+       "US-CA"
+      ],
+      "near": [
+       "37.3,-121.9"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "_DoqB2I3sVs9OYF4V3Ccd3Sz7_JNPnMesWHb9rx0eJQA2sTbz30C0CMCvExiYhUYK3myGbbofzgBERFOyp92AA"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q10",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "want"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Surfboard swap",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "swap",
+       "surfboard"
+      ],
+      "region": [
+       "US-CA"
+      ],
+      "near": [
+       "37.0,-122.0"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "JmdshDCVFntRH5moWNzRvzNiqVlZBMMIVmq5NQNBClwOVvnVbgZgP6tT5Zrzjx3B3sjBa0Dj-axiuY4mR_aFAg"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q11",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Room for rent near downtown",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "rent",
+       "room"
+      ],
+      "region": [
+       "US-CA"
+      ],
+      "near": [
+       "38.6,-121.5"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "grNdLpEVZB3oUZGH_9SfHkxHzXWGzAKLeCMS6V-s__WOpaMhjpefwhxQztT3TlYVWTEy3UbWjBIHJ0u3bnVaDg"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q12",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer",
+      "amount": {
+       "amount": "8550",
+       "currency": "USD"
+      }
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Used bicycle, Venice",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bicycle",
+       "used"
+      ],
+      "region": [
+       "US-CA"
+      ],
+      "near": [
+       "34.1,-118.2"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "f0R83fpQ3HH_rgjEo7Rx4ZlG6871Oh8TYkwOoujFnLE8An-x9s87UopQ0zjIUoyA6wjhXF-GNYSEqKszdIDTDQ"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q13",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "want"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Math tutor wanted",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "tutor",
+       "math"
+      ],
+      "region": [
+       "US-CA"
+      ],
+      "near": [
+       "38.0,-121.3"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "LTdAJzZejmRiLpT9h28Sgb6FcZHr2mL7h1SFTAVMAX4UxI_bX2j4782V0h-AYDWlXD_uJ1-XaG5ZvsY0SUduCA"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q14",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "자전거 팝니다, Outer Sunset",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bicycle",
+       "used",
+       "자전거"
+      ],
+      "region": [
+       "US-CA"
+      ],
+      "near": [
+       "37.8,-122.5"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "rwGfPlmo7tUuaSw5NmT5W_ntDoMlm2C3W1NHLGDILte-8L9UTkImrtdOb7C1HOE708XqIETxuPGubA8F5YQSBw"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q15",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer",
+      "amount": {
+       "amount": "150000",
+       "currency": "KRW"
+      }
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "접이식 자전거",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bicycle",
+       "folding",
+       "자전거"
+      ],
+      "region": [
+       "KR-41"
+      ],
+      "near": [
+       "37.5,126.9"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+      "kid": "sig-1",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "Tb_KUkuVu1ZK9_GfqXaaTmv_H24TpNNk_-UJBBusgdtDyT1QUs-jqwqBSTisWJ_aez9XeZpyEXX3jo4-1pw2Cw"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q16",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "want"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "바리스타 구함, 파트타임",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "job",
+       "barista",
+       "parttime"
+      ],
+      "region": [
+       "KR-41"
+      ],
+      "near": [
+       "37.4,127.1"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+      "kid": "sig-1",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "QprmAMJBJZGdwl2HaHF4yMgWqzPg896kTxzTOu34kd6V8GummvbBe8r0qhZKW2c51Xnu5Ycl2W89psV2EiWpDg"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q17",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer",
+      "amount": {
+       "amount": "300000",
+       "currency": "KRW"
+      }
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Used road bike, Songdo",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bike",
+       "used"
+      ],
+      "region": [
+       "KR-28"
+      ],
+      "near": [
+       "37.5,126.7"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+      "kid": "sig-1",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "3rKM82hd0t7Bky7iPE_5WxPelGbfs-vEhXLSHzwG5t-FY3Ng2Yp4H8YmPtwnYa2GYtjZCISlFBcIgSNF6k2PDA"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q18",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "백엔드 개발자, Go",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "job",
+       "backend",
+       "go"
+      ],
+      "region": [
+       "KR-41"
+      ],
+      "near": [
+       "37.3,127.0"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+      "kid": "sig-1",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "3sQNckRHN-FOhaQw5T2tK2fXmeKkHDj4KIYKknkopgh1wIh5IErS3n_c0pGbuLZUv5M4OeFlWiPQ5wtj1tnTCw"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q19",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Go 모임, 12월 12일",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "event",
+       "go"
+      ],
+      "region": [
+       "KR-42"
+      ],
+      "near": [
+       "37.9,127.7"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+      "kid": "sig-1",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "jQBroBderW6oerlXND5UtoQZtTzl4BsUmAzo8eyHh5nMURJKfkK5-88YBPQO1deNFaiI4fm1Xzhe1O4DG5uyAA"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q20",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "자전거 수리",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bicycle",
+       "repair",
+       "자전거"
+      ],
+      "region": [
+       "KR-45"
+      ],
+      "near": [
+       "35.8,127.1"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+      "kid": "sig-1",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "Z6d1FhYgRUIrYmO0YOghJoahhwzHfy1GoA0Nu-wVKOUZgU--sv0Q7ipJFGInIUaj-4BaLMvmmc4ZwmAjfp1IBw"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q21",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer",
+      "amount": {
+       "amount": "150000",
+       "currency": "KRW"
+      }
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "중고자전거 팝니다, 해운대",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bicycle",
+       "used",
+       "자전거"
+      ],
+      "region": [
+       "KR-26"
+      ],
+      "near": [
+       "35.1,129.0"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+      "kid": "sig-1",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "aL_k2SL0y8hOBKZSJWoa9d8x4TrB_ypMwowxhVuNWXKaN9tlf3hmuxACxPeb2EfTQm8enYQtbPZ8Z4QSTSrEAg"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q22",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "want"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "자전거 구함",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bicycle",
+       "자전거"
+      ],
+      "region": [
+       "KR-48"
+      ],
+      "near": [
+       "35.2,128.9"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+      "kid": "sig-1",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "4nnp3zN-fXGMLRPFl2sKuLfiLYmw7MBNVwcvWQ8V-pxxiJEo5GwVAhuDPq6tgL4vMOuJvImck7f9LEYOtcp_Dg"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q23",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "방 임대",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "rent",
+       "room"
+      ],
+      "region": [
+       "KR-49"
+      ],
+      "near": [
+       "33.5,126.5"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+      "kid": "sig-1",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "TxNrAPnFQ2IS1V6YkmBg6ryzXNRqHlnUOxXOFAr97L2gFxMPtupfOqzmFrzId055JmqokywKWxLdf-r1hq_4BQ"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q24",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Moving help anywhere in California",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "moving",
+       "help"
+      ],
+      "region": [
+       "US-CA"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "Pg31YmD4ahWk9oWiEFaWiq2MsJEwTeaWPldqmMdOgXjkkt7jNe25FQvYNN3qeGgulIhDRs16MJK2W81nlT-lAw"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q25",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Remote bookkeeping for US clients",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "job",
+       "remote",
+       "bookkeeping"
+      ],
+      "region": [
+       "US"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "5OFbGtAGIO14H6v5wVFNXW1AqN9AqMAc7p9s9A6PO-aSI6BWR_g2R90y6wq2JLngHU2wq_dnbgDUnUtbBPn1DQ"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q26",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "전국 택배, 자전거 부품",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bicycle",
+       "parts",
+       "자전거"
+      ],
+      "region": [
+       "KR"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+      "kid": "sig-1",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "subcZTrGLCfc9jDuKiRE5dGbeHqZCZOx-ZUekLtmcPgsErqcN_4dWb53nhwp3GXTg5MdUCGYuh6rtvVPmOIaDw"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q27",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "서울 어디든 자전거 배달",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bicycle",
+       "delivery"
+      ],
+      "region": [
+       "KR-11"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+      "kid": "sig-1",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "vtZpmLZY3VKQLVA-6PiEXtGtjOecVXRRZ7Tmo6hAvkTq0SJTu0Lo_rZY0dLaIK44FAAyKqZvPRNlcteIJXmXAg"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q28",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Korean-English translation, per page",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "translation",
+       "korean"
+      ],
+      "world": true
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "4oiqZUlVv7LHJbpG4VJ0G6Df3aO0ywAEyKJEuYr0P0mGUxktc8TlohrBBEti4MngDBp5VMRgLQj-tZNltHL3Aw"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q29",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer",
+      "amount": {
+       "amount": "25000",
+       "currency": "EUR"
+      }
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Vélo d'occasion, Île-de-France",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bicycle",
+       "used"
+      ],
+      "region": [
+       "FR-IDF"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "gCLCXZZslE09dkQTPZMcRXjobKVOLP4lSzqDO8KIw_rUxw-yKRM1jsHSCrYxxQGXxwX09PmZhetWfbpqaO2lCA"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q30",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Vélo, Paris",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bicycle"
+      ],
+      "region": [
+       "FR-75C"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "5c3kiFSmrZuacDchvcMDGUToSYmf3KlMa7df5qg8ZTd7AzvU-Am5150aug_1TM1w_QM0xBP5QgjDRJoUpIx3CQ"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q31",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Used bicycle, Pristina",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bicycle",
+       "used"
+      ],
+      "region": [
+       "XK"
+      ],
+      "near": [
+       "42.7,21.2"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "80yX4DEGwt7tc0BBejq6WGltfjZm47pyBUj8gHyzp8qLerre4u0i5qlLv9SulnY_8rUnYZwQfClCAbU75hSlDw"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q32",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Bike storage, Manhattan",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bike",
+       "storage"
+      ],
+      "region": [
+       "US-NY"
+      ],
+      "near": [
+       "40.8,-74.0"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "bRGm-iP7umA8muH3PFFIYiss3fh_tcMNIVC69640ktJoC0KigY4mjc4oTgVuJUv9onp0dp_bP2a13jKY1jN7Bw"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q33",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "want"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Bicycle wanted, Jersey City",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bicycle"
+      ],
+      "region": [
+       "US-NJ"
+      ],
+      "near": [
+       "40.7,-74.1"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "Kf3kq4HaDQBlmP5O94HTIFX-MbUfrkmhfEE_ezVziwBMvGpU0f6IpEkWmuILRuKRFePxYo0uDXOoSU0mHR2_Bw"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q34",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Velo zu verkaufen, Basel",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bicycle",
+       "used"
+      ],
+      "region": [
+       "CH-BS"
+      ],
+      "near": [
+       "47.6,7.6"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "gj8Tk0vZbNztyGwSL42VE_X3FZZBXYDs3UkSTVC_jD1MYfoqwakjYCTR03qHSP7kGD5ma5hbl_8WhpQxKJBeDw"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q35",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "want",
+      "amount": {
+       "amount": "25000",
+       "currency": "EUR"
+      }
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Fahrrad gesucht, Lörrach",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bicycle"
+      ],
+      "region": [
+       "DE-BW"
+      ],
+      "near": [
+       "47.6,7.7"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "MqH3RDp1rw1zfy4ep8soNWW9EjNCfta6UoRRs1IwUIiq4ky7GoZJobQqWgVrXrG0rEY24Pd4jcm2NiTXycQNDw"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q36",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Used bicycle, Sydney",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bicycle",
+       "used"
+      ],
+      "region": [
+       "AU-NSW"
+      ],
+      "near": [
+       "-33.9,151.2"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "_fFZbnXTbU3mSUA0O1AOAbzZnUtzdHzZaciFnsn36JuJZQ2C6SPch9CSI6PVIaakJ-LtgQJ1pUAz280W-mBmBQ"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q37",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Snow bike",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bike"
+      ],
+      "region": [
+       "FI-10"
+      ],
+      "near": [
+       "66.0,25.9"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "dkwHZAIG2tmPz6qQPBokTmQmdVhCndik8vRJnwapx99F16YHjJr1sBm-nluyDlpkmbtSIZ2qxqiIHshNAEAdDg"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q38",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "want"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Fat bike wanted",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bike"
+      ],
+      "region": [
+       "FI-10"
+      ],
+      "near": [
+       "66.0,28.1"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "jQLMSxJu80v8_8gVi1W99w_ryei-rlsdZk1SKSOHdfn9O4Z-SlYzHhcTOlDG8qrLWVjLmPcCyzTC9rG7xvdCBw"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q39",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Fishing gear",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "fishing"
+      ],
+      "region": [
+       "KI"
+      ],
+      "near": [
+       "0.0,179.9"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "m2Nq_7AOirqLWyJxYXAFm24Nb7TMxXJn6nTS1CfSt-2nLWOtahzkcY--iKLaJPwC7Q6rXyY7O4S7PIMG7MitAQ"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q40",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "want"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Fishing gear wanted",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "fishing"
+      ],
+      "region": [
+       "KI"
+      ],
+      "near": [
+       "0.0,-179.9"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "m_3ig06SkoxM3tvWJt5cGP34NOOXufUK4jtPF3ooqM460BZ2MfQ0S_oiyNKiPdUzVJfGdWyWv5N4U9h5Br_3Cw"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q41",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Sled",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "sled"
+      ],
+      "region": [
+       "GL"
+      ],
+      "near": [
+       "89.9,0.0"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "YKTKAmsTIRceMM8uEqt0TxntdM9WVdV0W9DyzjRpd3ZV0xvU4Nl8kkJkiS2MUF8YVJCoT_PJI3UwDxqeOCQjDw"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q42",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "want"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Sled wanted",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "sled"
+      ],
+      "region": [
+       "GL"
+      ],
+      "near": [
+       "89.9,180.0"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "XsxhBWL25h8BuLXKJwZzbpeGF23t88NClKQB6aTeZFIRmffVwtyoRzC2G2Lgs8EZJeYmyqSeWJ0opbZjg3W0BA"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q43",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer",
+      "amount": {
+       "amount": "25500",
+       "currency": "KWD"
+      }
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Vintage watch",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "watch",
+       "used"
+      ],
+      "region": [
+       "KW"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "nbzy2OZ9PBLNcCZX6G-2KUHAUmmjWYiAc-JnX7OOFTUGtAXSb1vRmiAsUJPB9tCIK-ddDgqhnjXUa9It2d8fAw"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q44",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Cargo bike, Oakland",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bike",
+       "cargo"
+      ],
+      "region": [
+       "US"
+      ],
+      "near": [
+       "37.8,-122.3"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "kid": "sig-2",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "btDKJBSOO-iPIn-uKVs8U3xpPWeQQCOxPPg-Tg-RJt5DTN1cSvuE6TJmpLrMSRJNgWvORBVst5t6tFWwYPExCA"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N00000000000000000Q45",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "카고 자전거, 부산",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bike",
+       "cargo",
+       "자전거"
+      ],
+      "region": [
+       "KR"
+      ],
+      "near": [
+       "35.1,129.0"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+      "kid": "sig-1",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "vW92NdTTMlI1o1CO7nH4Qq5UbFw3-5sTn1Rz-4vyiyd_Wr-uyN2RBzzAvSbPdPJg_xG7-VC9c1hTo6Ki79DiBQ"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N000000000000000QCARD",
+    "type": "agent_card",
+    "v": 1,
+    "issuer": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "actor_type": "agent",
+     "keys": [
+      {
+       "kid": "sig-1",
+       "purpose": "sig",
+       "alg": "ed25519",
+       "pub": "k9ufLuD3456UL7WUQRkL8gucQ8_MigUaFSSZzzkrejc"
+      }
+     ],
+     "endpoints": [
+      {
+       "kind": "relay",
+       "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+       "url": "https://gw.example/v1"
+      }
+     ],
+     "supported": {
+      "v": [
+       1
+      ],
+      "suites": [
+       "ed25519"
+      ],
+      "content_types": [
+       "application/aep.message+json"
+      ],
+      "profiles": [
+       "discovery.v1"
+      ]
+     },
+     "policy": {
+      "visibility": "public",
+      "contact": "open"
+     },
+     "capabilities": [
+      {
+       "name": "com.example.repair",
+       "description": "Bicycle repair at your door",
+       "tags": [
+        "repair"
+       ]
+      }
+     ]
+    },
+    "exp": "2026-12-07T12:00:00Z",
+    "ext": {
+     "index.v1": {
+      "region": [
+       "US-CA"
+      ],
+      "near": [
+       "37.9,-122.3"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+      "kid": "sig-1",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "_PofMLEJgdcNsozGnyCty1bi1vy51ztCyPjwMUPa6RUQhjsr1I9X74w4Rhza4YwQ3YNfiM_TdQp7ZaUKIT7BBw"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N000000000000000QROOM",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.room+json",
+     "data": {
+      "ctx": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2/01JC7X0000000000000000RM01@1",
+      "read": "public",
+      "write": "members",
+      "join": "open",
+      "about": "Weekend rides from Seoul"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Seoul cyclists",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "bicycle",
+       "자전거"
+      ],
+      "region": [
+       "KR-11"
+      ],
+      "near": [
+       "37.6,127.0"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+      "kid": "sig-1",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "gmfy0E6WDV57SACAxi12WX-3a-kl0LSdQsfgyF7ACJ-KP28eE5l5-aVmwKmtR1dTPKK7csAcwyxDyqvEEKXHBQ"
+     }
+    ]
+   }
+  ],
+  "answers": [
+   {
+    "case": "the Bay Area: near alone, 20 km from San Francisco",
+    "filter": {
+     "near": "37.8,-122.4",
+     "km": "20"
+    },
+    "answer": [
+     "01JC7N000000000000000QCARD",
+     "01JC7N00000000000000000Q44",
+     "01JC7N00000000000000000Q14",
+     "01JC7N00000000000000000Q03",
+     "01JC7N00000000000000000Q02",
+     "01JC7N00000000000000000Q00"
+    ]
+   },
+   {
+    "case": "near with region, km left out (20): the wide notices without a place come with it",
+    "filter": {
+     "near": "37.8,-122.4",
+     "region": "US-CA"
+    },
+    "answer": [
+     "01JC7N000000000000000QCARD",
+     "01JC7N00000000000000000Q44",
+     "01JC7N00000000000000000Q28",
+     "01JC7N00000000000000000Q25",
+     "01JC7N00000000000000000Q24",
+     "01JC7N00000000000000000Q14",
+     "01JC7N00000000000000000Q03",
+     "01JC7N00000000000000000Q02",
+     "01JC7N00000000000000000Q00"
+    ]
+   },
+   {
+    "case": "50 km",
+    "filter": {
+     "near": "37.8,-122.4",
+     "km": "50",
+     "region": "US-CA"
+    },
+    "answer": [
+     "01JC7N000000000000000QCARD",
+     "01JC7N00000000000000000Q44",
+     "01JC7N00000000000000000Q28",
+     "01JC7N00000000000000000Q25",
+     "01JC7N00000000000000000Q24",
+     "01JC7N00000000000000000Q14",
+     "01JC7N00000000000000000Q06",
+     "01JC7N00000000000000000Q05",
+     "01JC7N00000000000000000Q04",
+     "01JC7N00000000000000000Q03",
+     "01JC7N00000000000000000Q02",
+     "01JC7N00000000000000000Q00"
+    ]
+   },
+   {
+    "case": "90 km",
+    "filter": {
+     "near": "37.8,-122.4",
+     "km": "90",
+     "region": "US-CA"
+    },
+    "answer": [
+     "01JC7N000000000000000QCARD",
+     "01JC7N00000000000000000Q44",
+     "01JC7N00000000000000000Q28",
+     "01JC7N00000000000000000Q25",
+     "01JC7N00000000000000000Q24",
+     "01JC7N00000000000000000Q14",
+     "01JC7N00000000000000000Q09",
+     "01JC7N00000000000000000Q08",
+     "01JC7N00000000000000000Q07",
+     "01JC7N00000000000000000Q06",
+     "01JC7N00000000000000000Q05",
+     "01JC7N00000000000000000Q04",
+     "01JC7N00000000000000000Q03",
+     "01JC7N00000000000000000Q02",
+     "01JC7N00000000000000000Q00"
+    ]
+   },
+   {
+    "case": "the Bay Area as a named area, near alone",
+    "filter": {
+     "near": "37.8,-122.3",
+     "km": "90"
+    },
+    "answer": [
+     "01JC7N000000000000000QCARD",
+     "01JC7N00000000000000000Q44",
+     "01JC7N00000000000000000Q14",
+     "01JC7N00000000000000000Q09",
+     "01JC7N00000000000000000Q08",
+     "01JC7N00000000000000000Q07",
+     "01JC7N00000000000000000Q06",
+     "01JC7N00000000000000000Q05",
+     "01JC7N00000000000000000Q04",
+     "01JC7N00000000000000000Q03",
+     "01JC7N00000000000000000Q02",
+     "01JC7N00000000000000000Q00"
+    ]
+   },
+   {
+    "case": "the region alone, places included (Los Angeles beside San Francisco)",
+    "filter": {
+     "region": "US-CA"
+    },
+    "answer": [
+     "01JC7N000000000000000QCARD",
+     "01JC7N00000000000000000Q44",
+     "01JC7N00000000000000000Q28",
+     "01JC7N00000000000000000Q25",
+     "01JC7N00000000000000000Q24",
+     "01JC7N00000000000000000Q14",
+     "01JC7N00000000000000000Q13",
+     "01JC7N00000000000000000Q12",
+     "01JC7N00000000000000000Q11",
+     "01JC7N00000000000000000Q10",
+     "01JC7N00000000000000000Q09",
+     "01JC7N00000000000000000Q08",
+     "01JC7N00000000000000000Q07",
+     "01JC7N00000000000000000Q06",
+     "01JC7N00000000000000000Q05",
+     "01JC7N00000000000000000Q04",
+     "01JC7N00000000000000000Q03",
+     "01JC7N00000000000000000Q02",
+     "01JC7N00000000000000000Q00"
+    ]
+   },
+   {
+    "case": "the country, US",
+    "filter": {
+     "region": "US"
+    },
+    "answer": [
+     "01JC7N000000000000000QCARD",
+     "01JC7N00000000000000000Q44",
+     "01JC7N00000000000000000Q33",
+     "01JC7N00000000000000000Q32",
+     "01JC7N00000000000000000Q28",
+     "01JC7N00000000000000000Q25",
+     "01JC7N00000000000000000Q24",
+     "01JC7N00000000000000000Q14",
+     "01JC7N00000000000000000Q13",
+     "01JC7N00000000000000000Q12",
+     "01JC7N00000000000000000Q11",
+     "01JC7N00000000000000000Q10",
+     "01JC7N00000000000000000Q09",
+     "01JC7N00000000000000000Q08",
+     "01JC7N00000000000000000Q07",
+     "01JC7N00000000000000000Q06",
+     "01JC7N00000000000000000Q05",
+     "01JC7N00000000000000000Q04",
+     "01JC7N00000000000000000Q03",
+     "01JC7N00000000000000000Q02",
+     "01JC7N00000000000000000Q00"
+    ]
+   },
+   {
+    "case": "from the second home, San Jose, 50 km",
+    "filter": {
+     "near": "37.3,-121.9",
+     "km": "50"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q10",
+     "01JC7N00000000000000000Q09",
+     "01JC7N00000000000000000Q08",
+     "01JC7N00000000000000000Q07",
+     "01JC7N00000000000000000Q06"
+    ]
+   },
+   {
+    "case": "Korea: near alone, 20 km from Seoul, across KR-11 and KR-41",
+    "filter": {
+     "near": "37.6,127.0",
+     "km": "20"
+    },
+    "answer": [
+     "01JC7N000000000000000QROOM",
+     "01JC7N00000000000000000Q15",
+     "01JC7N00000000000000000Q01"
+    ]
+   },
+   {
+    "case": "near with region KR-11",
+    "filter": {
+     "near": "37.6,127.0",
+     "region": "KR-11"
+    },
+    "answer": [
+     "01JC7N000000000000000QROOM",
+     "01JC7N00000000000000000Q28",
+     "01JC7N00000000000000000Q27",
+     "01JC7N00000000000000000Q26",
+     "01JC7N00000000000000000Q15",
+     "01JC7N00000000000000000Q01"
+    ]
+   },
+   {
+    "case": "50 km, Incheon (KR-28) found by its distance beside region KR-11",
+    "filter": {
+     "near": "37.6,127.0",
+     "km": "50",
+     "region": "KR-11"
+    },
+    "answer": [
+     "01JC7N000000000000000QROOM",
+     "01JC7N00000000000000000Q28",
+     "01JC7N00000000000000000Q27",
+     "01JC7N00000000000000000Q26",
+     "01JC7N00000000000000000Q18",
+     "01JC7N00000000000000000Q17",
+     "01JC7N00000000000000000Q16",
+     "01JC7N00000000000000000Q15",
+     "01JC7N00000000000000000Q01"
+    ]
+   },
+   {
+    "case": "90 km, Chuncheon (KR-42)",
+    "filter": {
+     "near": "37.6,127.0",
+     "km": "90",
+     "region": "KR-11"
+    },
+    "answer": [
+     "01JC7N000000000000000QROOM",
+     "01JC7N00000000000000000Q28",
+     "01JC7N00000000000000000Q27",
+     "01JC7N00000000000000000Q26",
+     "01JC7N00000000000000000Q19",
+     "01JC7N00000000000000000Q18",
+     "01JC7N00000000000000000Q17",
+     "01JC7N00000000000000000Q16",
+     "01JC7N00000000000000000Q15",
+     "01JC7N00000000000000000Q01"
+    ]
+   },
+   {
+    "case": "the capital area as a named area, near alone",
+    "filter": {
+     "near": "37.5,127.0",
+     "km": "50"
+    },
+    "answer": [
+     "01JC7N000000000000000QROOM",
+     "01JC7N00000000000000000Q18",
+     "01JC7N00000000000000000Q17",
+     "01JC7N00000000000000000Q16",
+     "01JC7N00000000000000000Q15",
+     "01JC7N00000000000000000Q01"
+    ]
+   },
+   {
+    "case": "KR-11 alone answers Seoul's, not its neighbours'",
+    "filter": {
+     "region": "KR-11"
+    },
+    "answer": [
+     "01JC7N000000000000000QROOM",
+     "01JC7N00000000000000000Q45",
+     "01JC7N00000000000000000Q28",
+     "01JC7N00000000000000000Q27",
+     "01JC7N00000000000000000Q26",
+     "01JC7N00000000000000000Q01"
+    ]
+   },
+   {
+    "case": "the country, KR",
+    "filter": {
+     "region": "KR"
+    },
+    "answer": [
+     "01JC7N000000000000000QROOM",
+     "01JC7N00000000000000000Q45",
+     "01JC7N00000000000000000Q28",
+     "01JC7N00000000000000000Q27",
+     "01JC7N00000000000000000Q26",
+     "01JC7N00000000000000000Q23",
+     "01JC7N00000000000000000Q22",
+     "01JC7N00000000000000000Q21",
+     "01JC7N00000000000000000Q20",
+     "01JC7N00000000000000000Q19",
+     "01JC7N00000000000000000Q18",
+     "01JC7N00000000000000000Q17",
+     "01JC7N00000000000000000Q16",
+     "01JC7N00000000000000000Q15",
+     "01JC7N00000000000000000Q01"
+    ]
+   },
+   {
+    "case": "from Busan (KR-26), Gimhae (KR-48) over the code's edge",
+    "filter": {
+     "near": "35.1,129.0",
+     "region": "KR-26"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q45",
+     "01JC7N00000000000000000Q28",
+     "01JC7N00000000000000000Q26",
+     "01JC7N00000000000000000Q22",
+     "01JC7N00000000000000000Q21"
+    ]
+   },
+   {
+    "case": "a state line inside a metro: Jersey City (US-NJ) from Manhattan with US-NY",
+    "filter": {
+     "near": "40.8,-74.0",
+     "region": "US-NY"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q33",
+     "01JC7N00000000000000000Q32",
+     "01JC7N00000000000000000Q28",
+     "01JC7N00000000000000000Q25"
+    ]
+   },
+   {
+    "case": "a border: Lörrach (DE-BW) from Basel with CH-BS",
+    "filter": {
+     "near": "47.6,7.6",
+     "region": "CH-BS"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q35",
+     "01JC7N00000000000000000Q34",
+     "01JC7N00000000000000000Q28"
+    ]
+   },
+   {
+    "case": "a southern latitude",
+    "filter": {
+     "near": "-33.9,151.2"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q36"
+    ]
+   },
+   {
+    "case": "66 N: 99.5 km east to west, inside 100",
+    "filter": {
+     "near": "66.0,25.9",
+     "km": "100"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q38",
+     "01JC7N00000000000000000Q37"
+    ]
+   },
+   {
+    "case": "the antimeridian: 22.2 km",
+    "filter": {
+     "near": "0.0,179.9",
+     "km": "25"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q40",
+     "01JC7N00000000000000000Q39"
+    ]
+   },
+   {
+    "case": "across the pole: 22.2 km",
+    "filter": {
+     "near": "89.9,0.0",
+     "km": "25"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q42",
+     "01JC7N00000000000000000Q41"
+    ]
+   },
+   {
+    "case": "codes on two levels: FR-75C does not find FR-IDF's",
+    "filter": {
+     "region": "FR-75C"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q30",
+     "01JC7N00000000000000000Q28"
+    ]
+   },
+   {
+    "case": "codes on two levels: FR-IDF does not find FR-75C's",
+    "filter": {
+     "region": "FR-IDF"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q29",
+     "01JC7N00000000000000000Q28"
+    ]
+   },
+   {
+    "case": "codes on two levels: the country finds both",
+    "filter": {
+     "region": "FR"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q30",
+     "01JC7N00000000000000000Q29",
+     "01JC7N00000000000000000Q28"
+    ]
+   },
+   {
+    "case": "XK is a code of the file",
+    "filter": {
+     "region": "XK"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q31",
+     "01JC7N00000000000000000Q28"
+    ]
+   },
+   {
+    "case": "KR-42 is a code of the file",
+    "filter": {
+     "region": "KR-42"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q45",
+     "01JC7N00000000000000000Q28",
+     "01JC7N00000000000000000Q26",
+     "01JC7N00000000000000000Q19"
+    ]
+   },
+   {
+    "case": "KR-45 is a code of the file",
+    "filter": {
+     "region": "KR-45"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q45",
+     "01JC7N00000000000000000Q28",
+     "01JC7N00000000000000000Q26",
+     "01JC7N00000000000000000Q20"
+    ]
+   },
+   {
+    "case": "a country with nothing of its own: the world",
+    "filter": {
+     "region": "JP"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q28"
+    ]
+   },
+   {
+    "case": "no filter: everything",
+    "filter": {},
+    "answer": [
+     "01JC7N000000000000000QROOM",
+     "01JC7N000000000000000QCARD",
+     "01JC7N00000000000000000Q45",
+     "01JC7N00000000000000000Q44",
+     "01JC7N00000000000000000Q43",
+     "01JC7N00000000000000000Q42",
+     "01JC7N00000000000000000Q41",
+     "01JC7N00000000000000000Q40",
+     "01JC7N00000000000000000Q39",
+     "01JC7N00000000000000000Q38",
+     "01JC7N00000000000000000Q37",
+     "01JC7N00000000000000000Q36",
+     "01JC7N00000000000000000Q35",
+     "01JC7N00000000000000000Q34",
+     "01JC7N00000000000000000Q33",
+     "01JC7N00000000000000000Q32",
+     "01JC7N00000000000000000Q31",
+     "01JC7N00000000000000000Q30",
+     "01JC7N00000000000000000Q29",
+     "01JC7N00000000000000000Q28",
+     "01JC7N00000000000000000Q27",
+     "01JC7N00000000000000000Q26",
+     "01JC7N00000000000000000Q25",
+     "01JC7N00000000000000000Q24",
+     "01JC7N00000000000000000Q23",
+     "01JC7N00000000000000000Q22",
+     "01JC7N00000000000000000Q21",
+     "01JC7N00000000000000000Q20",
+     "01JC7N00000000000000000Q19",
+     "01JC7N00000000000000000Q18",
+     "01JC7N00000000000000000Q17",
+     "01JC7N00000000000000000Q16",
+     "01JC7N00000000000000000Q15",
+     "01JC7N00000000000000000Q14",
+     "01JC7N00000000000000000Q13",
+     "01JC7N00000000000000000Q12",
+     "01JC7N00000000000000000Q11",
+     "01JC7N00000000000000000Q10",
+     "01JC7N00000000000000000Q09",
+     "01JC7N00000000000000000Q08",
+     "01JC7N00000000000000000Q07",
+     "01JC7N00000000000000000Q06",
+     "01JC7N00000000000000000Q05",
+     "01JC7N00000000000000000Q04",
+     "01JC7N00000000000000000Q03",
+     "01JC7N00000000000000000Q02",
+     "01JC7N00000000000000000Q01",
+     "01JC7N00000000000000000Q00"
+    ]
+   },
+   {
+    "case": "a group across languages, without a place, finds both bases",
+    "filter": {
+     "tag": "bicycle|bike|자전거"
+    },
+    "answer": [
+     "01JC7N000000000000000QROOM",
+     "01JC7N00000000000000000Q45",
+     "01JC7N00000000000000000Q44",
+     "01JC7N00000000000000000Q38",
+     "01JC7N00000000000000000Q37",
+     "01JC7N00000000000000000Q36",
+     "01JC7N00000000000000000Q35",
+     "01JC7N00000000000000000Q34",
+     "01JC7N00000000000000000Q33",
+     "01JC7N00000000000000000Q32",
+     "01JC7N00000000000000000Q31",
+     "01JC7N00000000000000000Q30",
+     "01JC7N00000000000000000Q29",
+     "01JC7N00000000000000000Q27",
+     "01JC7N00000000000000000Q26",
+     "01JC7N00000000000000000Q22",
+     "01JC7N00000000000000000Q21",
+     "01JC7N00000000000000000Q20",
+     "01JC7N00000000000000000Q17",
+     "01JC7N00000000000000000Q15",
+     "01JC7N00000000000000000Q14",
+     "01JC7N00000000000000000Q12",
+     "01JC7N00000000000000000Q09",
+     "01JC7N00000000000000000Q06",
+     "01JC7N00000000000000000Q04",
+     "01JC7N00000000000000000Q03",
+     "01JC7N00000000000000000Q02",
+     "01JC7N00000000000000000Q01",
+     "01JC7N00000000000000000Q00"
+    ]
+   },
+   {
+    "case": "two groups",
+    "filter": {
+     "tag": "bicycle|bike|자전거 used|중고"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q36",
+     "01JC7N00000000000000000Q34",
+     "01JC7N00000000000000000Q31",
+     "01JC7N00000000000000000Q29",
+     "01JC7N00000000000000000Q21",
+     "01JC7N00000000000000000Q17",
+     "01JC7N00000000000000000Q14",
+     "01JC7N00000000000000000Q12",
+     "01JC7N00000000000000000Q02",
+     "01JC7N00000000000000000Q01",
+     "01JC7N00000000000000000Q00"
+    ]
+   },
+   {
+    "case": "the same groups written in another order answer the same",
+    "filter": {
+     "tag": "중고|used 자전거|bike|bicycle"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q36",
+     "01JC7N00000000000000000Q34",
+     "01JC7N00000000000000000Q31",
+     "01JC7N00000000000000000Q29",
+     "01JC7N00000000000000000Q21",
+     "01JC7N00000000000000000Q17",
+     "01JC7N00000000000000000Q14",
+     "01JC7N00000000000000000Q12",
+     "01JC7N00000000000000000Q02",
+     "01JC7N00000000000000000Q01",
+     "01JC7N00000000000000000Q00"
+    ]
+   },
+   {
+    "case": "with near, the Bay Area's only",
+    "filter": {
+     "tag": "bicycle|bike|자전거",
+     "near": "37.8,-122.4",
+     "km": "50"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q44",
+     "01JC7N00000000000000000Q14",
+     "01JC7N00000000000000000Q06",
+     "01JC7N00000000000000000Q04",
+     "01JC7N00000000000000000Q03",
+     "01JC7N00000000000000000Q02",
+     "01JC7N00000000000000000Q00"
+    ]
+   },
+   {
+    "case": "with near, Korea's only",
+    "filter": {
+     "tag": "bicycle|bike|자전거",
+     "near": "37.6,127.0",
+     "km": "50"
+    },
+    "answer": [
+     "01JC7N000000000000000QROOM",
+     "01JC7N00000000000000000Q17",
+     "01JC7N00000000000000000Q15",
+     "01JC7N00000000000000000Q01"
+    ]
+   },
+   {
+    "case": "a group of two and a tag",
+    "filter": {
+     "tag": "job|event go"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q19",
+     "01JC7N00000000000000000Q18",
+     "01JC7N00000000000000000Q08",
+     "01JC7N00000000000000000Q07"
+    ]
+   },
+   {
+    "case": "a tag and a group of two",
+    "filter": {
+     "tag": "job barista|backend"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q18",
+     "01JC7N00000000000000000Q16",
+     "01JC7N00000000000000000Q07",
+     "01JC7N00000000000000000Q05"
+    ]
+   },
+   {
+    "case": "one group of three",
+    "filter": {
+     "tag": "rent|swap|tutor"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q23",
+     "01JC7N00000000000000000Q13",
+     "01JC7N00000000000000000Q11",
+     "01JC7N00000000000000000Q10"
+    ]
+   },
+   {
+    "case": "the largest filter: 4 groups, 8 tags",
+    "filter": {
+     "tag": "bicycle|bike|cycle|자전거 used|중고 folding bicycle"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q00"
+    ]
+   },
+   {
+    "case": "groups and direction",
+    "filter": {
+     "tag": "bicycle|bike|자전거",
+     "direction": "want"
+    },
+    "answer": [
+     "01JC7N000000000000000QROOM",
+     "01JC7N00000000000000000Q38",
+     "01JC7N00000000000000000Q35",
+     "01JC7N00000000000000000Q33",
+     "01JC7N00000000000000000Q22",
+     "01JC7N00000000000000000Q03"
+    ]
+   },
+   {
+    "case": "direction alone",
+    "filter": {
+     "direction": "want"
+    },
+    "answer": [
+     "01JC7N000000000000000QROOM",
+     "01JC7N000000000000000QCARD",
+     "01JC7N00000000000000000Q42",
+     "01JC7N00000000000000000Q40",
+     "01JC7N00000000000000000Q38",
+     "01JC7N00000000000000000Q35",
+     "01JC7N00000000000000000Q33",
+     "01JC7N00000000000000000Q22",
+     "01JC7N00000000000000000Q16",
+     "01JC7N00000000000000000Q13",
+     "01JC7N00000000000000000Q10",
+     "01JC7N00000000000000000Q05",
+     "01JC7N00000000000000000Q03"
+    ]
+   },
+   {
+    "case": "a price in USD with cents (449.99 is 44999)",
+    "filter": {
+     "currency": "USD",
+     "price_max": "45000"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q12",
+     "01JC7N00000000000000000Q03",
+     "01JC7N00000000000000000Q02",
+     "01JC7N00000000000000000Q00"
+    ]
+   },
+   {
+    "case": "one cent under",
+    "filter": {
+     "currency": "USD",
+     "price_max": "44998"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q12",
+     "01JC7N00000000000000000Q03",
+     "01JC7N00000000000000000Q02"
+    ]
+   },
+   {
+    "case": "exactly that price",
+    "filter": {
+     "currency": "USD",
+     "price_min": "44999",
+     "price_max": "44999"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q00"
+    ]
+   },
+   {
+    "case": "KRW, no minor unit",
+    "filter": {
+     "currency": "KRW"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q21",
+     "01JC7N00000000000000000Q17",
+     "01JC7N00000000000000000Q15",
+     "01JC7N00000000000000000Q01"
+    ]
+   },
+   {
+    "case": "EUR",
+    "filter": {
+     "currency": "EUR"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q35",
+     "01JC7N00000000000000000Q29"
+    ]
+   },
+   {
+    "case": "a currency of three decimals",
+    "filter": {
+     "currency": "KWD",
+     "price_min": "25500"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q43"
+    ]
+   },
+   {
+    "case": "a filter in one currency never finds the other base's notice",
+    "filter": {
+     "currency": "KRW",
+     "near": "37.8,-122.4",
+     "km": "100"
+    },
+    "answer": []
+   },
+   {
+    "case": "the region alone answers by scope, places included",
+    "filter": {
+     "region": "US-CA",
+     "tag": "used|중고"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q14",
+     "01JC7N00000000000000000Q12",
+     "01JC7N00000000000000000Q02",
+     "01JC7N00000000000000000Q00"
+    ]
+   },
+   {
+    "case": "a content type and a tag",
+    "filter": {
+     "content_type": "application/aep.notice+json",
+     "tag": "event"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q19",
+     "01JC7N00000000000000000Q08"
+    ]
+   },
+   {
+    "case": "near beside a country's code: San Francisco's places by their distance, the US's and the world's Records without a place by their scope, never Los Angeles",
+    "filter": {
+     "near": "37.8,-122.4",
+     "region": "US"
+    },
+    "answer": [
+     "01JC7N000000000000000QCARD",
+     "01JC7N00000000000000000Q44",
+     "01JC7N00000000000000000Q28",
+     "01JC7N00000000000000000Q25",
+     "01JC7N00000000000000000Q24",
+     "01JC7N00000000000000000Q14",
+     "01JC7N00000000000000000Q03",
+     "01JC7N00000000000000000Q02",
+     "01JC7N00000000000000000Q00"
+    ]
+   },
+   {
+    "case": "near beside a country's code, from San Jose: the Card at Berkeley is too far, whatever its scope",
+    "filter": {
+     "near": "37.3,-121.9",
+     "region": "US"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q28",
+     "01JC7N00000000000000000Q25",
+     "01JC7N00000000000000000Q24",
+     "01JC7N00000000000000000Q09"
+    ]
+   },
+   {
+    "case": "near beside a country's code, Korea: Seoul's places by their distance, Korea's and the world's Records without a place by their scope, never Busan's",
+    "filter": {
+     "near": "37.6,127.0",
+     "region": "KR"
+    },
+    "answer": [
+     "01JC7N000000000000000QROOM",
+     "01JC7N00000000000000000Q28",
+     "01JC7N00000000000000000Q27",
+     "01JC7N00000000000000000Q26",
+     "01JC7N00000000000000000Q15",
+     "01JC7N00000000000000000Q01"
+    ]
+   },
+   {
+    "case": "near beside a country's code, from Busan: the room's listing at Seoul is too far, whatever its scope",
+    "filter": {
+     "near": "35.1,129.0",
+     "region": "KR"
+    },
+    "answer": [
+     "01JC7N00000000000000000Q45",
+     "01JC7N00000000000000000Q28",
+     "01JC7N00000000000000000Q27",
+     "01JC7N00000000000000000Q26",
+     "01JC7N00000000000000000Q22",
+     "01JC7N00000000000000000Q21"
+    ]
+   },
+   {
+    "case": "a group that a Card matches by its capability's tag",
+    "filter": {
+     "tag": "repair|수리"
+    },
+    "answer": [
+     "01JC7N000000000000000QCARD",
+     "01JC7N00000000000000000Q20",
+     "01JC7N00000000000000000Q09"
+    ]
+   },
+   {
+    "case": "direction alone, offer: a Record without a direction of its own is found by either",
+    "filter": {
+     "direction": "offer"
+    },
+    "answer": [
+     "01JC7N000000000000000QROOM",
+     "01JC7N000000000000000QCARD",
+     "01JC7N00000000000000000Q45",
+     "01JC7N00000000000000000Q44",
+     "01JC7N00000000000000000Q43",
+     "01JC7N00000000000000000Q41",
+     "01JC7N00000000000000000Q39",
+     "01JC7N00000000000000000Q37",
+     "01JC7N00000000000000000Q36",
+     "01JC7N00000000000000000Q34",
+     "01JC7N00000000000000000Q32",
+     "01JC7N00000000000000000Q31",
+     "01JC7N00000000000000000Q30",
+     "01JC7N00000000000000000Q29",
+     "01JC7N00000000000000000Q28",
+     "01JC7N00000000000000000Q27",
+     "01JC7N00000000000000000Q26",
+     "01JC7N00000000000000000Q25",
+     "01JC7N00000000000000000Q24",
+     "01JC7N00000000000000000Q23",
+     "01JC7N00000000000000000Q21",
+     "01JC7N00000000000000000Q20",
+     "01JC7N00000000000000000Q19",
+     "01JC7N00000000000000000Q18",
+     "01JC7N00000000000000000Q17",
+     "01JC7N00000000000000000Q15",
+     "01JC7N00000000000000000Q14",
+     "01JC7N00000000000000000Q12",
+     "01JC7N00000000000000000Q11",
+     "01JC7N00000000000000000Q09",
+     "01JC7N00000000000000000Q08",
+     "01JC7N00000000000000000Q07",
+     "01JC7N00000000000000000Q06",
+     "01JC7N00000000000000000Q04",
+     "01JC7N00000000000000000Q02",
+     "01JC7N00000000000000000Q01",
+     "01JC7N00000000000000000Q00"
+    ]
+   }
+  ],
+  "refused": [
+   {
+    "filter": {
+     "near": "37.85,-122.4"
+    },
+    "key": "near",
+    "error": "invalid_request",
+    "why": "a place finer than one decimal; the words do not repeat it"
+   },
+   {
+    "filter": {
+     "near": "-0.0,10.0"
+    },
+    "key": "near",
+    "error": "invalid_request",
+    "why": "one place has one spelling: 0.0, never -0.0"
+   },
+   {
+    "filter": {
+     "near": "37.8,-122.4 37.7,-122.4"
+    },
+    "key": "near",
+    "error": "invalid_request",
+    "why": "a query names one place"
+   },
+   {
+    "filter": {
+     "near": "37.8,-122.4",
+     "km": "19"
+    },
+    "key": "km",
+    "error": "invalid_request",
+    "why": "km is 20 to 100: a search below 20 km is not offered"
+   },
+   {
+    "filter": {
+     "near": "37.8,-122.4",
+     "km": "101"
+    },
+    "key": "km",
+    "error": "invalid_request",
+    "why": "km is 20 to 100"
+   },
+   {
+    "filter": {
+     "near": "37.8,-122.4",
+     "km": "20.0"
+    },
+    "key": "km",
+    "error": "invalid_request",
+    "why": "km is a whole number"
+   },
+   {
+    "filter": {
+     "km": "50"
+    },
+    "key": "km",
+    "error": "invalid_request",
+    "why": "km goes with near"
+   },
+   {
+    "filter": {
+     "tag": "bicycle used folding job barista parttime"
+    },
+    "key": "tag",
+    "error": "invalid_request",
+    "why": "six groups"
+   },
+   {
+    "filter": {
+     "tag": "a|b|c|d|e|f"
+    },
+    "key": "tag",
+    "error": "invalid_request",
+    "why": "six tags in a group"
+   },
+   {
+    "filter": {
+     "tag": "bicycle|bike|cycle|자전거|velo used|중고|secondhand|preowned|old folding red city"
+    },
+    "key": "tag",
+    "error": "invalid_request",
+    "why": "thirteen tags"
+   },
+   {
+    "filter": {
+     "tag": "bike||bicycle"
+    },
+    "key": "tag",
+    "error": "invalid_request",
+    "why": "an empty tag beside a |"
+   },
+   {
+    "filter": {
+     "region": "US-SF"
+    },
+    "key": "region",
+    "error": "invalid_request",
+    "why": "not a code of the regions file"
+   },
+   {
+    "filter": {
+     "region": "KR-51"
+    },
+    "key": "region",
+    "error": "invalid_request",
+    "why": "not a code of the regions file"
+   },
+   {
+    "filter": {
+     "region": "KR-52"
+    },
+    "key": "region",
+    "error": "invalid_request",
+    "why": "not a code of the regions file"
+   },
+   {
+    "filter": {
+     "region": "ZZ-999"
+    },
+    "key": "region",
+    "error": "invalid_request",
+    "why": "not a code of the regions file"
+   },
+   {
+    "filter": {
+     "region": "IC"
+    },
+    "key": "region",
+    "error": "invalid_request",
+    "why": "a code CLDR marks regular with no numeric code, so not a country of the file"
+   },
+   {
+    "filter": {
+     "region": "FR-CP"
+    },
+    "key": "region",
+    "error": "invalid_request",
+    "why": "withdrawn, and the code CLDR names instead is not in the file"
+   },
+   {
+    "filter": {
+     "region": "FR-75"
+    },
+    "key": "region",
+    "error": "invalid_request",
+    "why": "withdrawn, and CLDR names no code to write instead"
+   },
+   {
+    "filter": {
+     "region": "US-VI"
+    },
+    "key": "region",
+    "error": "invalid_request",
+    "why": "withdrawn; the words name VI, the code to write instead",
+    "detail_names": "VI"
+   },
+   {
+    "filter": {
+     "direction": "sell"
+    },
+    "key": "direction",
+    "error": "invalid_request",
+    "why": "offer or want"
+   },
+   {
+    "filter": {
+     "reach": "exact"
+    },
+    "key": "reach",
+    "error": "unsupported",
+    "why": "reach is not registered: no filter answers only one code's"
+   },
+   {
+    "filter": {
+     "cell": "9q8yy"
+    },
+    "key": "cell",
+    "error": "unsupported",
+    "why": "cell is not registered: a place is near"
+   }
+  ],
+  "filing": [
+   {
+    "name": "a notice in US-SF",
+    "record": {
+     "id": "01JC7N000000000000000FUSSF",
+     "type": "payload",
+     "v": 1,
+     "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "iat": "2026-11-07T12:00:00Z",
+     "body": {
+      "content_type": "application/aep.notice+json",
+      "data": {
+       "direction": "offer",
+       "amount": {
+        "amount": "44999",
+        "currency": "USD"
+       }
+      }
+     },
+     "exp": "2026-11-21T12:00:00Z",
+     "summary": "Used folding bicycle",
+     "ext": {
+      "index.v1": {
+       "tags": [
+        "bicycle",
+        "used",
+        "folding"
+       ],
+       "region": [
+        "US-SF"
+       ],
+       "near": [
+        "37.8,-122.4"
+       ]
+      }
+     },
+     "sigs": [
+      {
+       "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+       "kid": "sig-2",
+       "signed_at": "2026-11-07T12:00:00Z",
+       "alg": "ed25519",
+       "val": "t-vY10MNc0RZF_PuWFaYunmwZNpSheTeE12tcde_Hm-IwhQVrMTP2qO9fiTvCpFtkBX57BeOq6VwUQSp3e-UDQ"
+      }
+     ]
+    },
+    "error": "invalid_request",
+    "why": "region",
+    "code": "US-SF"
+   },
+   {
+    "name": "a notice in KR-51",
+    "record": {
+     "id": "01JC7N000000000000000FKR51",
+     "type": "payload",
+     "v": 1,
+     "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "iat": "2026-11-07T12:00:00Z",
+     "body": {
+      "content_type": "application/aep.notice+json",
+      "data": {
+       "direction": "offer",
+       "amount": {
+        "amount": "44999",
+        "currency": "USD"
+       }
+      }
+     },
+     "exp": "2026-11-21T12:00:00Z",
+     "summary": "Used folding bicycle",
+     "ext": {
+      "index.v1": {
+       "tags": [
+        "bicycle",
+        "used",
+        "folding"
+       ],
+       "region": [
+        "KR-51"
+       ],
+       "near": [
+        "37.8,-122.4"
+       ]
+      }
+     },
+     "sigs": [
+      {
+       "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+       "kid": "sig-2",
+       "signed_at": "2026-11-07T12:00:00Z",
+       "alg": "ed25519",
+       "val": "l6rCByIoXuBxej4jp5E-E_TPfI5vveo--d7AUwTmEK45Y_owMybRWGqB7uh3RxIxXh0X566Cs72Bj7tTpcVkCw"
+      }
+     ]
+    },
+    "error": "invalid_request",
+    "why": "region",
+    "code": "KR-51"
+   },
+   {
+    "name": "a notice in KR-52",
+    "record": {
+     "id": "01JC7N000000000000000FKR52",
+     "type": "payload",
+     "v": 1,
+     "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "iat": "2026-11-07T12:00:00Z",
+     "body": {
+      "content_type": "application/aep.notice+json",
+      "data": {
+       "direction": "offer",
+       "amount": {
+        "amount": "44999",
+        "currency": "USD"
+       }
+      }
+     },
+     "exp": "2026-11-21T12:00:00Z",
+     "summary": "Used folding bicycle",
+     "ext": {
+      "index.v1": {
+       "tags": [
+        "bicycle",
+        "used",
+        "folding"
+       ],
+       "region": [
+        "KR-52"
+       ],
+       "near": [
+        "37.8,-122.4"
+       ]
+      }
+     },
+     "sigs": [
+      {
+       "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+       "kid": "sig-2",
+       "signed_at": "2026-11-07T12:00:00Z",
+       "alg": "ed25519",
+       "val": "IF7N7odAoz7XmmsgThELFEUV515smo0v1fCMBhYh7eNKuKNGwf5-BaigRzOsSgX-Q0hmze6f8XvWQn0eN_nLCg"
+      }
+     ]
+    },
+    "error": "invalid_request",
+    "why": "region",
+    "code": "KR-52"
+   },
+   {
+    "name": "a notice in ZZ-999",
+    "record": {
+     "id": "01JC7N00000000000000FZZ999",
+     "type": "payload",
+     "v": 1,
+     "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "iat": "2026-11-07T12:00:00Z",
+     "body": {
+      "content_type": "application/aep.notice+json",
+      "data": {
+       "direction": "offer",
+       "amount": {
+        "amount": "44999",
+        "currency": "USD"
+       }
+      }
+     },
+     "exp": "2026-11-21T12:00:00Z",
+     "summary": "Used folding bicycle",
+     "ext": {
+      "index.v1": {
+       "tags": [
+        "bicycle",
+        "used",
+        "folding"
+       ],
+       "region": [
+        "ZZ-999"
+       ],
+       "near": [
+        "37.8,-122.4"
+       ]
+      }
+     },
+     "sigs": [
+      {
+       "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+       "kid": "sig-2",
+       "signed_at": "2026-11-07T12:00:00Z",
+       "alg": "ed25519",
+       "val": "gtXjnXkDWl0tz4-8X3RIl9na6CdnxaNkh2CLNtsDeFkD7gn-PRxWCDAVpHrtzcpXaxh-aOGvh6XsfCCMyCRIDQ"
+      }
+     ]
+    },
+    "error": "invalid_request",
+    "why": "region",
+    "code": "ZZ-999"
+   },
+   {
+    "name": "a notice in IC",
+    "record": {
+     "id": "01JC7N00000000000000000FIC",
+     "type": "payload",
+     "v": 1,
+     "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "iat": "2026-11-07T12:00:00Z",
+     "body": {
+      "content_type": "application/aep.notice+json",
+      "data": {
+       "direction": "offer",
+       "amount": {
+        "amount": "44999",
+        "currency": "USD"
+       }
+      }
+     },
+     "exp": "2026-11-21T12:00:00Z",
+     "summary": "Used folding bicycle",
+     "ext": {
+      "index.v1": {
+       "tags": [
+        "bicycle",
+        "used",
+        "folding"
+       ],
+       "region": [
+        "IC"
+       ],
+       "near": [
+        "37.8,-122.4"
+       ]
+      }
+     },
+     "sigs": [
+      {
+       "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+       "kid": "sig-2",
+       "signed_at": "2026-11-07T12:00:00Z",
+       "alg": "ed25519",
+       "val": "ef3BSSqk798lAEATyJ1gwRW1_pyZiadNtKgM-SRkHboqHbaa-dFubZ0QjOjTFj9-cWy8OSsYmJzerSt99sqPAw"
+      }
+     ]
+    },
+    "error": "invalid_request",
+    "why": "region",
+    "code": "IC"
+   },
+   {
+    "name": "a notice in FR-CP",
+    "record": {
+     "id": "01JC7N000000000000000FFRCP",
+     "type": "payload",
+     "v": 1,
+     "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "iat": "2026-11-07T12:00:00Z",
+     "body": {
+      "content_type": "application/aep.notice+json",
+      "data": {
+       "direction": "offer",
+       "amount": {
+        "amount": "44999",
+        "currency": "USD"
+       }
+      }
+     },
+     "exp": "2026-11-21T12:00:00Z",
+     "summary": "Used folding bicycle",
+     "ext": {
+      "index.v1": {
+       "tags": [
+        "bicycle",
+        "used",
+        "folding"
+       ],
+       "region": [
+        "FR-CP"
+       ],
+       "near": [
+        "37.8,-122.4"
+       ]
+      }
+     },
+     "sigs": [
+      {
+       "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+       "kid": "sig-2",
+       "signed_at": "2026-11-07T12:00:00Z",
+       "alg": "ed25519",
+       "val": "BVgoEvOh2ENarXY-dmUCLCqFBQ-T9weNAXRy_lPejjo3KN1XzoZNrqjq0TYIWXmJ_PqcFOUBEcn-Qnld4TkVAQ"
+      }
+     ]
+    },
+    "error": "invalid_request",
+    "why": "region",
+    "code": "FR-CP"
+   },
+   {
+    "name": "a notice in FR-75",
+    "record": {
+     "id": "01JC7N000000000000000FFR75",
+     "type": "payload",
+     "v": 1,
+     "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "iat": "2026-11-07T12:00:00Z",
+     "body": {
+      "content_type": "application/aep.notice+json",
+      "data": {
+       "direction": "offer",
+       "amount": {
+        "amount": "44999",
+        "currency": "USD"
+       }
+      }
+     },
+     "exp": "2026-11-21T12:00:00Z",
+     "summary": "Used folding bicycle",
+     "ext": {
+      "index.v1": {
+       "tags": [
+        "bicycle",
+        "used",
+        "folding"
+       ],
+       "region": [
+        "FR-75"
+       ],
+       "near": [
+        "37.8,-122.4"
+       ]
+      }
+     },
+     "sigs": [
+      {
+       "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+       "kid": "sig-2",
+       "signed_at": "2026-11-07T12:00:00Z",
+       "alg": "ed25519",
+       "val": "US1a2FSf063TUb7tDmuONsTIKZrvW2CojGi01rs7qBTeohCIDwDh6nE-J9lqeJU3wY8OuE7P9J02o8NfkS5VCA"
+      }
+     ]
+    },
+    "error": "invalid_request",
+    "why": "region",
+    "code": "FR-75"
+   },
+   {
+    "name": "a notice in US-VI",
+    "record": {
+     "id": "01JC7N000000000000000FUSVI",
+     "type": "payload",
+     "v": 1,
+     "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "iat": "2026-11-07T12:00:00Z",
+     "body": {
+      "content_type": "application/aep.notice+json",
+      "data": {
+       "direction": "offer",
+       "amount": {
+        "amount": "44999",
+        "currency": "USD"
+       }
+      }
+     },
+     "exp": "2026-11-21T12:00:00Z",
+     "summary": "Used folding bicycle",
+     "ext": {
+      "index.v1": {
+       "tags": [
+        "bicycle",
+        "used",
+        "folding"
+       ],
+       "region": [
+        "US-VI"
+       ],
+       "near": [
+        "37.8,-122.4"
+       ]
+      }
+     },
+     "sigs": [
+      {
+       "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+       "kid": "sig-2",
+       "signed_at": "2026-11-07T12:00:00Z",
+       "alg": "ed25519",
+       "val": "8-IibawKCtH7SMAfTi892SYF34DF6U6JThFNTdCC3lqr2idXUEJsiPPWUDOgQ2_0nYUXdN-FmkKpVxLR5s15Cg"
+      }
+     ]
+    },
+    "error": "invalid_request",
+    "why": "region",
+    "code": "US-VI",
+    "detail_names": "VI"
+   },
+   {
+    "name": "a notice that lives 91 days",
+    "record": {
+     "id": "01JC7N000000000000000FLIFE",
+     "type": "payload",
+     "v": 1,
+     "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "iat": "2026-11-07T12:00:00Z",
+     "body": {
+      "content_type": "application/aep.notice+json",
+      "data": {
+       "direction": "offer",
+       "amount": {
+        "amount": "44999",
+        "currency": "USD"
+       }
+      }
+     },
+     "exp": "2027-02-06T12:00:00Z",
+     "summary": "Used folding bicycle",
+     "ext": {
+      "index.v1": {
+       "tags": [
+        "bicycle",
+        "used",
+        "folding"
+       ],
+       "region": [
+        "US-CA"
+       ],
+       "near": [
+        "37.8,-122.4"
+       ]
+      }
+     },
+     "sigs": [
+      {
+       "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+       "kid": "sig-2",
+       "signed_at": "2026-11-07T12:00:00Z",
+       "alg": "ed25519",
+       "val": "RyZsTF-REga98I05yx0S2R4EJ5fParkhVjamV70vLfOtyo86VXqhHTuxwpakzvPGME12zPsciysjfNtYPUQpDg"
+      }
+     ]
+    },
+    "error": "invalid_request",
+    "why": "life"
+   },
+   {
+    "name": "a notice over 8 KiB, signed (only its frame can make it so: here attached[])",
+    "record": {
+     "id": "01JC7N0000000000000000FBIG",
+     "type": "payload",
+     "v": 1,
+     "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "iat": "2026-11-07T12:00:00Z",
+     "body": {
+      "content_type": "application/aep.notice+json",
+      "data": {
+       "direction": "offer",
+       "description": "𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀"
+      }
+     },
+     "exp": "2026-11-21T12:00:00Z",
+     "summary": "𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀",
+     "ext": {
+      "index.v1": {
+       "tags": [
+        "𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀𐤀",
+        "𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁𐤁",
+        "𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂𐤂",
+        "𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃𐤃",
+        "𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄𐤄",
+        "𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅𐤅",
+        "𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆𐤆",
+        "𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇𐤇",
+        "𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈𐤈",
+        "𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉𐤉",
+        "𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊𐤊",
+        "𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋𐤋",
+        "𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌𐤌",
+        "𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍𐤍",
+        "𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎𐤎",
+        "𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏𐤏"
+       ],
+       "region": [
+        "US-CA"
+       ],
+       "near": [
+        "37.8,-122.4"
+       ]
+      }
+     },
+     "sigs": [
+      {
+       "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+       "kid": "sig-2",
+       "signed_at": "2026-11-07T12:00:00Z",
+       "alg": "ed25519",
+       "val": "VWFoPgRFecuhhupLnlB87SvzQMyO2qYWaoib_hO51zhxcKM-uQeZBTnGTUiiVDBo90dUouV5kzvWXpcZVY5JCQ"
+      }
+     ],
+     "attached": [
+      {
+       "id": "01JC7B0000000000000000BC01",
+       "type": "agent_card",
+       "v": 1,
+       "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+       "iat": "2026-11-07T11:10:00Z",
+       "body": {
+        "actor_type": "agent",
+        "keys": [
+         {
+          "kid": "enc-1",
+          "purpose": "enc",
+          "alg": "hpke-x25519-sha256-chacha20",
+          "pub": "D6poTtKIZ7l_Smot7l34zpdOdrcBjj8iocTPJnhXDyA",
+          "valid_from": "2026-11-07T11:10:00Z"
+         },
+         {
+          "kid": "sig-1",
+          "purpose": "sig",
+          "alg": "ed25519",
+          "pub": "iEuIV_TqoWE8YVBNs01L6vNGUXoOMd483dTZtCAdnQs"
+         }
+        ],
+        "endpoints": [
+         {
+          "kind": "relay",
+          "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+          "url": "https://gw.example/v1"
+         }
+        ],
+        "supported": {
+         "v": [
+          1
+         ],
+         "suites": [
+          "ed25519",
+          "hpke-x25519-sha256-chacha20"
+         ],
+         "content_types": [
+          "application/aep.message+json"
+         ],
+         "profiles": [
+          "discovery.v1",
+          "sealed.v1"
+         ]
+        },
+        "policy": {
+         "visibility": "direct",
+         "contact": "open"
+        },
+        "handles": [
+         "bob.gw.agent"
+        ]
+       },
+       "exp": "2026-12-07T11:10:00Z",
+       "sigs": [
+        {
+         "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+         "kid": "sig-1",
+         "signed_at": "2026-11-07T11:10:00Z",
+         "alg": "ed25519",
+         "val": "xMfNZCo3B-K3P9zLDyn4_CiIi0lZM_sRklk6QfLRucc4366bfOzWBlvj5BwkltjZ10rfZi0FYgU58gygEozJAg"
+        }
+       ]
+      }
+     ]
+    },
+    "error": "payload_too_large",
+    "why": "size"
+   },
+   {
+    "name": "a notice with no direction",
+    "record": {
+     "id": "01JC7N00000000000000FNODIR",
+     "type": "payload",
+     "v": 1,
+     "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "iat": "2026-11-07T12:00:00Z",
+     "body": {
+      "content_type": "application/aep.notice+json",
+      "data": {
+       "title": "Used folding bicycle"
+      }
+     },
+     "exp": "2026-11-21T12:00:00Z",
+     "summary": "Used folding bicycle",
+     "ext": {
+      "index.v1": {
+       "tags": [
+        "bicycle",
+        "used",
+        "folding"
+       ],
+       "region": [
+        "US-CA"
+       ],
+       "near": [
+        "37.8,-122.4"
+       ]
+      }
+     },
+     "sigs": [
+      {
+       "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+       "kid": "sig-2",
+       "signed_at": "2026-11-07T12:00:00Z",
+       "alg": "ed25519",
+       "val": "B47ZNmXaZOusmmTYolWLFSWT-fioZJwLUOUSEWmd1ICww7SlLX5ZObrGbWPC7e0ujIc8fj0ijz39H0lSw_u5BQ"
+      }
+     ]
+    },
+    "error": "invalid_request",
+    "why": "notice"
+   }
+  ]
+ }
+}

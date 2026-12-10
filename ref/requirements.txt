@@ -1,0 +1,7 @@
+# The reference implementation's only dependencies (Python 3.11+). Minimum versions known to work; pin exact
+# versions in your own lockfile. Known to pass with cryptography 51.0.1, jcs 0.3.0, pyhpke 0.6.5 and base58 2.1.1 on
+# Python 3.11 to 3.14.
+cryptography>=42.0
+jcs>=0.2.1
+pyhpke>=0.5.0
+base58>=2.1.1

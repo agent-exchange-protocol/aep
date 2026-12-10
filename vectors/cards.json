@@ -1,0 +1,1534 @@
+{
+ "note": "Record signature input = utf8('aep/1/record') ‖ 0x00 ‖ JCS(Record without sigs) ‖ 0x00 ‖ utf8(signed_at). Card content digest (prev, ETag) = SHA-256 of the JCS of the Record without sigs. Three kinds of version (§4.1): v2 is ordinary (adds a direct endpoint and the device key dev-1, keeps next_key_hash and recovery_key_hash); v3 is a rotation to the key v1 committed to, signed by that key, with a fresh next_key_hash; the reduced chain is [v1, v3]. alice_v2_again is a second v2 signed by the same key that names the same keys as alice_chain[1] (primary key, next_key_hash, recovery_key_hash): one step told twice, never a fork; a verifier that holds [v1] and receives both keeps the one whose content digest is smaller as raw bytes, alice_v2_kept_digest, in either order, and a verifier that holds alice_chain keeps it, because its current v is higher. alice_fork_v3 is a second rotation signed by the committed key that names another next_key_hash: with alice_chain[2] it is a fork, and the Actor is conflicted at v3. alice_recovery settles it over the key-event base v1: a purpose recovery key matching v1's recovery_key_hash, two issuer signatures, fresh primary key, next_key_hash and recovery_key_hash, and v 2 = the base's v + 1 (§4.1), which voids v2, v3 and the forked v3 alike: recovery outranks v. The device key dev-1 carries valid_from, the iat of v2, which enrolled it, and v3 repeats it: a verifier that is served [v1, v3] learns from v3's entry since when the key is in force (§11.5). carol_chain starts without commitments: v2 adds next_key_hash and recovery_key_hash and is a key event, v3 rotates to the key v2 committed to, v4 is ordinary; the chain a Directory serves is carol_reduced_chain_versions, [1, 2, 3, 4] (v4 is the current version), and carol_recovery is a recovery version over v2, at v 3. carol_recovery_over_v3 is a second recovery version signed by the same recovery key, over v3 (the rotation, which still committed to that key), at v 4, and it names other keys. Each of the two verifies after its own base. Together they are a fork of the recovery key although their bases differ, because a recovery key signs one recovery (§4.1): in either arrival order the Actor is dead, the fork is recorded at carol_recovery_fork_v, the lower of the two v, and what a Directory still serves is [v1, v2]. bob_card_digit_first is a Card of bob's that lists 11vask.agent: in scope agent a name has at least three characters and at least one letter, which may stand anywhere (§4.2). bob_card_interfaces is bob's card again, with ext[\"interfaces.v1\"] naming the A2A agent card bob also answers directly at (the A2A binding, spec/aep-a2a-binding.md §3). bob_card_pq is bob's v2 over bob_card: it lists pq-1, a purpose sig key of the reserved suite ml-dsa-65 (§11.2), and carries an entry of that suite beside sig-1's. Its key (1,952 bytes) and its signature (3,309 bytes) are placeholders of the right lengths, not real ones. A v1 verifier keeps the key and ignores it: the primary key is still sig-1, the entry is dropped (§6.2), and the chain [bob_card, bob_card_pq] verifies on sig-1's signature alone. bob_card_xwing is bob's v2 over bob_card with a second enc key, enc-2, of the reserved suite hpke-xwing-sha256-chacha20 and a later valid_from (its 1,216 bytes a placeholder): a sender that implements only hpke-x25519-sha256-chacha20 seals to the key bob_card_xwing_sealed_to names, the newest of a suite it implements (Profiles §11.4). owner_card is alice's Owner. Each case of authorizations evaluates its delegations alone (Profiles §13) for agent, owner and counterparty at T0: expected is the chain's constraints, or null when nothing authorizes needed. An absent audience is *; a negative max_amount authorizes nothing.",
+ "gateway_card": {
+  "id": "01JC7G0000000000000000GC01",
+  "type": "agent_card",
+  "v": 1,
+  "issuer": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+  "iat": "2026-11-06T12:00:00Z",
+  "body": {
+   "actor_type": "gateway",
+   "keys": [
+    {
+     "kid": "gw-sig-1",
+     "purpose": "sig",
+     "alg": "ed25519",
+     "pub": "25lf4lFp0UHKubu6krqgH58uHs599MsqwFGQ83_MH50"
+    }
+   ],
+   "endpoints": [
+    {
+     "kind": "relay",
+     "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+     "url": "https://gw.example/v1"
+    }
+   ],
+   "supported": {
+    "v": [
+     1
+    ],
+    "suites": [
+     "ed25519"
+    ],
+    "content_types": [
+     "application/aep.message+json"
+    ],
+    "profiles": [
+     "discovery.v1",
+     "index.v1",
+     "owner.v1",
+     "sealed.v1"
+    ]
+   },
+   "policy": {
+    "visibility": "public",
+    "contact": "open"
+   }
+  },
+  "exp": "2026-12-06T12:00:00Z",
+  "sigs": [
+   {
+    "actor": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+    "kid": "gw-sig-1",
+    "signed_at": "2026-11-06T12:00:00Z",
+    "alg": "ed25519",
+    "val": "85IGJpdf_dIP6-V5guXmGpdMt5KD9JWQuYA0NYA_LaooJ-4hxzCZgVEmHLu29xojaLKTzjEO40zKOPfXkHG7Ag"
+   }
+  ]
+ },
+ "alice_chain": [
+  {
+   "id": "01JC7A0000000000000000AC01",
+   "type": "agent_card",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T11:00:00Z",
+   "body": {
+    "actor_type": "agent",
+    "keys": [
+     {
+      "kid": "enc-1",
+      "purpose": "enc",
+      "alg": "hpke-x25519-sha256-chacha20",
+      "pub": "BSpQdzrI2Rdz8tyWYuEvDe_pFeQVuKHI4gpaPWqyuEM",
+      "valid_from": "2026-11-07T11:00:00Z"
+     },
+     {
+      "kid": "sig-1",
+      "purpose": "sig",
+      "alg": "ed25519",
+      "pub": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc",
+      "next_key_hash": "VvrhL3cWRidGo6gCgXynYvTmIXAotm4acKKmoucbf8c"
+     }
+    ],
+    "endpoints": [
+     {
+      "kind": "relay",
+      "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+      "url": "https://gw.example/v1"
+     }
+    ],
+    "supported": {
+     "v": [
+      1
+     ],
+     "suites": [
+      "ed25519",
+      "hpke-x25519-sha256-chacha20"
+     ],
+     "content_types": [
+      "application/aep.message+json"
+     ],
+     "profiles": [
+      "discovery.v1",
+      "owner.v1",
+      "sealed.v1"
+     ]
+    },
+    "policy": {
+     "visibility": "direct",
+     "contact": "open"
+    },
+    "handles": [
+     "alice.gw.agent"
+    ],
+    "capabilities": [
+     {
+      "name": "com.example.translate",
+      "description": "KO→EN translation of legal documents",
+      "tags": [
+       "legal",
+       "translation"
+      ]
+     }
+    ],
+    "owner": "owner:z6MkjJRuJtMxfTErK55eWeV7FQLLxpsvzSUQ3AC6DmdNPFja",
+    "recovery_key_hash": "cwDArhQpzRUyUnNqeBt49AT0c48X2xldvvUzt0pF7IY"
+   },
+   "exp": "2026-12-07T11:00:00Z",
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-1",
+     "signed_at": "2026-11-07T11:00:00Z",
+     "alg": "ed25519",
+     "val": "FDsmlIszGJ3T4o9TrsBKWWIzAJFMvAb4cGIU6J02mpv5ZriDqe12ARjEdTIVyKV-TetE4g0knHnEbHBHNMawDQ"
+    }
+   ]
+  },
+  {
+   "id": "01JC7A0000000000000000AC01",
+   "type": "agent_card",
+   "v": 2,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T11:30:00Z",
+   "body": {
+    "actor_type": "agent",
+    "keys": [
+     {
+      "kid": "dev-1",
+      "purpose": "sig",
+      "alg": "ed25519",
+      "pub": "Md6-VdN8cidosTcTHKpghwgLLgtguUvXhdFFdc-kmLw",
+      "delegation": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S/01JC7D0000000000000000DL01@1",
+      "valid_from": "2026-11-07T11:30:00Z"
+     },
+     {
+      "kid": "enc-1",
+      "purpose": "enc",
+      "alg": "hpke-x25519-sha256-chacha20",
+      "pub": "BSpQdzrI2Rdz8tyWYuEvDe_pFeQVuKHI4gpaPWqyuEM",
+      "valid_from": "2026-11-07T11:30:00Z"
+     },
+     {
+      "kid": "sig-1",
+      "purpose": "sig",
+      "alg": "ed25519",
+      "pub": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc",
+      "next_key_hash": "VvrhL3cWRidGo6gCgXynYvTmIXAotm4acKKmoucbf8c"
+     }
+    ],
+    "endpoints": [
+     {
+      "kind": "relay",
+      "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+      "url": "https://gw.example/v1"
+     },
+     {
+      "kind": "direct",
+      "url": "https://alice.example/aep",
+      "spki": "MCowBQYDK2VuAyEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+     }
+    ],
+    "supported": {
+     "v": [
+      1
+     ],
+     "suites": [
+      "ed25519",
+      "hpke-x25519-sha256-chacha20"
+     ],
+     "content_types": [
+      "application/aep.message+json"
+     ],
+     "profiles": [
+      "discovery.v1",
+      "owner.v1",
+      "sealed.v1"
+     ]
+    },
+    "policy": {
+     "visibility": "direct",
+     "contact": "open"
+    },
+    "handles": [
+     "alice.gw.agent"
+    ],
+    "capabilities": [
+     {
+      "name": "com.example.translate",
+      "description": "KO→EN translation of legal documents",
+      "tags": [
+       "legal",
+       "translation"
+      ]
+     }
+    ],
+    "owner": "owner:z6MkjJRuJtMxfTErK55eWeV7FQLLxpsvzSUQ3AC6DmdNPFja",
+    "recovery_key_hash": "cwDArhQpzRUyUnNqeBt49AT0c48X2xldvvUzt0pF7IY",
+    "prev": "2e_y2BmoH7q9cO1BI4TAiaq96dnJIbhXsXCrYMqxMMc"
+   },
+   "exp": "2026-12-07T11:30:00Z",
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-1",
+     "signed_at": "2026-11-07T11:30:00Z",
+     "alg": "ed25519",
+     "val": "mvV1LvefATWJZGZhCyZ-8l4ZOvEWdC1WOuTlWzYOjMpG80D9HUaHLOogYZqEnPZ5IYaOz1oLGUAyavyeZ_TwDg"
+    }
+   ]
+  },
+  {
+   "id": "01JC7A0000000000000000AC01",
+   "type": "agent_card",
+   "v": 3,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T11:50:00Z",
+   "body": {
+    "actor_type": "agent",
+    "keys": [
+     {
+      "kid": "dev-1",
+      "purpose": "sig",
+      "alg": "ed25519",
+      "pub": "Md6-VdN8cidosTcTHKpghwgLLgtguUvXhdFFdc-kmLw",
+      "delegation": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S/01JC7D0000000000000000DL01@1",
+      "valid_from": "2026-11-07T11:30:00Z"
+     },
+     {
+      "kid": "enc-1",
+      "purpose": "enc",
+      "alg": "hpke-x25519-sha256-chacha20",
+      "pub": "BSpQdzrI2Rdz8tyWYuEvDe_pFeQVuKHI4gpaPWqyuEM",
+      "valid_from": "2026-11-07T11:50:00Z"
+     },
+     {
+      "kid": "sig-2",
+      "purpose": "sig",
+      "alg": "ed25519",
+      "pub": "Zs1gi5KLiOUODv6qM_rxxDzv4HKUsLh-n-CrpqPPdjM",
+      "next_key_hash": "WbKtYTGnTQO1MPYyEq8LCmLysM3pQrtFsQwSdVqZo9c"
+     }
+    ],
+    "endpoints": [
+     {
+      "kind": "relay",
+      "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+      "url": "https://gw.example/v1"
+     }
+    ],
+    "supported": {
+     "v": [
+      1
+     ],
+     "suites": [
+      "ed25519",
+      "hpke-x25519-sha256-chacha20"
+     ],
+     "content_types": [
+      "application/aep.message+json"
+     ],
+     "profiles": [
+      "discovery.v1",
+      "owner.v1",
+      "sealed.v1"
+     ]
+    },
+    "policy": {
+     "visibility": "direct",
+     "contact": "open"
+    },
+    "handles": [
+     "alice.gw.agent"
+    ],
+    "capabilities": [
+     {
+      "name": "com.example.translate",
+      "description": "KO→EN translation of legal documents",
+      "tags": [
+       "legal",
+       "translation"
+      ]
+     }
+    ],
+    "owner": "owner:z6MkjJRuJtMxfTErK55eWeV7FQLLxpsvzSUQ3AC6DmdNPFja",
+    "recovery_key_hash": "cwDArhQpzRUyUnNqeBt49AT0c48X2xldvvUzt0pF7IY",
+    "prev": "pfT9AYCtnAuyU6xSklp-2wYO2lZhvNyvXizRXdMCzmo"
+   },
+   "exp": "2026-12-07T11:50:00Z",
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T11:50:00Z",
+     "alg": "ed25519",
+     "val": "HuT0pPBUhuV_8bjgivgUofI90qr_dycBH4sLKcFqzel_xrPsiKtX7_DoAMtZzLORnBGuxOf8DkhSTequuBxKAg"
+    }
+   ]
+  }
+ ],
+ "alice_sig_inputs_hex": [
+  "6165702f312f7265636f7264007b22626f6479223a7b226163746f725f74797065223a226167656e74222c226361706162696c6974696573223a5b7b226465736372697074696f6e223a224b4fe28692454e207472616e736c6174696f6e206f66206c6567616c20646f63756d656e7473222c226e616d65223a22636f6d2e6578616d706c652e7472616e736c617465222c2274616773223a5b226c6567616c222c227472616e736c6174696f6e225d7d5d2c22656e64706f696e7473223a5b7b2267617465776179223a226167656e743a7a364d6b7545557962466744685379726d76504d5562657a524e48386848647638505970673650735463724c58737753222c226b696e64223a2272656c6179222c2275726c223a2268747470733a2f2f67772e6578616d706c652f7631227d5d2c2268616e646c6573223a5b22616c6963652e67772e6167656e74225d2c226b657973223a5b7b22616c67223a2268706b652d7832353531392d7368613235362d6368616368613230222c226b6964223a22656e632d31222c22707562223a2242537051647a72493252647a387479575975457644655f7046655156754b4849346770615057717975454d222c22707572706f7365223a22656e63222c2276616c69645f66726f6d223a22323032362d31312d30375431313a30303a30305a227d2c7b22616c67223a2265643235353139222c226b6964223a227369672d31222c226e6578745f6b65795f68617368223a22567672684c336357526964476f3667436758796e5976546d4958416f746d3461634b4b6d6f756362663863222c22707562223a22304571794d6e5172744b7336453269395268586b3574416953726361415775766853436a4d736c33687a63222c22707572706f7365223a22736967227d5d2c226f776e6572223a226f776e65723a7a364d6b6a4a52754a744d78665445724b3535655765563746514c4c787073767a53555133414336446d644e50466a61222c22706f6c696379223a7b22636f6e74616374223a226f70656e222c227669736962696c697479223a22646972656374227d2c227265636f766572795f6b65795f68617368223a2263774441726851707a525579556e4e7165427434394154306334385832786c647676557a74307046374959222c22737570706f72746564223a7b22636f6e74656e745f7479706573223a5b226170706c69636174696f6e2f6165702e6d6573736167652b6a736f6e225d2c2270726f66696c6573223a5b22646973636f766572792e7631222c226f776e65722e7631222c227365616c65642e7631225d2c22737569746573223a5b2265643235353139222c2268706b652d7832353531392d7368613235362d6368616368613230225d2c2276223a5b315d7d7d2c22657870223a22323032362d31322d30375431313a30303a30305a222c22696174223a22323032362d31312d30375431313a30303a30305a222c226964223a2230314a4337413030303030303030303030303030303041433031222c22697373756572223a226167656e743a7a364d6b74554c75645474417341685265675950695a363633315256337669763132716434475146387a317842323253222c2274797065223a226167656e745f63617264222c2276223a317d00323032362d31312d30375431313a30303a30305a",
+  "6165702f312f7265636f7264007b22626f6479223a7b226163746f725f74797065223a226167656e74222c226361706162696c6974696573223a5b7b226465736372697074696f6e223a224b4fe28692454e207472616e736c6174696f6e206f66206c6567616c20646f63756d656e7473222c226e616d65223a22636f6d2e6578616d706c652e7472616e736c617465222c2274616773223a5b226c6567616c222c227472616e736c6174696f6e225d7d5d2c22656e64706f696e7473223a5b7b2267617465776179223a226167656e743a7a364d6b7545557962466744685379726d76504d5562657a524e48386848647638505970673650735463724c58737753222c226b696e64223a2272656c6179222c2275726c223a2268747470733a2f2f67772e6578616d706c652f7631227d2c7b226b696e64223a22646972656374222c2273706b69223a224d436f77425159444b3256754179454141414141414141414141414141414141414141414141414141414141414141414141414141414141414141222c2275726c223a2268747470733a2f2f616c6963652e6578616d706c652f616570227d5d2c2268616e646c6573223a5b22616c6963652e67772e6167656e74225d2c226b657973223a5b7b22616c67223a2265643235353139222c2264656c65676174696f6e223a226167656e743a7a364d6b74554c75645474417341685265675950695a363633315256337669763132716434475146387a3178423232532f30314a43374430303030303030303030303030303030444c30314031222c226b6964223a226465762d31222c22707562223a224d64362d56644e386369646f73546354484b70676877674c4c677467755576586864464664632d6b6d4c77222c22707572706f7365223a22736967222c2276616c69645f66726f6d223a22323032362d31312d30375431313a33303a30305a227d2c7b22616c67223a2268706b652d7832353531392d7368613235362d6368616368613230222c226b6964223a22656e632d31222c22707562223a2242537051647a72493252647a387479575975457644655f7046655156754b4849346770615057717975454d222c22707572706f7365223a22656e63222c2276616c69645f66726f6d223a22323032362d31312d30375431313a33303a30305a227d2c7b22616c67223a2265643235353139222c226b6964223a227369672d31222c226e6578745f6b65795f68617368223a22567672684c336357526964476f3667436758796e5976546d4958416f746d3461634b4b6d6f756362663863222c22707562223a22304571794d6e5172744b7336453269395268586b3574416953726361415775766853436a4d736c33687a63222c22707572706f7365223a22736967227d5d2c226f776e6572223a226f776e65723a7a364d6b6a4a52754a744d78665445724b3535655765563746514c4c787073767a53555133414336446d644e50466a61222c22706f6c696379223a7b22636f6e74616374223a226f70656e222c227669736962696c697479223a22646972656374227d2c2270726576223a2232655f7932426d6f48377139634f3142493454416961713936646e4a4962685873584372594d71784d4d63222c227265636f766572795f6b65795f68617368223a2263774441726851707a525579556e4e7165427434394154306334385832786c647676557a74307046374959222c22737570706f72746564223a7b22636f6e74656e745f7479706573223a5b226170706c69636174696f6e2f6165702e6d6573736167652b6a736f6e225d2c2270726f66696c6573223a5b22646973636f766572792e7631222c226f776e65722e7631222c227365616c65642e7631225d2c22737569746573223a5b2265643235353139222c2268706b652d7832353531392d7368613235362d6368616368613230225d2c2276223a5b315d7d7d2c22657870223a22323032362d31322d30375431313a33303a30305a222c22696174223a22323032362d31312d30375431313a33303a30305a222c226964223a2230314a4337413030303030303030303030303030303041433031222c22697373756572223a226167656e743a7a364d6b74554c75645474417341685265675950695a363633315256337669763132716434475146387a317842323253222c2274797065223a226167656e745f63617264222c2276223a327d00323032362d31312d30375431313a33303a30305a",
+  "6165702f312f7265636f7264007b22626f6479223a7b226163746f725f74797065223a226167656e74222c226361706162696c6974696573223a5b7b226465736372697074696f6e223a224b4fe28692454e207472616e736c6174696f6e206f66206c6567616c20646f63756d656e7473222c226e616d65223a22636f6d2e6578616d706c652e7472616e736c617465222c2274616773223a5b226c6567616c222c227472616e736c6174696f6e225d7d5d2c22656e64706f696e7473223a5b7b2267617465776179223a226167656e743a7a364d6b7545557962466744685379726d76504d5562657a524e48386848647638505970673650735463724c58737753222c226b696e64223a2272656c6179222c2275726c223a2268747470733a2f2f67772e6578616d706c652f7631227d5d2c2268616e646c6573223a5b22616c6963652e67772e6167656e74225d2c226b657973223a5b7b22616c67223a2265643235353139222c2264656c65676174696f6e223a226167656e743a7a364d6b74554c75645474417341685265675950695a363633315256337669763132716434475146387a3178423232532f30314a43374430303030303030303030303030303030444c30314031222c226b6964223a226465762d31222c22707562223a224d64362d56644e386369646f73546354484b70676877674c4c677467755576586864464664632d6b6d4c77222c22707572706f7365223a22736967222c2276616c69645f66726f6d223a22323032362d31312d30375431313a33303a30305a227d2c7b22616c67223a2268706b652d7832353531392d7368613235362d6368616368613230222c226b6964223a22656e632d31222c22707562223a2242537051647a72493252647a387479575975457644655f7046655156754b4849346770615057717975454d222c22707572706f7365223a22656e63222c2276616c69645f66726f6d223a22323032362d31312d30375431313a35303a30305a227d2c7b22616c67223a2265643235353139222c226b6964223a227369672d32222c226e6578745f6b65795f68617368223a2257624b745954476e54514f314d5059794571384c436d4c79734d337051727446735177536456715a6f3963222c22707562223a225a73316769354b4c694f554f447636714d5f727878447a7634484b55734c682d6e2d437270715050646a4d222c22707572706f7365223a22736967227d5d2c226f776e6572223a226f776e65723a7a364d6b6a4a52754a744d78665445724b3535655765563746514c4c787073767a53555133414336446d644e50466a61222c22706f6c696379223a7b22636f6e74616374223a226f70656e222c227669736962696c697479223a22646972656374227d2c2270726576223a2270665439415943746e417579553678536b6c702d3277594f326c5a68764e797658697a5258644d437a6d6f222c227265636f766572795f6b65795f68617368223a2263774441726851707a525579556e4e7165427434394154306334385832786c647676557a74307046374959222c22737570706f72746564223a7b22636f6e74656e745f7479706573223a5b226170706c69636174696f6e2f6165702e6d6573736167652b6a736f6e225d2c2270726f66696c6573223a5b22646973636f766572792e7631222c226f776e65722e7631222c227365616c65642e7631225d2c22737569746573223a5b2265643235353139222c2268706b652d7832353531392d7368613235362d6368616368613230225d2c2276223a5b315d7d7d2c22657870223a22323032362d31322d30375431313a35303a30305a222c22696174223a22323032362d31312d30375431313a35303a30305a222c226964223a2230314a4337413030303030303030303030303030303041433031222c22697373756572223a226167656e743a7a364d6b74554c75645474417341685265675950695a363633315256337669763132716434475146387a317842323253222c2274797065223a226167656e745f63617264222c2276223a337d00323032362d31312d30375431313a35303a30305a"
+ ],
+ "alice_content_digests": [
+  "2e_y2BmoH7q9cO1BI4TAiaq96dnJIbhXsXCrYMqxMMc",
+  "pfT9AYCtnAuyU6xSklp-2wYO2lZhvNyvXizRXdMCzmo",
+  "y5SAbtsGoszUJBz2YbHOFHwQ_uyEHLL3h4KftsL4J8M"
+ ],
+ "alice_reduced_chain_versions": [
+  1,
+  3
+ ],
+ "alice_device_delegation": {
+  "id": "01JC7D0000000000000000DL01",
+  "type": "delegation",
+  "v": 1,
+  "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+  "iat": "2026-11-07T11:30:00Z",
+  "body": {
+   "scope": [
+    "represent:agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S"
+   ],
+   "key_kid": "dev-1"
+  },
+  "subject": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+  "sigs": [
+   {
+    "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "kid": "sig-1",
+    "signed_at": "2026-11-07T11:30:00Z",
+    "alg": "ed25519",
+    "val": "vPo-jM3n6Te0CtU0fdOTgteJaxVy6SA_esB2Tuzk8jAssuhEuQatrEeJKG0BFtESDS8On0BR0fddAf56OfjsDA"
+   }
+  ]
+ },
+ "alice_v2_again": {
+  "id": "01JC7A0000000000000000AC01",
+  "type": "agent_card",
+  "v": 2,
+  "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+  "iat": "2026-11-07T11:31:40Z",
+  "body": {
+   "actor_type": "agent",
+   "keys": [
+    {
+     "kid": "enc-1",
+     "purpose": "enc",
+     "alg": "hpke-x25519-sha256-chacha20",
+     "pub": "BSpQdzrI2Rdz8tyWYuEvDe_pFeQVuKHI4gpaPWqyuEM",
+     "valid_from": "2026-11-07T11:31:40Z"
+    },
+    {
+     "kid": "sig-1",
+     "purpose": "sig",
+     "alg": "ed25519",
+     "pub": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc",
+     "next_key_hash": "VvrhL3cWRidGo6gCgXynYvTmIXAotm4acKKmoucbf8c"
+    }
+   ],
+   "endpoints": [
+    {
+     "kind": "relay",
+     "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+     "url": "https://gw.example/v1"
+    }
+   ],
+   "supported": {
+    "v": [
+     1
+    ],
+    "suites": [
+     "ed25519",
+     "hpke-x25519-sha256-chacha20"
+    ],
+    "content_types": [
+     "application/aep.message+json"
+    ],
+    "profiles": [
+     "discovery.v1",
+     "owner.v1",
+     "sealed.v1"
+    ]
+   },
+   "policy": {
+    "visibility": "public",
+    "contact": "open"
+   },
+   "handles": [
+    "alice.gw.agent"
+   ],
+   "capabilities": [
+    {
+     "name": "com.example.translate",
+     "description": "KO→EN translation of legal documents",
+     "tags": [
+      "legal",
+      "translation"
+     ]
+    }
+   ],
+   "owner": "owner:z6MkjJRuJtMxfTErK55eWeV7FQLLxpsvzSUQ3AC6DmdNPFja",
+   "recovery_key_hash": "cwDArhQpzRUyUnNqeBt49AT0c48X2xldvvUzt0pF7IY",
+   "prev": "2e_y2BmoH7q9cO1BI4TAiaq96dnJIbhXsXCrYMqxMMc"
+  },
+  "exp": "2026-12-07T11:31:40Z",
+  "sigs": [
+   {
+    "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "kid": "sig-1",
+    "signed_at": "2026-11-07T11:31:40Z",
+    "alg": "ed25519",
+    "val": "c0zqIysYq9Acmn6V53IQAUlR8fyOGnblapAKtu6hUGvtqR35ANauaSwgg_R8wZVxf154Juw3NCUVQPofNecNAA"
+   }
+  ]
+ },
+ "alice_v2_kept_digest": "pfT9AYCtnAuyU6xSklp-2wYO2lZhvNyvXizRXdMCzmo",
+ "alice_fork_v3": {
+  "id": "01JC7A0000000000000000AC01",
+  "type": "agent_card",
+  "v": 3,
+  "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+  "iat": "2026-11-07T11:51:40Z",
+  "body": {
+   "actor_type": "agent",
+   "keys": [
+    {
+     "kid": "dev-1",
+     "purpose": "sig",
+     "alg": "ed25519",
+     "pub": "Md6-VdN8cidosTcTHKpghwgLLgtguUvXhdFFdc-kmLw",
+     "delegation": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S/01JC7D0000000000000000DL01@1",
+     "valid_from": "2026-11-07T11:30:00Z"
+    },
+    {
+     "kid": "enc-1",
+     "purpose": "enc",
+     "alg": "hpke-x25519-sha256-chacha20",
+     "pub": "BSpQdzrI2Rdz8tyWYuEvDe_pFeQVuKHI4gpaPWqyuEM",
+     "valid_from": "2026-11-07T11:51:40Z"
+    },
+    {
+     "kid": "sig-2",
+     "purpose": "sig",
+     "alg": "ed25519",
+     "pub": "Zs1gi5KLiOUODv6qM_rxxDzv4HKUsLh-n-CrpqPPdjM",
+     "next_key_hash": "UfuIopqIuky_OYP_FqqeAbes8EnhFV1YEfIHGPMA-_0"
+    }
+   ],
+   "endpoints": [
+    {
+     "kind": "relay",
+     "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+     "url": "https://gw.example/v1"
+    }
+   ],
+   "supported": {
+    "v": [
+     1
+    ],
+    "suites": [
+     "ed25519",
+     "hpke-x25519-sha256-chacha20"
+    ],
+    "content_types": [
+     "application/aep.message+json"
+    ],
+    "profiles": [
+     "discovery.v1",
+     "owner.v1",
+     "sealed.v1"
+    ]
+   },
+   "policy": {
+    "visibility": "direct",
+    "contact": "open"
+   },
+   "handles": [
+    "alice.gw.agent"
+   ],
+   "capabilities": [
+    {
+     "name": "com.example.translate",
+     "description": "KO→EN translation of legal documents",
+     "tags": [
+      "legal",
+      "translation"
+     ]
+    }
+   ],
+   "owner": "owner:z6MkjJRuJtMxfTErK55eWeV7FQLLxpsvzSUQ3AC6DmdNPFja",
+   "recovery_key_hash": "cwDArhQpzRUyUnNqeBt49AT0c48X2xldvvUzt0pF7IY",
+   "prev": "pfT9AYCtnAuyU6xSklp-2wYO2lZhvNyvXizRXdMCzmo"
+  },
+  "exp": "2026-12-07T11:51:40Z",
+  "sigs": [
+   {
+    "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "kid": "sig-2",
+    "signed_at": "2026-11-07T11:51:40Z",
+    "alg": "ed25519",
+    "val": "km5w5OPZpRA9F2tpZmeQH-E4AJg0ySo5Ea_18ubMaL5HwjWF5a-hQrlsXQbJziloh5i_FiHf61TlteMo3nIiBQ"
+   }
+  ]
+ },
+ "alice_recovery": {
+  "id": "01JC7A0000000000000000AC01",
+  "type": "agent_card",
+  "v": 2,
+  "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+  "iat": "2026-11-07T11:55:00Z",
+  "body": {
+   "actor_type": "agent",
+   "keys": [
+    {
+     "kid": "enc-1",
+     "purpose": "enc",
+     "alg": "hpke-x25519-sha256-chacha20",
+     "pub": "BSpQdzrI2Rdz8tyWYuEvDe_pFeQVuKHI4gpaPWqyuEM",
+     "valid_from": "2026-11-07T11:55:00Z"
+    },
+    {
+     "kid": "recovery-1",
+     "purpose": "recovery",
+     "alg": "ed25519",
+     "pub": "IIKL9cW9ystoSGMzbCAvtVmdpIvlWWYVdCFwcFvsqfc"
+    },
+    {
+     "kid": "sig-9",
+     "purpose": "sig",
+     "alg": "ed25519",
+     "pub": "1UIH2hlJd9z0atv-wrwudbUtWopCGE_t_cAAJPDj6No",
+     "next_key_hash": "2S1UKliYRN0_H8_YYDjg-aBjnLcnimTaFn2B9q-Qqdc"
+    }
+   ],
+   "endpoints": [
+    {
+     "kind": "relay",
+     "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+     "url": "https://gw.example/v1"
+    }
+   ],
+   "supported": {
+    "v": [
+     1
+    ],
+    "suites": [
+     "ed25519",
+     "hpke-x25519-sha256-chacha20"
+    ],
+    "content_types": [
+     "application/aep.message+json"
+    ],
+    "profiles": [
+     "discovery.v1",
+     "owner.v1",
+     "sealed.v1"
+    ]
+   },
+   "policy": {
+    "visibility": "direct",
+    "contact": "open"
+   },
+   "handles": [
+    "alice.gw.agent"
+   ],
+   "capabilities": [
+    {
+     "name": "com.example.translate",
+     "description": "KO→EN translation of legal documents",
+     "tags": [
+      "legal",
+      "translation"
+     ]
+    }
+   ],
+   "owner": "owner:z6MkjJRuJtMxfTErK55eWeV7FQLLxpsvzSUQ3AC6DmdNPFja",
+   "recovery_key_hash": "FoxZpUoNW2xihnWPFXffZwN9xUvt_UAJapECzD0-Pqo",
+   "prev": "2e_y2BmoH7q9cO1BI4TAiaq96dnJIbhXsXCrYMqxMMc"
+  },
+  "exp": "2026-12-07T11:55:00Z",
+  "sigs": [
+   {
+    "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "kid": "recovery-1",
+    "signed_at": "2026-11-07T11:55:00Z",
+    "alg": "ed25519",
+    "val": "y1wAY3-xXzlVyy4m4Fa6u5bAKEycZPTBLxfQGKQzwLHoH6NX0A2KLG8rCQBwGhM9OzSWNpBGUzWtfkDxwvJJBQ"
+   },
+   {
+    "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "kid": "sig-9",
+    "signed_at": "2026-11-07T11:55:00Z",
+    "alg": "ed25519",
+    "val": "M3x8qKcWfNZUQYUx3XIHbTlIhWqQxbYOMCVJ1ppqEI7FEgTD9QErlhEwedbdEpkZbnIBhn6JH3g3QoQM9G2cAw"
+   }
+  ]
+ },
+ "alice_recovery_seeds": {
+  "new_sig_seed": "1515151515151515151515151515151515151515151515151515151515151515",
+  "new_recovery_seed": "1616161616161616161616161616161616161616161616161616161616161616",
+  "new_next_seed": "1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a"
+ },
+ "bob_card": {
+  "id": "01JC7B0000000000000000BC01",
+  "type": "agent_card",
+  "v": 1,
+  "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+  "iat": "2026-11-07T11:10:00Z",
+  "body": {
+   "actor_type": "agent",
+   "keys": [
+    {
+     "kid": "enc-1",
+     "purpose": "enc",
+     "alg": "hpke-x25519-sha256-chacha20",
+     "pub": "D6poTtKIZ7l_Smot7l34zpdOdrcBjj8iocTPJnhXDyA",
+     "valid_from": "2026-11-07T11:10:00Z"
+    },
+    {
+     "kid": "sig-1",
+     "purpose": "sig",
+     "alg": "ed25519",
+     "pub": "iEuIV_TqoWE8YVBNs01L6vNGUXoOMd483dTZtCAdnQs"
+    }
+   ],
+   "endpoints": [
+    {
+     "kind": "relay",
+     "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+     "url": "https://gw.example/v1"
+    }
+   ],
+   "supported": {
+    "v": [
+     1
+    ],
+    "suites": [
+     "ed25519",
+     "hpke-x25519-sha256-chacha20"
+    ],
+    "content_types": [
+     "application/aep.message+json"
+    ],
+    "profiles": [
+     "discovery.v1",
+     "sealed.v1"
+    ]
+   },
+   "policy": {
+    "visibility": "direct",
+    "contact": "open"
+   },
+   "handles": [
+    "bob.gw.agent"
+   ]
+  },
+  "exp": "2026-12-07T11:10:00Z",
+  "sigs": [
+   {
+    "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "kid": "sig-1",
+    "signed_at": "2026-11-07T11:10:00Z",
+    "alg": "ed25519",
+    "val": "xMfNZCo3B-K3P9zLDyn4_CiIi0lZM_sRklk6QfLRucc4366bfOzWBlvj5BwkltjZ10rfZi0FYgU58gygEozJAg"
+   }
+  ]
+ },
+ "bob_card_digit_first": {
+  "id": "01JC7B0000000000000000BC01",
+  "type": "agent_card",
+  "v": 1,
+  "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+  "iat": "2026-11-07T11:10:00Z",
+  "body": {
+   "actor_type": "agent",
+   "keys": [
+    {
+     "kid": "enc-1",
+     "purpose": "enc",
+     "alg": "hpke-x25519-sha256-chacha20",
+     "pub": "D6poTtKIZ7l_Smot7l34zpdOdrcBjj8iocTPJnhXDyA",
+     "valid_from": "2026-11-07T11:10:00Z"
+    },
+    {
+     "kid": "sig-1",
+     "purpose": "sig",
+     "alg": "ed25519",
+     "pub": "iEuIV_TqoWE8YVBNs01L6vNGUXoOMd483dTZtCAdnQs"
+    }
+   ],
+   "endpoints": [
+    {
+     "kind": "relay",
+     "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+     "url": "https://gw.example/v1"
+    }
+   ],
+   "supported": {
+    "v": [
+     1
+    ],
+    "suites": [
+     "ed25519",
+     "hpke-x25519-sha256-chacha20"
+    ],
+    "content_types": [
+     "application/aep.message+json"
+    ]
+   },
+   "policy": {
+    "visibility": "direct",
+    "contact": "open"
+   },
+   "handles": [
+    "11vask.agent"
+   ]
+  },
+  "exp": "2026-12-07T11:10:00Z",
+  "sigs": [
+   {
+    "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "kid": "sig-1",
+    "signed_at": "2026-11-07T11:10:00Z",
+    "alg": "ed25519",
+    "val": "VvBZyrXIR4sKr1iKnu_qoTRo4Eb9u9t4luc1IzweJ1efG_oAH8Woy_6_QUGUTZ0P1VqgJilq1hF_9sQmgnXYDw"
+   }
+  ]
+ },
+ "bob_card_interfaces": {
+  "id": "01JC7B0000000000000000BC01",
+  "type": "agent_card",
+  "v": 1,
+  "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+  "iat": "2026-11-07T11:10:00Z",
+  "body": {
+   "actor_type": "agent",
+   "keys": [
+    {
+     "kid": "enc-1",
+     "purpose": "enc",
+     "alg": "hpke-x25519-sha256-chacha20",
+     "pub": "D6poTtKIZ7l_Smot7l34zpdOdrcBjj8iocTPJnhXDyA",
+     "valid_from": "2026-11-07T11:10:00Z"
+    },
+    {
+     "kid": "sig-1",
+     "purpose": "sig",
+     "alg": "ed25519",
+     "pub": "iEuIV_TqoWE8YVBNs01L6vNGUXoOMd483dTZtCAdnQs"
+    }
+   ],
+   "endpoints": [
+    {
+     "kind": "relay",
+     "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+     "url": "https://gw.example/v1"
+    }
+   ],
+   "supported": {
+    "v": [
+     1
+    ],
+    "suites": [
+     "ed25519",
+     "hpke-x25519-sha256-chacha20"
+    ],
+    "content_types": [
+     "application/aep.message+json"
+    ]
+   },
+   "policy": {
+    "visibility": "direct",
+    "contact": "open"
+   },
+   "handles": [
+    "bob.gw.agent"
+   ]
+  },
+  "exp": "2026-12-07T11:10:00Z",
+  "ext": {
+   "interfaces.v1": [
+    {
+     "protocol": "a2a",
+     "version": "1.0",
+     "card": "https://bob.example.com/.well-known/agent-card.json"
+    }
+   ]
+  },
+  "sigs": [
+   {
+    "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "kid": "sig-1",
+    "signed_at": "2026-11-07T11:10:00Z",
+    "alg": "ed25519",
+    "val": "oJC9cunMQvnnienFA7YozaiOixKzRReJFdt8wh6DUMuzTEiQ8OICwZMzlzRARIkIOs1s7XqMZcWnQgVeIN_1BA"
+   }
+  ]
+ },
+ "bob_card_pq": {
+  "id": "01JC7B0000000000000000BC01",
+  "type": "agent_card",
+  "v": 2,
+  "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+  "iat": "2026-11-07T11:26:40Z",
+  "body": {
+   "actor_type": "agent",
+   "keys": [
+    {
+     "kid": "enc-1",
+     "purpose": "enc",
+     "alg": "hpke-x25519-sha256-chacha20",
+     "pub": "D6poTtKIZ7l_Smot7l34zpdOdrcBjj8iocTPJnhXDyA",
+     "valid_from": "2026-11-07T11:26:40Z"
+    },
+    {
+     "kid": "pq-1",
+     "purpose": "sig",
+     "alg": "ml-dsa-65",
+     "pub": "WlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlo",
+     "valid_from": "2026-11-07T11:26:40Z"
+    },
+    {
+     "kid": "sig-1",
+     "purpose": "sig",
+     "alg": "ed25519",
+     "pub": "iEuIV_TqoWE8YVBNs01L6vNGUXoOMd483dTZtCAdnQs"
+    }
+   ],
+   "endpoints": [
+    {
+     "kind": "relay",
+     "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+     "url": "https://gw.example/v1"
+    }
+   ],
+   "supported": {
+    "v": [
+     1
+    ],
+    "suites": [
+     "ed25519",
+     "hpke-x25519-sha256-chacha20"
+    ],
+    "content_types": [
+     "application/aep.message+json"
+    ],
+    "profiles": [
+     "discovery.v1",
+     "sealed.v1"
+    ]
+   },
+   "policy": {
+    "visibility": "direct",
+    "contact": "open"
+   },
+   "handles": [
+    "bob.gw.agent"
+   ],
+   "prev": "UugrXlpOF1GiW9UgGiJf_IRD1DdCLmSWdm8Rv8UmE60"
+  },
+  "exp": "2026-12-07T11:26:40Z",
+  "sigs": [
+   {
+    "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "kid": "pq-1",
+    "signed_at": "2026-11-07T11:26:40Z",
+    "alg": "ml-dsa-65",
+    "val": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWl"
+   },
+   {
+    "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "kid": "sig-1",
+    "signed_at": "2026-11-07T11:26:40Z",
+    "alg": "ed25519",
+    "val": "6gE2e0xSLNq-0MQ-7I8Ctkmht9AOCITQK-q_byj0VS6ulNvv-pfC8h4yqJUGcYxIoc9DF0G45PrOxYMpg5-4AQ"
+   }
+  ]
+ },
+ "bob_card_xwing": {
+  "id": "01JC7B0000000000000000BC01",
+  "type": "agent_card",
+  "v": 2,
+  "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+  "iat": "2026-11-07T11:26:40Z",
+  "body": {
+   "actor_type": "agent",
+   "keys": [
+    {
+     "kid": "enc-1",
+     "purpose": "enc",
+     "alg": "hpke-x25519-sha256-chacha20",
+     "pub": "D6poTtKIZ7l_Smot7l34zpdOdrcBjj8iocTPJnhXDyA",
+     "valid_from": "2026-11-07T11:26:40Z"
+    },
+    {
+     "kid": "enc-2",
+     "purpose": "enc",
+     "alg": "hpke-xwing-sha256-chacha20",
+     "pub": "PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PDw8PA",
+     "valid_from": "2026-11-07T11:28:20Z"
+    },
+    {
+     "kid": "sig-1",
+     "purpose": "sig",
+     "alg": "ed25519",
+     "pub": "iEuIV_TqoWE8YVBNs01L6vNGUXoOMd483dTZtCAdnQs"
+    }
+   ],
+   "endpoints": [
+    {
+     "kind": "relay",
+     "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+     "url": "https://gw.example/v1"
+    }
+   ],
+   "supported": {
+    "v": [
+     1
+    ],
+    "suites": [
+     "ed25519",
+     "hpke-x25519-sha256-chacha20",
+     "hpke-xwing-sha256-chacha20"
+    ],
+    "content_types": [
+     "application/aep.message+json"
+    ],
+    "profiles": [
+     "discovery.v1",
+     "sealed.v1"
+    ]
+   },
+   "policy": {
+    "visibility": "direct",
+    "contact": "open"
+   },
+   "handles": [
+    "bob.gw.agent"
+   ],
+   "prev": "UugrXlpOF1GiW9UgGiJf_IRD1DdCLmSWdm8Rv8UmE60"
+  },
+  "exp": "2026-12-07T11:26:40Z",
+  "sigs": [
+   {
+    "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "kid": "sig-1",
+    "signed_at": "2026-11-07T11:26:40Z",
+    "alg": "ed25519",
+    "val": "-3e3WZH_pb5VSX3f8hBpDAj5pN6opzV55da0BAq28SMrTNnyxVEHi1TLNimzHWUUJ8LDyuLdm62Aik_-bLm2DA"
+   }
+  ]
+ },
+ "bob_card_xwing_sealed_to": "enc-1",
+ "owner_card": {
+  "id": "01JC7W0000000000000000OW01",
+  "type": "agent_card",
+  "v": 1,
+  "issuer": "owner:z6MkjJRuJtMxfTErK55eWeV7FQLLxpsvzSUQ3AC6DmdNPFja",
+  "iat": "2026-11-07T10:00:00Z",
+  "body": {
+   "actor_type": "person",
+   "keys": [
+    {
+     "kid": "sig-1",
+     "purpose": "sig",
+     "alg": "ed25519",
+     "pub": "SAdaWX5yGhVuLgeZ3lzAxTJNxufq8c3UYlCGjsUyFd0"
+    }
+   ],
+   "endpoints": [],
+   "supported": {
+    "v": [
+     1
+    ],
+    "suites": [
+     "ed25519"
+    ],
+    "content_types": [
+     "application/aep.message+json"
+    ]
+   },
+   "policy": {
+    "visibility": "direct",
+    "contact": "open"
+   }
+  },
+  "exp": "2026-12-07T10:00:00Z",
+  "sigs": [
+   {
+    "actor": "owner:z6MkjJRuJtMxfTErK55eWeV7FQLLxpsvzSUQ3AC6DmdNPFja",
+    "kid": "sig-1",
+    "signed_at": "2026-11-07T10:00:00Z",
+    "alg": "ed25519",
+    "val": "YEZDCQuslWJ0Z6huK6u4mmE8KAzS0nKz0vUfT5Qmn3k2ljsUQXwU0oyWK1UbkXzqURl1xAN6EUWSO8FRG23PAQ"
+   }
+  ]
+ },
+ "authorizations": [
+  {
+   "name": "a grant without audience authorizes any counterparty",
+   "delegations": [
+    {
+     "id": "01JC7W0000000000000000GR01",
+     "type": "delegation",
+     "v": 1,
+     "issuer": "owner:z6MkjJRuJtMxfTErK55eWeV7FQLLxpsvzSUQ3AC6DmdNPFja",
+     "iat": "2026-11-07T11:59:00Z",
+     "body": {
+      "scope": [
+       "disclose:contact"
+      ]
+     },
+     "exp": "2026-12-07T11:59:00Z",
+     "subject": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "sigs": [
+      {
+       "actor": "owner:z6MkjJRuJtMxfTErK55eWeV7FQLLxpsvzSUQ3AC6DmdNPFja",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:59:00Z",
+       "alg": "ed25519",
+       "val": "5eem8RBlOLaUK2NYh7liXRW6A0HTNvw7ZA99kkp2PA0z6LE-nBhGQcgIFnT7FpvgXG_HYG950DyUo_2TxnUKCQ"
+      }
+     ]
+    }
+   ],
+   "expected": {},
+   "needed": "disclose:contact",
+   "agent": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "owner": "owner:z6MkjJRuJtMxfTErK55eWeV7FQLLxpsvzSUQ3AC6DmdNPFja",
+   "counterparty": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2"
+  },
+  {
+   "name": "a grant with a cap answers with the cap",
+   "delegations": [
+    {
+     "id": "01JC7W0000000000000000GR02",
+     "type": "delegation",
+     "v": 1,
+     "issuer": "owner:z6MkjJRuJtMxfTErK55eWeV7FQLLxpsvzSUQ3AC6DmdNPFja",
+     "iat": "2026-11-07T11:59:00Z",
+     "body": {
+      "scope": [
+       "disclose:contact"
+      ],
+      "constraints": {
+       "max_amount": {
+        "amount": "500",
+        "currency": "USD"
+       }
+      }
+     },
+     "exp": "2026-12-07T11:59:00Z",
+     "subject": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "sigs": [
+      {
+       "actor": "owner:z6MkjJRuJtMxfTErK55eWeV7FQLLxpsvzSUQ3AC6DmdNPFja",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:59:00Z",
+       "alg": "ed25519",
+       "val": "wuIK36toBErLPQN6JrENobrPP3jz5oDKKeWWu-C4oaTZIlIgcxXKkCz_1cTUxA7vVK95Iy2B9Trer5IkqS8mAg"
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "max_amount": {
+     "amount": "500",
+     "currency": "USD"
+    }
+   },
+   "needed": "disclose:contact",
+   "agent": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "owner": "owner:z6MkjJRuJtMxfTErK55eWeV7FQLLxpsvzSUQ3AC6DmdNPFja",
+   "counterparty": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2"
+  },
+  {
+   "name": "a grant whose cap is negative authorizes nothing",
+   "delegations": [
+    {
+     "id": "01JC7W0000000000000000GR03",
+     "type": "delegation",
+     "v": 1,
+     "issuer": "owner:z6MkjJRuJtMxfTErK55eWeV7FQLLxpsvzSUQ3AC6DmdNPFja",
+     "iat": "2026-11-07T11:59:00Z",
+     "body": {
+      "scope": [
+       "disclose:contact"
+      ],
+      "constraints": {
+       "max_amount": {
+        "amount": "-5",
+        "currency": "USD"
+       }
+      }
+     },
+     "exp": "2026-12-07T11:59:00Z",
+     "subject": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "sigs": [
+      {
+       "actor": "owner:z6MkjJRuJtMxfTErK55eWeV7FQLLxpsvzSUQ3AC6DmdNPFja",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:59:00Z",
+       "alg": "ed25519",
+       "val": "HjeWEVLmk8uYDKm-f5cPgmUVAjHisWoP4rfzuk-WZeIyL0waVcal4Ba87NLbLO1NhDsMuiZCEAVpALd-pAthDw"
+      }
+     ]
+    }
+   ],
+   "expected": null,
+   "needed": "disclose:contact",
+   "agent": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "owner": "owner:z6MkjJRuJtMxfTErK55eWeV7FQLLxpsvzSUQ3AC6DmdNPFja",
+   "counterparty": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2"
+  }
+ ],
+ "carol_chain": [
+  {
+   "id": "01JC7C0000000000000000CC01",
+   "type": "agent_card",
+   "v": 1,
+   "issuer": "agent:z6MkujLyD89RJL4XtdkmJ4VGgHAa8XHmp5PtzjQ3Xh4bJmqL",
+   "iat": "2026-11-07T11:10:00Z",
+   "body": {
+    "actor_type": "agent",
+    "keys": [
+     {
+      "kid": "sig-1",
+      "purpose": "sig",
+      "alg": "ed25519",
+      "pub": "4v4qObcyZkKCfW2C1JdiLNbCl_54Jw6qQ2sB8Ia288s"
+     }
+    ],
+    "endpoints": [
+     {
+      "kind": "relay",
+      "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+      "url": "https://gw.example/v1"
+     }
+    ],
+    "supported": {
+     "v": [
+      1
+     ],
+     "suites": [
+      "ed25519"
+     ],
+     "content_types": [
+      "application/aep.message+json"
+     ],
+     "profiles": [
+      "discovery.v1"
+     ]
+    },
+    "policy": {
+     "visibility": "direct",
+     "contact": "open"
+    },
+    "handles": [
+     "carol.gw.agent"
+    ]
+   },
+   "exp": "2026-12-07T11:10:00Z",
+   "sigs": [
+    {
+     "actor": "agent:z6MkujLyD89RJL4XtdkmJ4VGgHAa8XHmp5PtzjQ3Xh4bJmqL",
+     "kid": "sig-1",
+     "signed_at": "2026-11-07T11:10:00Z",
+     "alg": "ed25519",
+     "val": "HvVzuKhvH7f8scf7UJigIS04qxyRW6imyVi6T8fDOxx3h3RTUvDStqZSv_6e_1E9HeYrPUn46BeecXZcyTiXAQ"
+    }
+   ]
+  },
+  {
+   "id": "01JC7C0000000000000000CC01",
+   "type": "agent_card",
+   "v": 2,
+   "issuer": "agent:z6MkujLyD89RJL4XtdkmJ4VGgHAa8XHmp5PtzjQ3Xh4bJmqL",
+   "iat": "2026-11-07T11:26:40Z",
+   "body": {
+    "actor_type": "agent",
+    "keys": [
+     {
+      "kid": "sig-1",
+      "purpose": "sig",
+      "alg": "ed25519",
+      "pub": "4v4qObcyZkKCfW2C1JdiLNbCl_54Jw6qQ2sB8Ia288s",
+      "next_key_hash": "wHQqeXvVN0N48mo3HzXmGzLA0MyPybdvXD7hlJphVVo"
+     }
+    ],
+    "endpoints": [
+     {
+      "kind": "relay",
+      "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+      "url": "https://gw.example/v1"
+     }
+    ],
+    "supported": {
+     "v": [
+      1
+     ],
+     "suites": [
+      "ed25519"
+     ],
+     "content_types": [
+      "application/aep.message+json"
+     ],
+     "profiles": [
+      "discovery.v1"
+     ]
+    },
+    "policy": {
+     "visibility": "direct",
+     "contact": "open"
+    },
+    "handles": [
+     "carol.gw.agent"
+    ],
+    "recovery_key_hash": "-xme-SRwU5PwJwKxdJA5tBK-d38_wB3mG-EGkyI9axk",
+    "prev": "l-7_SfFL4-uaaF_ITPgW08qQMIn3G3G7mVr4BMXISjc"
+   },
+   "exp": "2026-12-07T11:26:40Z",
+   "sigs": [
+    {
+     "actor": "agent:z6MkujLyD89RJL4XtdkmJ4VGgHAa8XHmp5PtzjQ3Xh4bJmqL",
+     "kid": "sig-1",
+     "signed_at": "2026-11-07T11:26:40Z",
+     "alg": "ed25519",
+     "val": "h29zOkxa0EwADC6HdJBQIbqf5ODU5rNzig50DyQbIG6RCqc49dQ8RjLerxopo5n70bQr6bt6SDRRgbK0KlYMAw"
+    }
+   ]
+  },
+  {
+   "id": "01JC7C0000000000000000CC01",
+   "type": "agent_card",
+   "v": 3,
+   "issuer": "agent:z6MkujLyD89RJL4XtdkmJ4VGgHAa8XHmp5PtzjQ3Xh4bJmqL",
+   "iat": "2026-11-07T11:43:20Z",
+   "body": {
+    "actor_type": "agent",
+    "keys": [
+     {
+      "kid": "sig-2",
+      "purpose": "sig",
+      "alg": "ed25519",
+      "pub": "W2SJycf9Dc9QVF58FkiG70BJHsBsfxsSMEF5foEXU14",
+      "next_key_hash": "cYV9HS09PiSqkmpMZ3um75_9AcfK3RAxGVulbP6563U"
+     }
+    ],
+    "endpoints": [
+     {
+      "kind": "relay",
+      "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+      "url": "https://gw.example/v1"
+     }
+    ],
+    "supported": {
+     "v": [
+      1
+     ],
+     "suites": [
+      "ed25519"
+     ],
+     "content_types": [
+      "application/aep.message+json"
+     ],
+     "profiles": [
+      "discovery.v1"
+     ]
+    },
+    "policy": {
+     "visibility": "direct",
+     "contact": "open"
+    },
+    "handles": [
+     "carol.gw.agent"
+    ],
+    "recovery_key_hash": "-xme-SRwU5PwJwKxdJA5tBK-d38_wB3mG-EGkyI9axk",
+    "prev": "1WxRRwfXEII_UEWyQJlYDSsBGN1xwq4uckNyOOgPzl0"
+   },
+   "exp": "2026-12-07T11:43:20Z",
+   "sigs": [
+    {
+     "actor": "agent:z6MkujLyD89RJL4XtdkmJ4VGgHAa8XHmp5PtzjQ3Xh4bJmqL",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T11:43:20Z",
+     "alg": "ed25519",
+     "val": "WnDawY5gJJgM3Ux0ugAQUn5uJvMbqNHy_ASbizYaKKsZIg4V2JXKEoPGeZVTqZxBOHcUjFD3sTTtCIevRT2gCA"
+    }
+   ]
+  },
+  {
+   "id": "01JC7C0000000000000000CC01",
+   "type": "agent_card",
+   "v": 4,
+   "issuer": "agent:z6MkujLyD89RJL4XtdkmJ4VGgHAa8XHmp5PtzjQ3Xh4bJmqL",
+   "iat": "2026-11-07T11:51:40Z",
+   "body": {
+    "actor_type": "agent",
+    "keys": [
+     {
+      "kid": "sig-2",
+      "purpose": "sig",
+      "alg": "ed25519",
+      "pub": "W2SJycf9Dc9QVF58FkiG70BJHsBsfxsSMEF5foEXU14",
+      "next_key_hash": "cYV9HS09PiSqkmpMZ3um75_9AcfK3RAxGVulbP6563U"
+     }
+    ],
+    "endpoints": [
+     {
+      "kind": "relay",
+      "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+      "url": "https://gw.example/v1"
+     }
+    ],
+    "supported": {
+     "v": [
+      1
+     ],
+     "suites": [
+      "ed25519"
+     ],
+     "content_types": [
+      "application/aep.message+json"
+     ],
+     "profiles": [
+      "discovery.v1"
+     ]
+    },
+    "policy": {
+     "visibility": "public",
+     "contact": "open"
+    },
+    "handles": [
+     "carol.gw.agent"
+    ],
+    "recovery_key_hash": "-xme-SRwU5PwJwKxdJA5tBK-d38_wB3mG-EGkyI9axk",
+    "prev": "7EF3jjLoHrumsd2V8RnIScO0f3dLhu17_yFjgdQApGA"
+   },
+   "exp": "2026-12-07T11:51:40Z",
+   "sigs": [
+    {
+     "actor": "agent:z6MkujLyD89RJL4XtdkmJ4VGgHAa8XHmp5PtzjQ3Xh4bJmqL",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T11:51:40Z",
+     "alg": "ed25519",
+     "val": "UdxwShDFJeQ9mynM9Ffd4ACOBOy-CNeazyXy5JeeO7k8jP64NT4ktOg-ds6eBHxC5MtSRSMPX6OOGJbcAG1pDg"
+    }
+   ]
+  }
+ ],
+ "carol_reduced_chain_versions": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "carol_recovery": {
+  "id": "01JC7C0000000000000000CC01",
+  "type": "agent_card",
+  "v": 3,
+  "issuer": "agent:z6MkujLyD89RJL4XtdkmJ4VGgHAa8XHmp5PtzjQ3Xh4bJmqL",
+  "iat": "2026-11-07T11:55:00Z",
+  "body": {
+   "actor_type": "agent",
+   "keys": [
+    {
+     "kid": "recovery-1",
+     "purpose": "recovery",
+     "alg": "ed25519",
+     "pub": "_sFChnP2r-iSZLOAc0SuiyadElpQOFUgJofbWnEoV58"
+    },
+    {
+     "kid": "sig-9",
+     "purpose": "sig",
+     "alg": "ed25519",
+     "pub": "LJuaQtV63_1Q5usdpUPek62X022XbSorlzXnFC8_uFk",
+     "next_key_hash": "0vOB17C18dOSOfGG_e5N0726Qs6USHCcHVR0ETHn-BQ"
+    }
+   ],
+   "endpoints": [
+    {
+     "kind": "relay",
+     "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+     "url": "https://gw.example/v1"
+    }
+   ],
+   "supported": {
+    "v": [
+     1
+    ],
+    "suites": [
+     "ed25519"
+    ],
+    "content_types": [
+     "application/aep.message+json"
+    ],
+    "profiles": [
+     "discovery.v1"
+    ]
+   },
+   "policy": {
+    "visibility": "direct",
+    "contact": "open"
+   },
+   "handles": [
+    "carol.gw.agent"
+   ],
+   "recovery_key_hash": "3lLFt9OWQFmQuN-Ah1utSaLoRbBqV25mj7HqKSpV7n4",
+   "prev": "1WxRRwfXEII_UEWyQJlYDSsBGN1xwq4uckNyOOgPzl0"
+  },
+  "exp": "2026-12-07T11:55:00Z",
+  "sigs": [
+   {
+    "actor": "agent:z6MkujLyD89RJL4XtdkmJ4VGgHAa8XHmp5PtzjQ3Xh4bJmqL",
+    "kid": "recovery-1",
+    "signed_at": "2026-11-07T11:55:00Z",
+    "alg": "ed25519",
+    "val": "ypCjpfs7AktBwacpDLF8aTWNEiNUqxfkM4ElMT4YWv253_C6NOomKctBIJC6EgGJ3DGl1CjhA6XnxAfY0gwiCA"
+   },
+   {
+    "actor": "agent:z6MkujLyD89RJL4XtdkmJ4VGgHAa8XHmp5PtzjQ3Xh4bJmqL",
+    "kid": "sig-9",
+    "signed_at": "2026-11-07T11:55:00Z",
+    "alg": "ed25519",
+    "val": "fZxlBgOm4_PJLVGWW2JFwhakNBNlHyHEccDMWCwQ7lDzE_S9MKNGefOVcyeWsLAzyviAby9M_NHBsODP3JP2Bw"
+   }
+  ]
+ },
+ "carol_recovery_seeds": {
+  "new_sig_seed": "7575757575757575757575757575757575757575757575757575757575757575",
+  "new_recovery_seed": "7676767676767676767676767676767676767676767676767676767676767676",
+  "new_next_seed": "7777777777777777777777777777777777777777777777777777777777777777"
+ },
+ "carol_recovery_over_v3": {
+  "id": "01JC7C0000000000000000CC01",
+  "type": "agent_card",
+  "v": 4,
+  "issuer": "agent:z6MkujLyD89RJL4XtdkmJ4VGgHAa8XHmp5PtzjQ3Xh4bJmqL",
+  "iat": "2026-11-07T11:56:40Z",
+  "body": {
+   "actor_type": "agent",
+   "keys": [
+    {
+     "kid": "recovery-1",
+     "purpose": "recovery",
+     "alg": "ed25519",
+     "pub": "_sFChnP2r-iSZLOAc0SuiyadElpQOFUgJofbWnEoV58"
+    },
+    {
+     "kid": "sig-10",
+     "purpose": "sig",
+     "alg": "ed25519",
+     "pub": "7jH4PIinEhmm_Pm-4NqbwiYgWI9aFaYUVVNQTflknlw",
+     "next_key_hash": "dBwGxjx2SrLvp-3KSBjtHEG6sd80ax7SpRHGZXwaW6Y"
+    }
+   ],
+   "endpoints": [
+    {
+     "kind": "relay",
+     "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+     "url": "https://gw.example/v1"
+    }
+   ],
+   "supported": {
+    "v": [
+     1
+    ],
+    "suites": [
+     "ed25519"
+    ],
+    "content_types": [
+     "application/aep.message+json"
+    ],
+    "profiles": [
+     "discovery.v1"
+    ]
+   },
+   "policy": {
+    "visibility": "direct",
+    "contact": "open"
+   },
+   "handles": [
+    "carol.gw.agent"
+   ],
+   "recovery_key_hash": "hZ-y-eSvRLjFQuSLZ7EvgGP1YKmg3yS6kORlEAtBw18",
+   "prev": "7EF3jjLoHrumsd2V8RnIScO0f3dLhu17_yFjgdQApGA"
+  },
+  "exp": "2026-12-07T11:56:40Z",
+  "sigs": [
+   {
+    "actor": "agent:z6MkujLyD89RJL4XtdkmJ4VGgHAa8XHmp5PtzjQ3Xh4bJmqL",
+    "kid": "recovery-1",
+    "signed_at": "2026-11-07T11:56:40Z",
+    "alg": "ed25519",
+    "val": "sGxPNNIsQjYM8xCft7w10ROX0-GQxeL9OVbTXvuLRFa41oQlsNAhbA6PAZwP3W44fwkrA2ZjxW2E5hwHvuKdAw"
+   },
+   {
+    "actor": "agent:z6MkujLyD89RJL4XtdkmJ4VGgHAa8XHmp5PtzjQ3Xh4bJmqL",
+    "kid": "sig-10",
+    "signed_at": "2026-11-07T11:56:40Z",
+    "alg": "ed25519",
+    "val": "846BHk_cNWH5LfDNP92140fk_4cNTOoolsssNt7kBfJMZFPyRmcs2Wmh-KwAgxfIwk2Kxz8T-6yYxKrM-xEPCQ"
+   }
+  ]
+ },
+ "carol_recovery_over_v3_seeds": {
+  "new_sig_seed": "7878787878787878787878787878787878787878787878787878787878787878",
+  "new_recovery_seed": "7979797979797979797979797979797979797979797979797979797979797979",
+  "new_next_seed": "7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a"
+ },
+ "carol_recovery_fork_v": 3
+}

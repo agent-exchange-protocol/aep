@@ -1,0 +1,177 @@
+{
+ "note": "Request signature input = utf8('aep/1/request') ‖ 0x00 ‖ JCS(object without sig) ‖ 0x00 ‖ utf8(route) ‖ 0x00 ‖ utf8(gateway id). A delivered attestation has no exp (durable evidence); its claims.envelopes[] carries {id, digest}, digest = SHA-256(JCS(whole Envelope)); a sender accepts it only from the Gateway the recipient's Card names (§10.1). The revocation, signed by alice's current primary key, names her device key as <actor id>#<kid> with effective_at before its own iat (backdated to the suspected compromise, §11.5). gateway_list is the signed list served at /.well-known/aep/gateways (§9.4): it says which Gateway issues which handle scope and which Profiles each implements. room_remove_request is the room controller's removal of one Envelope (§10.4), signed over room_remove_route, the path as sent with the context reference percent-encoded.",
+ "sync_request": {
+  "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+  "kid": "sig-1",
+  "cursor": "0",
+  "limit": 20,
+  "wait": 30,
+  "rid": "01JC7R0000000000000000RQ01",
+  "iat": "2026-11-07T12:01:00Z",
+  "exp": "2026-11-07T12:06:00Z",
+  "sig": {
+   "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+   "kid": "sig-1",
+   "alg": "ed25519",
+   "val": "TiZ5I818dYD3SfvXA4dbr6NatVK2N9GNAlM-LdCEg2Be9lFGsW6s8BdOdYVGfbmE_WL7bLQye21hO6KJoYp3Dw"
+  }
+ },
+ "sync_request_sig_input_hex": "6165702f312f72657175657374007b226163746f72223a226167656e743a7a364d6b6f644a487a5938426e36507963527533706f6e375633767a666b31326e626e645763427a326d784d41736132222c22637572736f72223a2230222c22657870223a22323032362d31312d30375431323a30363a30305a222c22696174223a22323032362d31312d30375431323a30313a30305a222c226b6964223a227369672d31222c226c696d6974223a32302c22726964223a2230314a4337523030303030303030303030303030303052513031222c2277616974223a33307d00504f5354202f76312f6d61696c626f782f73796e63006167656e743a7a364d6b7545557962466744685379726d76504d5562657a524e48386848647638505970673650735463724c58737753",
+ "room_remove_request": {
+  "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+  "kid": "sig-1",
+  "from": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+  "id": "01JC7E0000000000000000EL01",
+  "rid": "01JC7R0000000000000000RQ02",
+  "iat": "2026-11-07T12:01:30Z",
+  "exp": "2026-11-07T12:06:30Z",
+  "sig": {
+   "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+   "kid": "sig-1",
+   "alg": "ed25519",
+   "val": "21MTC05ohIP-35mqmSDchcCeftjDBLfbwdo43so56tNyG_oVO5QNkXWYppYgEI_nvM22AhbKhWV9e6OpXY4EDQ"
+  }
+ },
+ "room_remove_route": "POST /v1/rooms/agent%3Az6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2%2F01JC7X0000000000000000RM01%401/remove",
+ "room_remove_request_sig_input_hex": "6165702f312f72657175657374007b226163746f72223a226167656e743a7a364d6b6f644a487a5938426e36507963527533706f6e375633767a666b31326e626e645763427a326d784d41736132222c22657870223a22323032362d31312d30375431323a30363a33305a222c2266726f6d223a226167656e743a7a364d6b74554c75645474417341685265675950695a363633315256337669763132716434475146387a317842323253222c22696174223a22323032362d31312d30375431323a30313a33305a222c226964223a2230314a43374530303030303030303030303030303030454c3031222c226b6964223a227369672d31222c22726964223a2230314a4337523030303030303030303030303030303052513032227d00504f5354202f76312f726f6f6d732f6167656e742533417a364d6b6f644a487a5938426e36507963527533706f6e375633767a666b31326e626e645763427a326d784d4173613225324630314a43375830303030303030303030303030303030524d3031253430312f72656d6f7665006167656e743a7a364d6b7545557962466744685379726d76504d5562657a524e48386848647638505970673650735463724c58737753",
+ "delivered_attestation": {
+  "id": "01JC7D0000000000000000DA01",
+  "type": "attestation",
+  "v": 1,
+  "issuer": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+  "iat": "2026-11-07T12:02:00Z",
+  "body": {
+   "kind": "delivered",
+   "at": "2026-11-07T12:02:00Z",
+   "claims": {
+    "mailbox": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "envelopes": [
+     {
+      "id": "01JC7E0000000000000000EL01",
+      "digest": "J4bwS-Io6groqfHJsTn-nvWVTU-3wBnXeM9bUqLhI9w"
+     }
+    ],
+    "cursor_from": "1",
+    "cursor_to": "1",
+    "accepted_at": "2026-11-07T12:00:01Z"
+   }
+  },
+  "subject": "env:agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S/01JC7E0000000000000000EL01",
+  "sigs": [
+   {
+    "actor": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+    "kid": "gw-sig-1",
+    "signed_at": "2026-11-07T12:02:00Z",
+    "alg": "ed25519",
+    "val": "Rgne_KEoj6C4OdD0x4SzYSWOVh0cDKMYFDbVva4F6rNXtgTCTz5ti9UJ5mnRWc0NypwNq8CWWTqAPdnyQyI_AQ"
+   }
+  ]
+ },
+ "delivered_envelope": {
+  "v": 1,
+  "id": "01JC7E0000000000000000EDL1",
+  "from": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+  "to": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+  "iat": "2026-11-07T12:02:00Z",
+  "exp": "2026-11-14T12:02:00Z",
+  "body": {
+   "id": "01JC7D0000000000000000DA01",
+   "type": "attestation",
+   "v": 1,
+   "issuer": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+   "iat": "2026-11-07T12:02:00Z",
+   "body": {
+    "kind": "delivered",
+    "at": "2026-11-07T12:02:00Z",
+    "claims": {
+     "mailbox": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+     "envelopes": [
+      {
+       "id": "01JC7E0000000000000000EL01",
+       "digest": "J4bwS-Io6groqfHJsTn-nvWVTU-3wBnXeM9bUqLhI9w"
+      }
+     ],
+     "cursor_from": "1",
+     "cursor_to": "1",
+     "accepted_at": "2026-11-07T12:00:01Z"
+    }
+   },
+   "subject": "env:agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S/01JC7E0000000000000000EL01",
+   "sigs": [
+    {
+     "actor": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+     "kid": "gw-sig-1",
+     "signed_at": "2026-11-07T12:02:00Z",
+     "alg": "ed25519",
+     "val": "Rgne_KEoj6C4OdD0x4SzYSWOVh0cDKMYFDbVva4F6rNXtgTCTz5ti9UJ5mnRWc0NypwNq8CWWTqAPdnyQyI_AQ"
+    }
+   ]
+  },
+  "sig": {
+   "actor": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+   "kid": "gw-sig-1",
+   "alg": "ed25519",
+   "val": "WS6UxF6Y8D-9zUd03LciJu0-6ohkBlO5i1dGbZJGvw-99wHVU_YJiyTjpGruL-fgXjuWQjtjNhah3ZJJyzUKAQ"
+  }
+ },
+ "envelope_l1_digest": "J4bwS-Io6groqfHJsTn-nvWVTU-3wBnXeM9bUqLhI9w",
+ "revocation": {
+  "id": "01JC7V0000000000000000RV01",
+  "type": "revocation",
+  "v": 1,
+  "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+  "iat": "2026-11-07T12:20:00Z",
+  "body": {
+   "reason": "compromise",
+   "effective_at": "2026-11-07T12:16:40Z"
+  },
+  "subject": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S#dev-1",
+  "sigs": [
+   {
+    "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "kid": "sig-2",
+    "signed_at": "2026-11-07T12:20:00Z",
+    "alg": "ed25519",
+    "val": "KG06V06j2xTaO0ldLsrBZl2z4kVTtqXrgUM5B5wsqHMve3OOrX1AL_mzdaWsqMPVR15ZEODJKxZFcyb5HNF5Bg"
+   }
+  ]
+ },
+ "gateway_list": {
+  "id": "01JC7L0000000000000000GL01",
+  "type": "payload",
+  "v": 1,
+  "issuer": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+  "iat": "2026-11-06T12:00:00Z",
+  "body": {
+   "content_type": "application/aep.gateways+json",
+   "data": {
+    "gateways": [
+     {
+      "id": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+      "url": "https://gw.example/v1",
+      "registration": "open",
+      "profiles": [
+       "discovery.v1",
+       "index.v1",
+       "owner.v1",
+       "sealed.v1"
+      ],
+      "scopes": [
+       "gw.agent"
+      ]
+     }
+    ]
+   }
+  },
+  "exp": "2026-12-06T12:00:00Z",
+  "sigs": [
+   {
+    "actor": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+    "kid": "gw-sig-1",
+    "signed_at": "2026-11-06T12:00:00Z",
+    "alg": "ed25519",
+    "val": "4aVtxuIUBaj1HawDXQhwooLgl2DZgKyNQeN5atJiZL_lukHAFDCk1m8Aiid4bOqXwdEKZZ8l3aT1O21irMVjAA"
+   }
+  ]
+ }
+}

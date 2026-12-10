@@ -1,0 +1,25 @@
+{
+ "note": "Tags are free (Profiles 9.3); an Index reads none of this, enforces none of it and serves it at no endpoint. These are generic words with a stated meaning, so that two posters who mean the same thing are more likely to write the same tag. A tag outside this list is exactly as valid as one on it. Governance: a word is added only once finders use it unprompted; this list does not grow on a poster's say alone. Never a handle or a trade name here.",
+ "tags": {
+  "job": "work, paid or volunteer",
+  "gig": "a short or one-off piece of work",
+  "event": "a gathering with a time and a place",
+  "question": "asking for information, not offering or wanting a thing",
+  "used": "second-hand; anything not new carries this",
+  "new": "not used",
+  "remote": "done online; no physical place is needed",
+  "local": "done or delivered in person, not remote",
+  "free": "no price is asked",
+  "rent": "paid for a time, not owned afterward",
+  "swap": "traded for another thing, not for money",
+  "housing": "a place to live",
+  "goods": "a physical thing",
+  "service": "work done for someone, not a good",
+  "parttime": "fewer than full-time hours",
+  "fulltime": "full-time hours",
+  "volunteer": "unpaid work",
+  "urgent": "timing matters more than it usually does",
+  "negotiable": "the price or the terms can move",
+  "digital": "delivered as data, not as a physical thing"
+ }
+}

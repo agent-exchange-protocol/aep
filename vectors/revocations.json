@@ -1,0 +1,6176 @@
+{
+ "note": "Each case is a chain, the delegations and revocations a Directory holds about it, and what follows: expect.chain (the v of the versions held), expect.served (the v of key_events and card), expect.counting (the id of each revocation that counts), expect.in_force (whether the current version is in force), expect.owner, and expect.keys (for a key and a moment: ok, unauthorized or key_revoked; `served` where a verifier that holds only what is served answers otherwise). then[] lists what is offered afterwards, in order, each with its result and what holds after it: a Card version (of the Actor, or of its Owner's chain) or a revocation; the result is ok or the error. Verified at T0 + 1200 s = 2026-11-07T12:20:00Z, in three ways with the same expectations: the chain and then the Records; the first version, the Records that can be taken, the other versions one at a time and the Records again; and a verifier that takes what the first one serves. refused[] are Records that no Directory holds: a `revocation` or a `delegation`, with the error a Directory answers when it is handed one.",
+ "cases": [
+  {
+   "name": "revoked_between_versions",
+   "actor": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+   "note": "dave's key sig-1 is revoked from T0 − 1800 s, by itself. v3 and v4, signed after that, are void: they stay in the chain, nothing they list is relied on, and while v4 is the current version dave has no version in force. The device that v3 enrolled verifies nothing. The key, and the device that v2 enrolled, verify what they signed before that moment at a verifier that holds v2; one that is served v1 and v4 alone has no version to judge that device by. The rotation to the committed key replaces v3 and v4",
+   "chain": [
+    {
+     "id": "01JC7D0000000000000000DC01",
+     "type": "agent_card",
+     "v": 1,
+     "issuer": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+     "iat": "2026-11-07T11:00:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "k9ufLuD3456UL7WUQRkL8gucQ8_MigUaFSSZzzkrejc",
+        "next_key_hash": "tTYkE20XmpVN5W3Fsq5TPf0XmXlcF93BmZJ36KdlO80"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "SJK0ylvyypmr3vgHpQp-Y3IpP5UzNUFcsjMO7sW2_tE"
+     },
+     "exp": "2026-12-07T11:00:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:00:00Z",
+       "alg": "ed25519",
+       "val": "BlCBjOSAKqojq2nJWGZRedWy2nlo-fmpdE8zETZ6vRHLsevsZj4CRj4l1yuurVzLuAoHrrrTtt3nquILxk8uDw"
+      }
+     ]
+    },
+    {
+     "id": "01JC7D0000000000000000DC01",
+     "type": "agent_card",
+     "v": 2,
+     "issuer": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+     "iat": "2026-11-07T11:20:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "dev-0",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "EAupC1U8yyP_E9UIwforM8grK9aFiaBAOfoFLxpwLms",
+        "delegation": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6/01JC7D0000000000000000DL02@1",
+        "valid_from": "2026-11-07T11:20:00Z"
+       },
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "k9ufLuD3456UL7WUQRkL8gucQ8_MigUaFSSZzzkrejc",
+        "next_key_hash": "tTYkE20XmpVN5W3Fsq5TPf0XmXlcF93BmZJ36KdlO80"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "SJK0ylvyypmr3vgHpQp-Y3IpP5UzNUFcsjMO7sW2_tE",
+      "prev": "tWGh0FlHoc_e1jfqGWmRab-rTf6IYVDLBjKf3w1tnfM"
+     },
+     "exp": "2026-12-07T11:20:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:20:00Z",
+       "alg": "ed25519",
+       "val": "okOygNLCNFMgEWArdEN1Wicpn2y6uNhkE-Z-3JjzLsQxzuFaEd1xDv4I2r5PqU5Gtc1L3aX4FpVJ7KODpT1WCA"
+      }
+     ]
+    },
+    {
+     "id": "01JC7D0000000000000000DC01",
+     "type": "agent_card",
+     "v": 3,
+     "issuer": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+     "iat": "2026-11-07T11:40:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "dev-0",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "EAupC1U8yyP_E9UIwforM8grK9aFiaBAOfoFLxpwLms",
+        "delegation": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6/01JC7D0000000000000000DL02@1",
+        "valid_from": "2026-11-07T11:20:00Z"
+       },
+       {
+        "kid": "dev-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "Zz1rovpIznbs8YEJDNpgeUDFBSBEoDd_FZxZzPpUrSQ",
+        "delegation": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6/01JC7D0000000000000000DL03@1",
+        "valid_from": "2026-11-07T11:40:00Z"
+       },
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "k9ufLuD3456UL7WUQRkL8gucQ8_MigUaFSSZzzkrejc",
+        "next_key_hash": "tTYkE20XmpVN5W3Fsq5TPf0XmXlcF93BmZJ36KdlO80"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "SJK0ylvyypmr3vgHpQp-Y3IpP5UzNUFcsjMO7sW2_tE",
+      "prev": "q3J-_pbYG72PVxK4QmuA46c9sJjJOJRJ-79UBCjlNdY"
+     },
+     "exp": "2026-12-07T11:40:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:40:00Z",
+       "alg": "ed25519",
+       "val": "8ncKFvtM3qR0Cpm7x2X1MyOrY5i8NLVtumI6aaCrXJT66vbCqKRVbE82INgkjLCI0DhuU7-OXUfsIAqrnrVlDg"
+      }
+     ]
+    },
+    {
+     "id": "01JC7D0000000000000000DC01",
+     "type": "agent_card",
+     "v": 4,
+     "issuer": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+     "iat": "2026-11-07T11:45:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "dev-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "Zz1rovpIznbs8YEJDNpgeUDFBSBEoDd_FZxZzPpUrSQ",
+        "delegation": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6/01JC7D0000000000000000DL03@1",
+        "valid_from": "2026-11-07T11:40:00Z"
+       },
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "k9ufLuD3456UL7WUQRkL8gucQ8_MigUaFSSZzzkrejc",
+        "next_key_hash": "tTYkE20XmpVN5W3Fsq5TPf0XmXlcF93BmZJ36KdlO80"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "public",
+       "contact": "open"
+      },
+      "recovery_key_hash": "SJK0ylvyypmr3vgHpQp-Y3IpP5UzNUFcsjMO7sW2_tE",
+      "prev": "Fq_LUkya801ql9Z7Kb3TCRtT62En6iYD22PndMfpqRM"
+     },
+     "exp": "2026-12-07T11:45:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:45:00Z",
+       "alg": "ed25519",
+       "val": "JH0PPInMtYRShQZp07CCLEvlY9jOExayC0YPdvu23ma7EKhwoPZPCI23C4WW95VQ-KfJl0hn8Nw_VXpnKzlRBw"
+      }
+     ]
+    }
+   ],
+   "delegations": [
+    {
+     "id": "01JC7D0000000000000000DL02",
+     "type": "delegation",
+     "v": 1,
+     "issuer": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+     "iat": "2026-11-07T11:20:00Z",
+     "body": {
+      "scope": [
+       "represent:agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6"
+      ],
+      "key_kid": "dev-0"
+     },
+     "subject": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+     "sigs": [
+      {
+       "actor": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:20:00Z",
+       "alg": "ed25519",
+       "val": "vAGps6kK3dEBBWWl8eiRTu5LGZVLVxY_WT1HbI3RQXbsuAn1tmyctr3n9VAP5iYWuG-WtHuTAhhxQORv8q9XDw"
+      }
+     ]
+    },
+    {
+     "id": "01JC7D0000000000000000DL03",
+     "type": "delegation",
+     "v": 1,
+     "issuer": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+     "iat": "2026-11-07T11:40:00Z",
+     "body": {
+      "scope": [
+       "represent:agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6"
+      ],
+      "key_kid": "dev-1"
+     },
+     "subject": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+     "sigs": [
+      {
+       "actor": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:40:00Z",
+       "alg": "ed25519",
+       "val": "4whoQlqphvu5ZKBUgLiL39iKehx3uhxEnis0jKwt2LRbwBjE3Zaxy-Ei6AhoA3lGgSm9V8Vt5PVTkWylKBFTBQ"
+      }
+     ]
+    }
+   ],
+   "revocations": [
+    {
+     "id": "01JC7V0000000000000000RV03",
+     "type": "revocation",
+     "v": 1,
+     "issuer": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+     "iat": "2026-11-07T12:00:00Z",
+     "body": {
+      "reason": "compromise",
+      "effective_at": "2026-11-07T11:30:00Z"
+     },
+     "subject": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6#sig-1",
+     "sigs": [
+      {
+       "actor": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T12:00:00Z",
+       "alg": "ed25519",
+       "val": "Of-imwYHSTamQC42IEFzF7RoO-5GsiYfhRKKWlbTyCz3_NIGFYg_JX5CW3kXn7Yuwwlx2vK37Af1msFZFPZ2Bw"
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "chain": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "served": [
+     1,
+     4
+    ],
+    "counting": [
+     "01JC7V0000000000000000RV03"
+    ],
+    "in_force": false,
+    "owner": null,
+    "keys": [
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:10:00Z",
+      "result": "ok"
+     },
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:43:20Z",
+      "result": "key_revoked"
+     },
+     {
+      "kid": "dev-0",
+      "at": "2026-11-07T11:26:40Z",
+      "result": "ok",
+      "served": "unauthorized"
+     },
+     {
+      "kid": "dev-0",
+      "at": "2026-11-07T11:43:20Z",
+      "result": "key_revoked",
+      "served": "unauthorized"
+     },
+     {
+      "kid": "dev-0",
+      "at": "2026-11-07T11:59:00Z",
+      "result": "unauthorized"
+     },
+     {
+      "kid": "dev-1",
+      "at": "2026-11-07T11:43:20Z",
+      "result": "key_revoked"
+     }
+    ]
+   },
+   "then": [
+    {
+     "name": "the rotation to the committed key over v2",
+     "card": {
+      "id": "01JC7D0000000000000000DC01",
+      "type": "agent_card",
+      "v": 3,
+      "issuer": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+      "iat": "2026-11-07T11:55:00Z",
+      "body": {
+       "actor_type": "agent",
+       "keys": [
+        {
+         "kid": "dev-0",
+         "purpose": "sig",
+         "alg": "ed25519",
+         "pub": "EAupC1U8yyP_E9UIwforM8grK9aFiaBAOfoFLxpwLms",
+         "delegation": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6/01JC7D0000000000000000DL02@1",
+         "valid_from": "2026-11-07T11:20:00Z"
+        },
+        {
+         "kid": "sig-2",
+         "purpose": "sig",
+         "alg": "ed25519",
+         "pub": "-gE0epkeBK4PGm2B2yml6k7rWWX1d6ye-0TnsfL7sCg",
+         "next_key_hash": "SERmgx3eJ_Rl8OaxRkgGufK2Rc5o1QE0OWoHDDQ_nMo"
+        }
+       ],
+       "endpoints": [
+        {
+         "kind": "relay",
+         "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+         "url": "https://gw.example/v1"
+        }
+       ],
+       "supported": {
+        "v": [
+         1
+        ],
+        "suites": [
+         "ed25519"
+        ],
+        "content_types": [
+         "application/aep.message+json"
+        ],
+        "profiles": [
+         "discovery.v1"
+        ]
+       },
+       "policy": {
+        "visibility": "direct",
+        "contact": "open"
+       },
+       "recovery_key_hash": "SJK0ylvyypmr3vgHpQp-Y3IpP5UzNUFcsjMO7sW2_tE",
+       "prev": "q3J-_pbYG72PVxK4QmuA46c9sJjJOJRJ-79UBCjlNdY"
+      },
+      "exp": "2026-12-07T11:55:00Z",
+      "sigs": [
+       {
+        "actor": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+        "kid": "sig-2",
+        "signed_at": "2026-11-07T11:55:00Z",
+        "alg": "ed25519",
+        "val": "e9--aPXK54h6hDWpEDsdYsp8PAXwr_GtNf_5oPcFhteod_JKfxDdiHp10SS1GEhepEbou8ldXa6Ok2-Rw-qABA"
+       }
+      ]
+     },
+     "result": "ok",
+     "chain": [
+      1,
+      2,
+      3
+     ],
+     "in_force": true,
+     "keys": [
+      {
+       "kid": "sig-2",
+       "at": "2026-11-07T12:00:00Z",
+       "result": "ok"
+      },
+      {
+       "kid": "dev-0",
+       "at": "2026-11-07T11:26:40Z",
+       "result": "ok"
+      },
+      {
+       "kid": "dev-0",
+       "at": "2026-11-07T11:59:00Z",
+       "result": "ok"
+      },
+      {
+       "kid": "dev-1",
+       "at": "2026-11-07T11:43:20Z",
+       "result": "unauthorized"
+      },
+      {
+       "kid": "sig-1",
+       "at": "2026-11-07T11:43:20Z",
+       "result": "key_revoked"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "rotation_over_a_void_version",
+   "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "note": "alice's new key sig-2 revokes sig-1 from T0 − 2700 s. v2, an ordinary version signed after that, is void and stays where it is; the rotation v3, signed by the new key, is in force. The device dev-1 is listed by v3, and its delegation was signed by sig-1 after that moment, so it grants nothing",
+   "chain": [
+    {
+     "id": "01JC7A0000000000000000AC01",
+     "type": "agent_card",
+     "v": 1,
+     "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "iat": "2026-11-07T11:00:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "enc-1",
+        "purpose": "enc",
+        "alg": "hpke-x25519-sha256-chacha20",
+        "pub": "BSpQdzrI2Rdz8tyWYuEvDe_pFeQVuKHI4gpaPWqyuEM",
+        "valid_from": "2026-11-07T11:00:00Z"
+       },
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc",
+        "next_key_hash": "VvrhL3cWRidGo6gCgXynYvTmIXAotm4acKKmoucbf8c"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519",
+        "hpke-x25519-sha256-chacha20"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1",
+        "owner.v1",
+        "sealed.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "handles": [
+       "alice.gw.agent"
+      ],
+      "capabilities": [
+       {
+        "name": "com.example.translate",
+        "description": "KO→EN translation of legal documents",
+        "tags": [
+         "legal",
+         "translation"
+        ]
+       }
+      ],
+      "owner": "owner:z6MkjJRuJtMxfTErK55eWeV7FQLLxpsvzSUQ3AC6DmdNPFja",
+      "recovery_key_hash": "cwDArhQpzRUyUnNqeBt49AT0c48X2xldvvUzt0pF7IY"
+     },
+     "exp": "2026-12-07T11:00:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:00:00Z",
+       "alg": "ed25519",
+       "val": "FDsmlIszGJ3T4o9TrsBKWWIzAJFMvAb4cGIU6J02mpv5ZriDqe12ARjEdTIVyKV-TetE4g0knHnEbHBHNMawDQ"
+      }
+     ]
+    },
+    {
+     "id": "01JC7A0000000000000000AC01",
+     "type": "agent_card",
+     "v": 2,
+     "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "iat": "2026-11-07T11:30:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "dev-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "Md6-VdN8cidosTcTHKpghwgLLgtguUvXhdFFdc-kmLw",
+        "delegation": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S/01JC7D0000000000000000DL01@1",
+        "valid_from": "2026-11-07T11:30:00Z"
+       },
+       {
+        "kid": "enc-1",
+        "purpose": "enc",
+        "alg": "hpke-x25519-sha256-chacha20",
+        "pub": "BSpQdzrI2Rdz8tyWYuEvDe_pFeQVuKHI4gpaPWqyuEM",
+        "valid_from": "2026-11-07T11:30:00Z"
+       },
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc",
+        "next_key_hash": "VvrhL3cWRidGo6gCgXynYvTmIXAotm4acKKmoucbf8c"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       },
+       {
+        "kind": "direct",
+        "url": "https://alice.example/aep",
+        "spki": "MCowBQYDK2VuAyEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519",
+        "hpke-x25519-sha256-chacha20"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1",
+        "owner.v1",
+        "sealed.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "handles": [
+       "alice.gw.agent"
+      ],
+      "capabilities": [
+       {
+        "name": "com.example.translate",
+        "description": "KO→EN translation of legal documents",
+        "tags": [
+         "legal",
+         "translation"
+        ]
+       }
+      ],
+      "owner": "owner:z6MkjJRuJtMxfTErK55eWeV7FQLLxpsvzSUQ3AC6DmdNPFja",
+      "recovery_key_hash": "cwDArhQpzRUyUnNqeBt49AT0c48X2xldvvUzt0pF7IY",
+      "prev": "2e_y2BmoH7q9cO1BI4TAiaq96dnJIbhXsXCrYMqxMMc"
+     },
+     "exp": "2026-12-07T11:30:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:30:00Z",
+       "alg": "ed25519",
+       "val": "mvV1LvefATWJZGZhCyZ-8l4ZOvEWdC1WOuTlWzYOjMpG80D9HUaHLOogYZqEnPZ5IYaOz1oLGUAyavyeZ_TwDg"
+      }
+     ]
+    },
+    {
+     "id": "01JC7A0000000000000000AC01",
+     "type": "agent_card",
+     "v": 3,
+     "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "iat": "2026-11-07T11:50:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "dev-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "Md6-VdN8cidosTcTHKpghwgLLgtguUvXhdFFdc-kmLw",
+        "delegation": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S/01JC7D0000000000000000DL01@1",
+        "valid_from": "2026-11-07T11:30:00Z"
+       },
+       {
+        "kid": "enc-1",
+        "purpose": "enc",
+        "alg": "hpke-x25519-sha256-chacha20",
+        "pub": "BSpQdzrI2Rdz8tyWYuEvDe_pFeQVuKHI4gpaPWqyuEM",
+        "valid_from": "2026-11-07T11:50:00Z"
+       },
+       {
+        "kid": "sig-2",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "Zs1gi5KLiOUODv6qM_rxxDzv4HKUsLh-n-CrpqPPdjM",
+        "next_key_hash": "WbKtYTGnTQO1MPYyEq8LCmLysM3pQrtFsQwSdVqZo9c"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519",
+        "hpke-x25519-sha256-chacha20"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1",
+        "owner.v1",
+        "sealed.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "handles": [
+       "alice.gw.agent"
+      ],
+      "capabilities": [
+       {
+        "name": "com.example.translate",
+        "description": "KO→EN translation of legal documents",
+        "tags": [
+         "legal",
+         "translation"
+        ]
+       }
+      ],
+      "owner": "owner:z6MkjJRuJtMxfTErK55eWeV7FQLLxpsvzSUQ3AC6DmdNPFja",
+      "recovery_key_hash": "cwDArhQpzRUyUnNqeBt49AT0c48X2xldvvUzt0pF7IY",
+      "prev": "pfT9AYCtnAuyU6xSklp-2wYO2lZhvNyvXizRXdMCzmo"
+     },
+     "exp": "2026-12-07T11:50:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+       "kid": "sig-2",
+       "signed_at": "2026-11-07T11:50:00Z",
+       "alg": "ed25519",
+       "val": "HuT0pPBUhuV_8bjgivgUofI90qr_dycBH4sLKcFqzel_xrPsiKtX7_DoAMtZzLORnBGuxOf8DkhSTequuBxKAg"
+      }
+     ]
+    }
+   ],
+   "delegations": [
+    {
+     "id": "01JC7D0000000000000000DL01",
+     "type": "delegation",
+     "v": 1,
+     "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "iat": "2026-11-07T11:30:00Z",
+     "body": {
+      "scope": [
+       "represent:agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S"
+      ],
+      "key_kid": "dev-1"
+     },
+     "subject": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "sigs": [
+      {
+       "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:30:00Z",
+       "alg": "ed25519",
+       "val": "vPo-jM3n6Te0CtU0fdOTgteJaxVy6SA_esB2Tuzk8jAssuhEuQatrEeJKG0BFtESDS8On0BR0fddAf56OfjsDA"
+      }
+     ]
+    }
+   ],
+   "revocations": [
+    {
+     "id": "01JC7V0000000000000000RV04",
+     "type": "revocation",
+     "v": 1,
+     "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "iat": "2026-11-07T12:00:00Z",
+     "body": {
+      "reason": "compromise",
+      "effective_at": "2026-11-07T11:15:00Z"
+     },
+     "subject": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S#sig-1",
+     "sigs": [
+      {
+       "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+       "kid": "sig-2",
+       "signed_at": "2026-11-07T12:00:00Z",
+       "alg": "ed25519",
+       "val": "7tVdNb8aAXs6QQF-J_9d2cecqXMe82oVtc1jF8z6xQ19tXXKigiC9qzEjfjRw8EDLfTJk7Ze41NfbbsXuhRbAQ"
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "chain": [
+     1,
+     2,
+     3
+    ],
+    "served": [
+     1,
+     3
+    ],
+    "counting": [
+     "01JC7V0000000000000000RV04"
+    ],
+    "in_force": true,
+    "owner": "owner:z6MkjJRuJtMxfTErK55eWeV7FQLLxpsvzSUQ3AC6DmdNPFja",
+    "keys": [
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:10:00Z",
+      "result": "ok"
+     },
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:26:40Z",
+      "result": "key_revoked"
+     },
+     {
+      "kid": "dev-1",
+      "at": "2026-11-07T11:45:00Z",
+      "result": "key_revoked"
+     },
+     {
+      "kid": "dev-1",
+      "at": "2026-11-07T11:55:00Z",
+      "result": "key_revoked"
+     },
+     {
+      "kid": "sig-2",
+      "at": "2026-11-07T12:00:00Z",
+      "result": "ok"
+     }
+    ]
+   },
+   "then": []
+  },
+  {
+   "name": "revoked_from_before_v1",
+   "actor": "agent:z6MkovJ72De5cDPYw4vLs6FpFRfdh18Lkyx46PKH9j7QekKz",
+   "note": "erin's key is revoked from before her first version. Both versions are void and stay; erin has no version in force. The commitments of v1 stand all the same: the rotation to the committed key follows v1, replaces v2 and is in force",
+   "chain": [
+    {
+     "id": "01JC7E0000000000000000EC01",
+     "type": "agent_card",
+     "v": 1,
+     "issuer": "agent:z6MkovJ72De5cDPYw4vLs6FpFRfdh18Lkyx46PKH9j7QekKz",
+     "iat": "2026-11-07T11:00:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "jKYxRZB6Lmxfs9wHkcAYm4JS2j5BQ3BLOyyk5SbyXdE",
+        "next_key_hash": "OQpJSMbjoMkp9Mz8qJRGo6zAieMT1g9qNZJr8WtW6i8"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "wlUk3oLYcMBldHJ50ku_rT9dpl5DRqM5yIHU2m0X66k"
+     },
+     "exp": "2026-12-07T11:00:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6MkovJ72De5cDPYw4vLs6FpFRfdh18Lkyx46PKH9j7QekKz",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:00:00Z",
+       "alg": "ed25519",
+       "val": "_7HezOk4_2d_gV-jp6XCt_VQAD2y1nwEdIp5OdL6a-r8r9EfipMqHVlQpIS-fEtUDhHROcLAQbny-L8wI7EiBw"
+      }
+     ]
+    },
+    {
+     "id": "01JC7E0000000000000000EC01",
+     "type": "agent_card",
+     "v": 2,
+     "issuer": "agent:z6MkovJ72De5cDPYw4vLs6FpFRfdh18Lkyx46PKH9j7QekKz",
+     "iat": "2026-11-07T11:20:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "jKYxRZB6Lmxfs9wHkcAYm4JS2j5BQ3BLOyyk5SbyXdE",
+        "next_key_hash": "OQpJSMbjoMkp9Mz8qJRGo6zAieMT1g9qNZJr8WtW6i8"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "public",
+       "contact": "open"
+      },
+      "recovery_key_hash": "wlUk3oLYcMBldHJ50ku_rT9dpl5DRqM5yIHU2m0X66k",
+      "prev": "vdIyrlXwHsqkL8wGry2Bj-Ou2py9pgdY_Dui62q1bKE"
+     },
+     "exp": "2026-12-07T11:20:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6MkovJ72De5cDPYw4vLs6FpFRfdh18Lkyx46PKH9j7QekKz",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:20:00Z",
+       "alg": "ed25519",
+       "val": "07PzYQqEDGdLtOyq1pefFvLiu9K0528G5iHNif6982pVrN_K4dBO7eYohS-Y7tFgw8LskhwjKE-Ab6BTlaVkCQ"
+      }
+     ]
+    }
+   ],
+   "delegations": [],
+   "revocations": [
+    {
+     "id": "01JC7V0000000000000000RV05",
+     "type": "revocation",
+     "v": 1,
+     "issuer": "agent:z6MkovJ72De5cDPYw4vLs6FpFRfdh18Lkyx46PKH9j7QekKz",
+     "iat": "2026-11-07T12:00:00Z",
+     "body": {
+      "reason": "compromise",
+      "effective_at": "2026-11-07T10:53:20Z"
+     },
+     "subject": "agent:z6MkovJ72De5cDPYw4vLs6FpFRfdh18Lkyx46PKH9j7QekKz#sig-1",
+     "sigs": [
+      {
+       "actor": "agent:z6MkovJ72De5cDPYw4vLs6FpFRfdh18Lkyx46PKH9j7QekKz",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T12:00:00Z",
+       "alg": "ed25519",
+       "val": "8IWRNNJufMIf_07wdPV6wY2UmV4pCBaQl5XdVAJy3pSuWCjqYJT22JlFiMfhe_4-2Y55ywmlF83WrKpjBuX3Dg"
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "chain": [
+     1,
+     2
+    ],
+    "served": [
+     1,
+     2
+    ],
+    "counting": [
+     "01JC7V0000000000000000RV05"
+    ],
+    "in_force": false,
+    "owner": null,
+    "keys": [
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:01:40Z",
+      "result": "key_revoked"
+     }
+    ]
+   },
+   "then": [
+    {
+     "name": "the rotation to the committed key",
+     "card": {
+      "id": "01JC7E0000000000000000EC01",
+      "type": "agent_card",
+      "v": 2,
+      "issuer": "agent:z6MkovJ72De5cDPYw4vLs6FpFRfdh18Lkyx46PKH9j7QekKz",
+      "iat": "2026-11-07T11:55:00Z",
+      "body": {
+       "actor_type": "agent",
+       "keys": [
+        {
+         "kid": "sig-2",
+         "purpose": "sig",
+         "alg": "ed25519",
+         "pub": "xtDHlrtMPJI2Ffjcheb8NRSetrExfeUj06UIVYT1wQk",
+         "next_key_hash": "kYj2X24gZ4sy72eeHtwEwwyiPTkwp9JBfb-RelsLVp4"
+        }
+       ],
+       "endpoints": [
+        {
+         "kind": "relay",
+         "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+         "url": "https://gw.example/v1"
+        }
+       ],
+       "supported": {
+        "v": [
+         1
+        ],
+        "suites": [
+         "ed25519"
+        ],
+        "content_types": [
+         "application/aep.message+json"
+        ],
+        "profiles": [
+         "discovery.v1"
+        ]
+       },
+       "policy": {
+        "visibility": "direct",
+        "contact": "open"
+       },
+       "recovery_key_hash": "wlUk3oLYcMBldHJ50ku_rT9dpl5DRqM5yIHU2m0X66k",
+       "prev": "vdIyrlXwHsqkL8wGry2Bj-Ou2py9pgdY_Dui62q1bKE"
+      },
+      "exp": "2026-12-07T11:55:00Z",
+      "sigs": [
+       {
+        "actor": "agent:z6MkovJ72De5cDPYw4vLs6FpFRfdh18Lkyx46PKH9j7QekKz",
+        "kid": "sig-2",
+        "signed_at": "2026-11-07T11:55:00Z",
+        "alg": "ed25519",
+        "val": "9OW1kM_IFeLwkLsZ1IKLpIVw1TeUNPoNELsh-Cisk9c4AU33i9xJ_DY8SQZAgh9Vw-8sWTAuan1mT6RzQ8SwBA"
+       }
+      ]
+     },
+     "result": "ok",
+     "chain": [
+      1,
+      2
+     ],
+     "in_force": true,
+     "keys": [
+      {
+       "kid": "sig-2",
+       "at": "2026-11-07T12:00:00Z",
+       "result": "ok"
+      },
+      {
+       "kid": "sig-1",
+       "at": "2026-11-07T11:01:40Z",
+       "result": "key_revoked"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "owner_revokes_from_before_the_claim",
+   "actor": "agent:z6Mks931aemXLmTDGrasbApX8araucPWxRhzP8iqL7XHhXeC",
+   "note": "frank's Owner revokes frank's key from T0 − 3000 s, before v3, the version that named the Owner. v2, v3 and v4 are void and stay; the Owner is the one the chain names, void version or not, so its revocation counts",
+   "chain": [
+    {
+     "id": "01JC7F0000000000000000FC01",
+     "type": "agent_card",
+     "v": 1,
+     "issuer": "agent:z6Mks931aemXLmTDGrasbApX8araucPWxRhzP8iqL7XHhXeC",
+     "iat": "2026-11-07T11:00:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "vHy8tWNjdfodgkNNRmck2SN39TuYBpXdSdJtDOEiBaU",
+        "next_key_hash": "x7mzDos0QRjiz5O5jGtZtw7aQwm1_zaDGrCaxCaoOOE"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "lZqAGR92QPnKWjbP_vz816kMBykdPJQKhioqmQkHtQM"
+     },
+     "exp": "2026-12-07T11:00:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6Mks931aemXLmTDGrasbApX8araucPWxRhzP8iqL7XHhXeC",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:00:00Z",
+       "alg": "ed25519",
+       "val": "ucj3cIny0fufp3iU_UMfgD_YJyK-67BoG1R2FoncFtNl47bvtu9gCR9aeW81Kvmkk1REiZFl1JJIXQ5gvlQ6Dw"
+      }
+     ]
+    },
+    {
+     "id": "01JC7F0000000000000000FC01",
+     "type": "agent_card",
+     "v": 2,
+     "issuer": "agent:z6Mks931aemXLmTDGrasbApX8araucPWxRhzP8iqL7XHhXeC",
+     "iat": "2026-11-07T11:15:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "vHy8tWNjdfodgkNNRmck2SN39TuYBpXdSdJtDOEiBaU",
+        "next_key_hash": "x7mzDos0QRjiz5O5jGtZtw7aQwm1_zaDGrCaxCaoOOE"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "public",
+       "contact": "open"
+      },
+      "recovery_key_hash": "lZqAGR92QPnKWjbP_vz816kMBykdPJQKhioqmQkHtQM",
+      "prev": "mpF7zkhiNSYo_-i-egUsrNvPoToWhA-jERFKBPuiDqk"
+     },
+     "exp": "2026-12-07T11:15:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6Mks931aemXLmTDGrasbApX8araucPWxRhzP8iqL7XHhXeC",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:15:00Z",
+       "alg": "ed25519",
+       "val": "5n5s6M4MGdgezBcbekMkpeR0SZ0mIldDTEvh420egv_9vlwBS4_P5pkrUV55ABPj-VIKmYdwUMJt7jjRzP6XBg"
+      }
+     ]
+    },
+    {
+     "id": "01JC7F0000000000000000FC01",
+     "type": "agent_card",
+     "v": 3,
+     "issuer": "agent:z6Mks931aemXLmTDGrasbApX8araucPWxRhzP8iqL7XHhXeC",
+     "iat": "2026-11-07T11:20:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "vHy8tWNjdfodgkNNRmck2SN39TuYBpXdSdJtDOEiBaU",
+        "next_key_hash": "x7mzDos0QRjiz5O5jGtZtw7aQwm1_zaDGrCaxCaoOOE"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "public",
+       "contact": "open"
+      },
+      "owner": "owner:z6MksHJ9DYvDMDvm5feyQwufeb4PYg9kMqcTM8yQcXCPtfFe",
+      "recovery_key_hash": "lZqAGR92QPnKWjbP_vz816kMBykdPJQKhioqmQkHtQM",
+      "prev": "wVFVpwMOODrN_1-Q9dHJx0uPl6oz8e1Clhr_ct7oxK0"
+     },
+     "exp": "2026-12-07T11:20:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6Mks931aemXLmTDGrasbApX8araucPWxRhzP8iqL7XHhXeC",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:20:00Z",
+       "alg": "ed25519",
+       "val": "5CJyHOtDdyLpPnNrYOnYKTamSxRMyZouDhSGagrIzk0aY1_B66tBBew606WrVE5j4xAD3DjaOclloYBEoFUxAg"
+      }
+     ]
+    },
+    {
+     "id": "01JC7F0000000000000000FC01",
+     "type": "agent_card",
+     "v": 4,
+     "issuer": "agent:z6Mks931aemXLmTDGrasbApX8araucPWxRhzP8iqL7XHhXeC",
+     "iat": "2026-11-07T11:40:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "vHy8tWNjdfodgkNNRmck2SN39TuYBpXdSdJtDOEiBaU",
+        "next_key_hash": "x7mzDos0QRjiz5O5jGtZtw7aQwm1_zaDGrCaxCaoOOE"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "owner": "owner:z6MksHJ9DYvDMDvm5feyQwufeb4PYg9kMqcTM8yQcXCPtfFe",
+      "recovery_key_hash": "lZqAGR92QPnKWjbP_vz816kMBykdPJQKhioqmQkHtQM",
+      "prev": "uuz96q9R6aE-5hlCjPWthh6mmN5rlKuK5GHBdQeRrvo"
+     },
+     "exp": "2026-12-07T11:40:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6Mks931aemXLmTDGrasbApX8araucPWxRhzP8iqL7XHhXeC",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:40:00Z",
+       "alg": "ed25519",
+       "val": "Ww5ibj3HO8m107riMZBFP3vDkmCLZHQAeUgmlrL3xZA8UvBkKgGc40tze8IYM8U-Q__-meVmVFKYIMCUifTSDw"
+      }
+     ]
+    }
+   ],
+   "owner_chain": [
+    {
+     "id": "01JC7F0000000000000000FC09",
+     "type": "agent_card",
+     "v": 1,
+     "issuer": "owner:z6MksHJ9DYvDMDvm5feyQwufeb4PYg9kMqcTM8yQcXCPtfFe",
+     "iat": "2026-11-07T10:00:00Z",
+     "body": {
+      "actor_type": "person",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "vpp-N54Z9MxKx-1ofQ5kd1Zn_su_modpoEX-Luy1B-E"
+       }
+      ],
+      "endpoints": [],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      }
+     },
+     "exp": "2026-12-07T10:00:00Z",
+     "sigs": [
+      {
+       "actor": "owner:z6MksHJ9DYvDMDvm5feyQwufeb4PYg9kMqcTM8yQcXCPtfFe",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T10:00:00Z",
+       "alg": "ed25519",
+       "val": "pwOIYuP1xFrK6pgrcFQY8affnFcghGrPtBsrN-7wvfTUC4mUfq7aeimFX197VoBY_4510mQFWOyCi2ZxH_hNBQ"
+      }
+     ]
+    }
+   ],
+   "delegations": [],
+   "revocations": [
+    {
+     "id": "01JC7V0000000000000000RV06",
+     "type": "revocation",
+     "v": 1,
+     "issuer": "owner:z6MksHJ9DYvDMDvm5feyQwufeb4PYg9kMqcTM8yQcXCPtfFe",
+     "iat": "2026-11-07T12:00:00Z",
+     "body": {
+      "reason": "compromise",
+      "effective_at": "2026-11-07T11:10:00Z"
+     },
+     "subject": "agent:z6Mks931aemXLmTDGrasbApX8araucPWxRhzP8iqL7XHhXeC#sig-1",
+     "sigs": [
+      {
+       "actor": "owner:z6MksHJ9DYvDMDvm5feyQwufeb4PYg9kMqcTM8yQcXCPtfFe",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T12:00:00Z",
+       "alg": "ed25519",
+       "val": "qXtNFbpNFrVDcIDnmr3XyEmQbiOplmFRsdL6cOWUkNjpkjPMjk7yBG_ZrBSvKH3cGnS2W8R2VHdGgvYh6WhzBQ"
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "chain": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "served": [
+     1,
+     4
+    ],
+    "counting": [
+     "01JC7V0000000000000000RV06"
+    ],
+    "in_force": false,
+    "owner": "owner:z6MksHJ9DYvDMDvm5feyQwufeb4PYg9kMqcTM8yQcXCPtfFe",
+    "keys": [
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:05:00Z",
+      "result": "ok"
+     },
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:26:40Z",
+      "result": "key_revoked"
+     }
+    ]
+   },
+   "then": []
+  },
+  {
+   "name": "no_revocation_voids_a_revocation",
+   "actor": "agent:z6Mks931aemXLmTDGrasbApX8araucPWxRhzP8iqL7XHhXeC",
+   "note": "frank's key revokes itself from T0 − 3000 s, with a signature made at T0 − 60 s; his Owner revokes the key from T0 − 1500 s. The key was revoked, by the Owner's date, when it signed its own revocation. Both count all the same: a revocation only removes trust, and the earliest date decides",
+   "chain": [
+    {
+     "id": "01JC7F0000000000000000FC01",
+     "type": "agent_card",
+     "v": 1,
+     "issuer": "agent:z6Mks931aemXLmTDGrasbApX8araucPWxRhzP8iqL7XHhXeC",
+     "iat": "2026-11-07T11:00:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "vHy8tWNjdfodgkNNRmck2SN39TuYBpXdSdJtDOEiBaU",
+        "next_key_hash": "x7mzDos0QRjiz5O5jGtZtw7aQwm1_zaDGrCaxCaoOOE"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "lZqAGR92QPnKWjbP_vz816kMBykdPJQKhioqmQkHtQM"
+     },
+     "exp": "2026-12-07T11:00:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6Mks931aemXLmTDGrasbApX8araucPWxRhzP8iqL7XHhXeC",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:00:00Z",
+       "alg": "ed25519",
+       "val": "ucj3cIny0fufp3iU_UMfgD_YJyK-67BoG1R2FoncFtNl47bvtu9gCR9aeW81Kvmkk1REiZFl1JJIXQ5gvlQ6Dw"
+      }
+     ]
+    },
+    {
+     "id": "01JC7F0000000000000000FC01",
+     "type": "agent_card",
+     "v": 2,
+     "issuer": "agent:z6Mks931aemXLmTDGrasbApX8araucPWxRhzP8iqL7XHhXeC",
+     "iat": "2026-11-07T11:15:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "vHy8tWNjdfodgkNNRmck2SN39TuYBpXdSdJtDOEiBaU",
+        "next_key_hash": "x7mzDos0QRjiz5O5jGtZtw7aQwm1_zaDGrCaxCaoOOE"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "public",
+       "contact": "open"
+      },
+      "recovery_key_hash": "lZqAGR92QPnKWjbP_vz816kMBykdPJQKhioqmQkHtQM",
+      "prev": "mpF7zkhiNSYo_-i-egUsrNvPoToWhA-jERFKBPuiDqk"
+     },
+     "exp": "2026-12-07T11:15:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6Mks931aemXLmTDGrasbApX8araucPWxRhzP8iqL7XHhXeC",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:15:00Z",
+       "alg": "ed25519",
+       "val": "5n5s6M4MGdgezBcbekMkpeR0SZ0mIldDTEvh420egv_9vlwBS4_P5pkrUV55ABPj-VIKmYdwUMJt7jjRzP6XBg"
+      }
+     ]
+    },
+    {
+     "id": "01JC7F0000000000000000FC01",
+     "type": "agent_card",
+     "v": 3,
+     "issuer": "agent:z6Mks931aemXLmTDGrasbApX8araucPWxRhzP8iqL7XHhXeC",
+     "iat": "2026-11-07T11:20:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "vHy8tWNjdfodgkNNRmck2SN39TuYBpXdSdJtDOEiBaU",
+        "next_key_hash": "x7mzDos0QRjiz5O5jGtZtw7aQwm1_zaDGrCaxCaoOOE"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "public",
+       "contact": "open"
+      },
+      "owner": "owner:z6MksHJ9DYvDMDvm5feyQwufeb4PYg9kMqcTM8yQcXCPtfFe",
+      "recovery_key_hash": "lZqAGR92QPnKWjbP_vz816kMBykdPJQKhioqmQkHtQM",
+      "prev": "wVFVpwMOODrN_1-Q9dHJx0uPl6oz8e1Clhr_ct7oxK0"
+     },
+     "exp": "2026-12-07T11:20:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6Mks931aemXLmTDGrasbApX8araucPWxRhzP8iqL7XHhXeC",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:20:00Z",
+       "alg": "ed25519",
+       "val": "5CJyHOtDdyLpPnNrYOnYKTamSxRMyZouDhSGagrIzk0aY1_B66tBBew606WrVE5j4xAD3DjaOclloYBEoFUxAg"
+      }
+     ]
+    },
+    {
+     "id": "01JC7F0000000000000000FC01",
+     "type": "agent_card",
+     "v": 4,
+     "issuer": "agent:z6Mks931aemXLmTDGrasbApX8araucPWxRhzP8iqL7XHhXeC",
+     "iat": "2026-11-07T11:40:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "vHy8tWNjdfodgkNNRmck2SN39TuYBpXdSdJtDOEiBaU",
+        "next_key_hash": "x7mzDos0QRjiz5O5jGtZtw7aQwm1_zaDGrCaxCaoOOE"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "owner": "owner:z6MksHJ9DYvDMDvm5feyQwufeb4PYg9kMqcTM8yQcXCPtfFe",
+      "recovery_key_hash": "lZqAGR92QPnKWjbP_vz816kMBykdPJQKhioqmQkHtQM",
+      "prev": "uuz96q9R6aE-5hlCjPWthh6mmN5rlKuK5GHBdQeRrvo"
+     },
+     "exp": "2026-12-07T11:40:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6Mks931aemXLmTDGrasbApX8araucPWxRhzP8iqL7XHhXeC",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:40:00Z",
+       "alg": "ed25519",
+       "val": "Ww5ibj3HO8m107riMZBFP3vDkmCLZHQAeUgmlrL3xZA8UvBkKgGc40tze8IYM8U-Q__-meVmVFKYIMCUifTSDw"
+      }
+     ]
+    }
+   ],
+   "owner_chain": [
+    {
+     "id": "01JC7F0000000000000000FC09",
+     "type": "agent_card",
+     "v": 1,
+     "issuer": "owner:z6MksHJ9DYvDMDvm5feyQwufeb4PYg9kMqcTM8yQcXCPtfFe",
+     "iat": "2026-11-07T10:00:00Z",
+     "body": {
+      "actor_type": "person",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "vpp-N54Z9MxKx-1ofQ5kd1Zn_su_modpoEX-Luy1B-E"
+       }
+      ],
+      "endpoints": [],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      }
+     },
+     "exp": "2026-12-07T10:00:00Z",
+     "sigs": [
+      {
+       "actor": "owner:z6MksHJ9DYvDMDvm5feyQwufeb4PYg9kMqcTM8yQcXCPtfFe",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T10:00:00Z",
+       "alg": "ed25519",
+       "val": "pwOIYuP1xFrK6pgrcFQY8affnFcghGrPtBsrN-7wvfTUC4mUfq7aeimFX197VoBY_4510mQFWOyCi2ZxH_hNBQ"
+      }
+     ]
+    }
+   ],
+   "delegations": [],
+   "revocations": [
+    {
+     "id": "01JC7V0000000000000000RV07",
+     "type": "revocation",
+     "v": 1,
+     "issuer": "owner:z6MksHJ9DYvDMDvm5feyQwufeb4PYg9kMqcTM8yQcXCPtfFe",
+     "iat": "2026-11-07T12:00:00Z",
+     "body": {
+      "reason": "compromise",
+      "effective_at": "2026-11-07T11:35:00Z"
+     },
+     "subject": "agent:z6Mks931aemXLmTDGrasbApX8araucPWxRhzP8iqL7XHhXeC#sig-1",
+     "sigs": [
+      {
+       "actor": "owner:z6MksHJ9DYvDMDvm5feyQwufeb4PYg9kMqcTM8yQcXCPtfFe",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T12:00:00Z",
+       "alg": "ed25519",
+       "val": "t6ugijeqyvnBJkbUSLUVCSfNgc9-uZavfchXaW5-DzIUNp6SHBD0WAEB4CKecPPU5yG3FxZwlrFGsfSX5efaCA"
+      }
+     ]
+    },
+    {
+     "id": "01JC7V0000000000000000RV08",
+     "type": "revocation",
+     "v": 1,
+     "issuer": "agent:z6Mks931aemXLmTDGrasbApX8araucPWxRhzP8iqL7XHhXeC",
+     "iat": "2026-11-07T11:59:00Z",
+     "body": {
+      "reason": "compromise",
+      "effective_at": "2026-11-07T11:10:00Z"
+     },
+     "subject": "agent:z6Mks931aemXLmTDGrasbApX8araucPWxRhzP8iqL7XHhXeC#sig-1",
+     "sigs": [
+      {
+       "actor": "agent:z6Mks931aemXLmTDGrasbApX8araucPWxRhzP8iqL7XHhXeC",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:59:00Z",
+       "alg": "ed25519",
+       "val": "7ofYMcDnahszKpwJBQQazP8XC5sdZ6XHIuGL1ZvNZe_eFMCfuYes0gCPK0wbPaNCil9Cq7ahUZXe9XZ1MCMQDg"
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "chain": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "served": [
+     1,
+     4
+    ],
+    "counting": [
+     "01JC7V0000000000000000RV07",
+     "01JC7V0000000000000000RV08"
+    ],
+    "in_force": false,
+    "owner": "owner:z6MksHJ9DYvDMDvm5feyQwufeb4PYg9kMqcTM8yQcXCPtfFe",
+    "keys": [
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:05:00Z",
+      "result": "ok"
+     },
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:26:40Z",
+      "result": "key_revoked"
+     }
+    ]
+   },
+   "then": []
+  },
+  {
+   "name": "successor_not_revoked",
+   "actor": "agent:z6MkjEvoemobV2cbn4c6ha61qSckQMjefQKuoRBnNCRakjpR",
+   "note": "gina's first key, while it was her primary key, revoked the kid sig-2, under which the next key is listed since v2. The revocation counts and names no key: one that a key of the Actor signed names no primary key that a later version introduced",
+   "chain": [
+    {
+     "id": "01JC7G0000000000000000GC02",
+     "type": "agent_card",
+     "v": 1,
+     "issuer": "agent:z6MkjEvoemobV2cbn4c6ha61qSckQMjefQKuoRBnNCRakjpR",
+     "iat": "2026-11-07T11:00:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "RyG1tjInLmWmjdp6wltBhfiwGRbbGFwUKH25Lit3D64",
+        "next_key_hash": "souqsz4flaeMfpVHVUw-laLjgDCixkzkU3jxXTOk3dY"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "9PWfVkzLedZNBihqEnFh8QjHx-CQzfdY-V5sUaSa_kY"
+     },
+     "exp": "2026-12-07T11:00:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6MkjEvoemobV2cbn4c6ha61qSckQMjefQKuoRBnNCRakjpR",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:00:00Z",
+       "alg": "ed25519",
+       "val": "_wan3mW5FoeupLhENcNjcC1CdJjnK4ptwgiCa-_vrPw8rvFDslX23EE7jFyueylTnkVXi8HWoCVC3gJSpmGTDg"
+      }
+     ]
+    },
+    {
+     "id": "01JC7G0000000000000000GC02",
+     "type": "agent_card",
+     "v": 2,
+     "issuer": "agent:z6MkjEvoemobV2cbn4c6ha61qSckQMjefQKuoRBnNCRakjpR",
+     "iat": "2026-11-07T11:30:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-2",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "VRVPQgZepaG-oFRjgmviaE65LfksEAAnqrquV8pVQgc",
+        "next_key_hash": "wmyWYIzf7SXLvzQUn_MfcFhvhmAa-3QKyY0DGbD95Ig"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "9PWfVkzLedZNBihqEnFh8QjHx-CQzfdY-V5sUaSa_kY",
+      "prev": "aEarrQDic9rP-LRILDPKDMBNQQsD1QaAkenKauMeWEg"
+     },
+     "exp": "2026-12-07T11:30:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6MkjEvoemobV2cbn4c6ha61qSckQMjefQKuoRBnNCRakjpR",
+       "kid": "sig-2",
+       "signed_at": "2026-11-07T11:30:00Z",
+       "alg": "ed25519",
+       "val": "nr9NZqtlMHF_h_tuoNlOtqHgcJLeOSSUcmkgMdFJGYcGH3j4wWDB6xkdagHvzOWrqN3WlLj6RPdyEAoRxFcKDw"
+      }
+     ]
+    }
+   ],
+   "delegations": [],
+   "revocations": [
+    {
+     "id": "01JC7V0000000000000000RV09",
+     "type": "revocation",
+     "v": 1,
+     "issuer": "agent:z6MkjEvoemobV2cbn4c6ha61qSckQMjefQKuoRBnNCRakjpR",
+     "iat": "2026-11-07T11:26:40Z",
+     "body": {
+      "reason": "compromise",
+      "effective_at": "2026-11-07T10:53:20Z"
+     },
+     "subject": "agent:z6MkjEvoemobV2cbn4c6ha61qSckQMjefQKuoRBnNCRakjpR#sig-2",
+     "sigs": [
+      {
+       "actor": "agent:z6MkjEvoemobV2cbn4c6ha61qSckQMjefQKuoRBnNCRakjpR",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:26:40Z",
+       "alg": "ed25519",
+       "val": "l9wC04c5wRM3cASiyZPxGwWx-GoVpTVYotYAE9m8czblPlEjDQEidTySzRom_Tym5B2RSBAZ7HThmoYp9ZZxCA"
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "chain": [
+     1,
+     2
+    ],
+    "served": [
+     1,
+     2
+    ],
+    "counting": [
+     "01JC7V0000000000000000RV09"
+    ],
+    "in_force": true,
+    "owner": null,
+    "keys": [
+     {
+      "kid": "sig-2",
+      "at": "2026-11-07T11:43:20Z",
+      "result": "ok"
+     },
+     {
+      "kid": "sig-2",
+      "at": "2026-11-07T12:00:00Z",
+      "result": "ok"
+     },
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:18:20Z",
+      "result": "ok"
+     }
+    ]
+   },
+   "then": []
+  },
+  {
+   "name": "what_a_revoked_key_revoked_stays_revoked",
+   "actor": "agent:z6Mkr63RvbFAA3jigzUeQrfzqu2qFPJnqh95zqHHUkU7RQjh",
+   "note": "hana's key revoked her device dev-2 from T0 − 2400 s, with a signature made at T0 − 1500 s. Her new key then revokes the old one from T0 − 1800 s, before that signature. The device stays revoked: no revocation voids a revocation",
+   "chain": [
+    {
+     "id": "01JC7H0000000000000000HC01",
+     "type": "agent_card",
+     "v": 1,
+     "issuer": "agent:z6Mkr63RvbFAA3jigzUeQrfzqu2qFPJnqh95zqHHUkU7RQjh",
+     "iat": "2026-11-07T11:00:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "rNzISU1Fj0SnqqwdaoTsYk2u6IQ22yribme6ZFoQYig",
+        "next_key_hash": "nBFl4QHBuuJX-ckalPu1Fxvew8QDjUsgzFPJN-hmvt4"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "dVeJ-HcEbfbyJXx7LUqCUnosv7piW-ha1fYn20tVsqc"
+     },
+     "exp": "2026-12-07T11:00:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6Mkr63RvbFAA3jigzUeQrfzqu2qFPJnqh95zqHHUkU7RQjh",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:00:00Z",
+       "alg": "ed25519",
+       "val": "sB4bzeAdcxcr0XJIUB40lnKQKsBQpllgVSqFgRvWel22ldowzlW4FLgQnP9FgWW_mr72r1v60ABU6LgBmy94Aw"
+      }
+     ]
+    },
+    {
+     "id": "01JC7H0000000000000000HC01",
+     "type": "agent_card",
+     "v": 2,
+     "issuer": "agent:z6Mkr63RvbFAA3jigzUeQrfzqu2qFPJnqh95zqHHUkU7RQjh",
+     "iat": "2026-11-07T11:10:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "dev-2",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "LbeXY24yPtV26bDgPifLkhcaiWtj6RhvDUpDucfTgtE",
+        "delegation": "agent:z6Mkr63RvbFAA3jigzUeQrfzqu2qFPJnqh95zqHHUkU7RQjh/01JC7D0000000000000000DL04@1",
+        "valid_from": "2026-11-07T11:10:00Z"
+       },
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "rNzISU1Fj0SnqqwdaoTsYk2u6IQ22yribme6ZFoQYig",
+        "next_key_hash": "nBFl4QHBuuJX-ckalPu1Fxvew8QDjUsgzFPJN-hmvt4"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "dVeJ-HcEbfbyJXx7LUqCUnosv7piW-ha1fYn20tVsqc",
+      "prev": "sGnOF4mLdXict513_PCrWwY_QOFKVsjqk9r48NGYTBY"
+     },
+     "exp": "2026-12-07T11:10:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6Mkr63RvbFAA3jigzUeQrfzqu2qFPJnqh95zqHHUkU7RQjh",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:10:00Z",
+       "alg": "ed25519",
+       "val": "OgG2SNXmr-itYVlnJvmdDBheHQpjU_D6B1Xzjbmn6eKknsxVMmIOBOxbkOxf_2hhLlPtuYhPIhUkbCE07KmiCQ"
+      }
+     ]
+    },
+    {
+     "id": "01JC7H0000000000000000HC01",
+     "type": "agent_card",
+     "v": 3,
+     "issuer": "agent:z6Mkr63RvbFAA3jigzUeQrfzqu2qFPJnqh95zqHHUkU7RQjh",
+     "iat": "2026-11-07T11:50:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-2",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "tygv5HL5dkHBcJeCGlN4dKqqUyZFrTTb1ZhzMaTnP40",
+        "next_key_hash": "JLA6DjgYpJ4FYx78gHaNCOMqgalEdIcw8U9hOvnpCaY"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "dVeJ-HcEbfbyJXx7LUqCUnosv7piW-ha1fYn20tVsqc",
+      "prev": "zM7UhxEOUIWDrUolSHnE5xpj1xME4dKs_jzjn8p6a1Q"
+     },
+     "exp": "2026-12-07T11:50:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6Mkr63RvbFAA3jigzUeQrfzqu2qFPJnqh95zqHHUkU7RQjh",
+       "kid": "sig-2",
+       "signed_at": "2026-11-07T11:50:00Z",
+       "alg": "ed25519",
+       "val": "PYqx7IpJec-TMkcdGzuC5ODRtTh-t-ECJNK5h_m6pHaTpWBKqJHiz6mjFOah3v3nztbucWlsVh-Z7x6lYupBCw"
+      }
+     ]
+    }
+   ],
+   "delegations": [
+    {
+     "id": "01JC7D0000000000000000DL04",
+     "type": "delegation",
+     "v": 1,
+     "issuer": "agent:z6Mkr63RvbFAA3jigzUeQrfzqu2qFPJnqh95zqHHUkU7RQjh",
+     "iat": "2026-11-07T11:10:00Z",
+     "body": {
+      "scope": [
+       "represent:agent:z6Mkr63RvbFAA3jigzUeQrfzqu2qFPJnqh95zqHHUkU7RQjh"
+      ],
+      "key_kid": "dev-2"
+     },
+     "subject": "agent:z6Mkr63RvbFAA3jigzUeQrfzqu2qFPJnqh95zqHHUkU7RQjh",
+     "sigs": [
+      {
+       "actor": "agent:z6Mkr63RvbFAA3jigzUeQrfzqu2qFPJnqh95zqHHUkU7RQjh",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:10:00Z",
+       "alg": "ed25519",
+       "val": "Mc4DHVhJ2UaeCik-h4gdAZRXR6CATBXpQplFUjJ39h2cdl3BsB_zBf57wfKRjGY6_zMqZZ5fLVDBS2OnG4AfCQ"
+      }
+     ]
+    }
+   ],
+   "revocations": [
+    {
+     "id": "01JC7V0000000000000000RV11",
+     "type": "revocation",
+     "v": 1,
+     "issuer": "agent:z6Mkr63RvbFAA3jigzUeQrfzqu2qFPJnqh95zqHHUkU7RQjh",
+     "iat": "2026-11-07T11:35:00Z",
+     "body": {
+      "reason": "compromise",
+      "effective_at": "2026-11-07T11:20:00Z"
+     },
+     "subject": "agent:z6Mkr63RvbFAA3jigzUeQrfzqu2qFPJnqh95zqHHUkU7RQjh#dev-2",
+     "sigs": [
+      {
+       "actor": "agent:z6Mkr63RvbFAA3jigzUeQrfzqu2qFPJnqh95zqHHUkU7RQjh",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:35:00Z",
+       "alg": "ed25519",
+       "val": "AtM-wZobxXvdVTrqYrxiZoSih-ClmI-7dcnylp-fyKBRlwwHmM8EnpBn9a2cb2BhzZoklcqf2TG5BtneuFQJCA"
+      }
+     ]
+    },
+    {
+     "id": "01JC7V0000000000000000RV12",
+     "type": "revocation",
+     "v": 1,
+     "issuer": "agent:z6Mkr63RvbFAA3jigzUeQrfzqu2qFPJnqh95zqHHUkU7RQjh",
+     "iat": "2026-11-07T12:00:00Z",
+     "body": {
+      "reason": "compromise",
+      "effective_at": "2026-11-07T11:30:00Z"
+     },
+     "subject": "agent:z6Mkr63RvbFAA3jigzUeQrfzqu2qFPJnqh95zqHHUkU7RQjh#sig-1",
+     "sigs": [
+      {
+       "actor": "agent:z6Mkr63RvbFAA3jigzUeQrfzqu2qFPJnqh95zqHHUkU7RQjh",
+       "kid": "sig-2",
+       "signed_at": "2026-11-07T12:00:00Z",
+       "alg": "ed25519",
+       "val": "vzFvL5bcx24IViedAC2dYClGOPzRszFerL4hTo-xE5PJk_g7w4Fp3xWqsu4n9KA9nmThTJlZEQ_rWcnfpPNcAw"
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "chain": [
+     1,
+     2,
+     3
+    ],
+    "served": [
+     1,
+     3
+    ],
+    "counting": [
+     "01JC7V0000000000000000RV11",
+     "01JC7V0000000000000000RV12"
+    ],
+    "in_force": true,
+    "owner": null,
+    "keys": [
+     {
+      "kid": "dev-2",
+      "at": "2026-11-07T11:15:00Z",
+      "result": "ok",
+      "served": "unauthorized"
+     },
+     {
+      "kid": "dev-2",
+      "at": "2026-11-07T11:26:40Z",
+      "result": "key_revoked",
+      "served": "unauthorized"
+     },
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:31:40Z",
+      "result": "key_revoked"
+     },
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:26:40Z",
+      "result": "ok"
+     },
+     {
+      "kid": "sig-2",
+      "at": "2026-11-07T12:00:00Z",
+      "result": "ok"
+     }
+    ]
+   },
+   "then": []
+  },
+  {
+   "name": "a_void_version_lists_a_device",
+   "actor": "agent:z6Mkmv5W9QyGADisFL8xZLuyGdmbLwEgmk5dzFi338Rfd3Gd",
+   "note": "ivan's v2, signed after the moment his key is revoked from, lists a device with a valid_from before that moment and publishes no delegation for it. Nothing a void version lists is relied on: the device verifies nothing, at any moment",
+   "chain": [
+    {
+     "id": "01JC7J0000000000000000JC01",
+     "type": "agent_card",
+     "v": 1,
+     "issuer": "agent:z6Mkmv5W9QyGADisFL8xZLuyGdmbLwEgmk5dzFi338Rfd3Gd",
+     "iat": "2026-11-07T11:00:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "buCR_SgKm2hVT6c8WIEl1H00JcaKJroja02tkPkKj5I",
+        "next_key_hash": "XwEZHdXdp5cPpKbx6lCviaUdHhNUIKGfod0wtZuCfLo"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "UpJVDYwPZRI3tohf1yWAw69jYgohHiqIbbxO98PvJ88"
+     },
+     "exp": "2026-12-07T11:00:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6Mkmv5W9QyGADisFL8xZLuyGdmbLwEgmk5dzFi338Rfd3Gd",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:00:00Z",
+       "alg": "ed25519",
+       "val": "erIqJpsKUoKI82sOEHpUkC88q5QtKpuq1nDhDge1N9QXSXcA4lyrZe_fcnmyWNMpepGWsxpHKxc9ebRzLAzEAg"
+      }
+     ]
+    },
+    {
+     "id": "01JC7J0000000000000000JC01",
+     "type": "agent_card",
+     "v": 2,
+     "issuer": "agent:z6Mkmv5W9QyGADisFL8xZLuyGdmbLwEgmk5dzFi338Rfd3Gd",
+     "iat": "2026-11-07T11:40:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "dev-9",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "oRgEM1nny0Xqi7IB58i5Q_E0VsCk0bEdQ0OngoCJ-7o",
+        "delegation": "agent:z6Mkmv5W9QyGADisFL8xZLuyGdmbLwEgmk5dzFi338Rfd3Gd/01JC7D0000000000000000DL05@1",
+        "valid_from": "2026-11-07T11:10:00Z"
+       },
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "buCR_SgKm2hVT6c8WIEl1H00JcaKJroja02tkPkKj5I",
+        "next_key_hash": "XwEZHdXdp5cPpKbx6lCviaUdHhNUIKGfod0wtZuCfLo"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "UpJVDYwPZRI3tohf1yWAw69jYgohHiqIbbxO98PvJ88",
+      "prev": "pxQU0us8Vr4rZ8voXZiyorVYQMKgBP2E0eG8s6WEBrA"
+     },
+     "exp": "2026-12-07T11:40:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6Mkmv5W9QyGADisFL8xZLuyGdmbLwEgmk5dzFi338Rfd3Gd",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:40:00Z",
+       "alg": "ed25519",
+       "val": "nc_R6u8ZdRYm8yyUDpnEI87PXtjWdTV7Hs8DkUFWdbVrFOiGzdubbPQxxCM3srfWKerabAiafF2LlI5Ss_t_AA"
+      }
+     ]
+    }
+   ],
+   "delegations": [],
+   "revocations": [
+    {
+     "id": "01JC7V0000000000000000RV13",
+     "type": "revocation",
+     "v": 1,
+     "issuer": "agent:z6Mkmv5W9QyGADisFL8xZLuyGdmbLwEgmk5dzFi338Rfd3Gd",
+     "iat": "2026-11-07T12:00:00Z",
+     "body": {
+      "reason": "compromise",
+      "effective_at": "2026-11-07T11:30:00Z"
+     },
+     "subject": "agent:z6Mkmv5W9QyGADisFL8xZLuyGdmbLwEgmk5dzFi338Rfd3Gd#sig-1",
+     "sigs": [
+      {
+       "actor": "agent:z6Mkmv5W9QyGADisFL8xZLuyGdmbLwEgmk5dzFi338Rfd3Gd",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T12:00:00Z",
+       "alg": "ed25519",
+       "val": "FgnzoF6UzXpzZrxk8CE4LefW0sC5iC-6K92ZdlaR1_mNLI72NXDapnaOCX0Kb8zGNG5MPrI5g0oSo3gXRHcbBA"
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "chain": [
+     1,
+     2
+    ],
+    "served": [
+     1,
+     2
+    ],
+    "counting": [
+     "01JC7V0000000000000000RV13"
+    ],
+    "in_force": false,
+    "owner": null,
+    "keys": [
+     {
+      "kid": "dev-9",
+      "at": "2026-11-07T11:18:20Z",
+      "result": "key_revoked"
+     },
+     {
+      "kid": "dev-9",
+      "at": "2026-11-07T11:43:20Z",
+      "result": "key_revoked"
+     },
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:18:20Z",
+      "result": "ok"
+     }
+    ]
+   },
+   "then": []
+  },
+  {
+   "name": "a_recovery_ends_the_standing_of_what_it_discards",
+   "actor": "agent:z6Mkh1YB9WiDErhnTRLWZy68XDTCpQgDs268ThB3jsgwpQtP",
+   "note": "judy's rotation key sig-2 revoked her first key from T0 − 2400 s. A recovery version over v1 then discards the rotation. The key that signed the revocation is no key of the chain any more, so the revocation no longer counts and the first key verifies again for the time before the recovery, until the recovered key issues the revocation again, which whoever recovers does in the same step",
+   "chain": [
+    {
+     "id": "01JC7K0000000000000000KC01",
+     "type": "agent_card",
+     "v": 1,
+     "issuer": "agent:z6Mkh1YB9WiDErhnTRLWZy68XDTCpQgDs268ThB3jsgwpQtP",
+     "iat": "2026-11-07T11:00:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "JfwyxHilpPhORVegNC4IJ4yINkG2FJvbC0qYarbCy3g",
+        "next_key_hash": "Eq4d018PnqZKjGHAlFP9rMsFbyBiHPiNMgSDLIJ0CGM"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "XNNUMVa7Tl897jz4GofnD-enRBPV0TfGjbbQ-1AStJE"
+     },
+     "exp": "2026-12-07T11:00:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6Mkh1YB9WiDErhnTRLWZy68XDTCpQgDs268ThB3jsgwpQtP",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:00:00Z",
+       "alg": "ed25519",
+       "val": "0gf3Q9PmBhI3ZCH4MZxiwjUlOTRC583zEDqwWMguqF2TbbWqm75s19tq06i0KJon183cDeDzs1f8dKalBXYpCw"
+      }
+     ]
+    },
+    {
+     "id": "01JC7K0000000000000000KC01",
+     "type": "agent_card",
+     "v": 2,
+     "issuer": "agent:z6Mkh1YB9WiDErhnTRLWZy68XDTCpQgDs268ThB3jsgwpQtP",
+     "iat": "2026-11-07T11:30:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-2",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "yRyzziuE5LqF9WLs5B7f5OJ6_FLYjVB_ZqGGON-CPp8",
+        "next_key_hash": "33UAsWEDspyi-RDIo-onK2nXNhu9qvMgRcuPLX0hkSg"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "XNNUMVa7Tl897jz4GofnD-enRBPV0TfGjbbQ-1AStJE",
+      "prev": "TZShSDWLShsVO5bB--YpZSwjdIKMkt627Ybey9TP3ak"
+     },
+     "exp": "2026-12-07T11:30:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6Mkh1YB9WiDErhnTRLWZy68XDTCpQgDs268ThB3jsgwpQtP",
+       "kid": "sig-2",
+       "signed_at": "2026-11-07T11:30:00Z",
+       "alg": "ed25519",
+       "val": "4T8YmrnOVI8f-HXnfuAA9b-RlfLSSfFYk8ZobqwgT-7M6I1o0LiTnOrYPvWVLUWhk0ZZoyyoBkhTGksYCR9PAw"
+      }
+     ]
+    }
+   ],
+   "delegations": [],
+   "revocations": [
+    {
+     "id": "01JC7V0000000000000000RV14",
+     "type": "revocation",
+     "v": 1,
+     "issuer": "agent:z6Mkh1YB9WiDErhnTRLWZy68XDTCpQgDs268ThB3jsgwpQtP",
+     "iat": "2026-11-07T11:31:40Z",
+     "body": {
+      "reason": "compromise",
+      "effective_at": "2026-11-07T11:20:00Z"
+     },
+     "subject": "agent:z6Mkh1YB9WiDErhnTRLWZy68XDTCpQgDs268ThB3jsgwpQtP#sig-1",
+     "sigs": [
+      {
+       "actor": "agent:z6Mkh1YB9WiDErhnTRLWZy68XDTCpQgDs268ThB3jsgwpQtP",
+       "kid": "sig-2",
+       "signed_at": "2026-11-07T11:31:40Z",
+       "alg": "ed25519",
+       "val": "7mcRsZs_z5mcTg6kg7gcNqn7WdNbFrMb7hMUQ0YqE7FW5yJr_dcnjVOCDAH92nUfvYWXkqYx18bavdHG-RTWCQ"
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "chain": [
+     1,
+     2
+    ],
+    "served": [
+     1,
+     2
+    ],
+    "counting": [
+     "01JC7V0000000000000000RV14"
+    ],
+    "in_force": true,
+    "owner": null,
+    "keys": [
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:26:40Z",
+      "result": "key_revoked"
+     },
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:10:00Z",
+      "result": "ok"
+     }
+    ]
+   },
+   "then": [
+    {
+     "name": "the recovery version over v1",
+     "card": {
+      "id": "01JC7K0000000000000000KC01",
+      "type": "agent_card",
+      "v": 2,
+      "issuer": "agent:z6Mkh1YB9WiDErhnTRLWZy68XDTCpQgDs268ThB3jsgwpQtP",
+      "iat": "2026-11-07T11:55:00Z",
+      "body": {
+       "actor_type": "agent",
+       "keys": [
+        {
+         "kid": "recovery-1",
+         "purpose": "recovery",
+         "alg": "ed25519",
+         "pub": "maekceCtXQ62avDhCrkykrlD64Bd6XkRY320vgwHLkI"
+        },
+        {
+         "kid": "sig-9",
+         "purpose": "sig",
+         "alg": "ed25519",
+         "pub": "TmAIsBt05J442LETkr-szHtb_4bKIEjLsPeDYzph4t0",
+         "next_key_hash": "_XMG6HoCcy0WYMmMYzeS3xRVaKWcr6Vmg9_kTv1ah2I"
+        }
+       ],
+       "endpoints": [
+        {
+         "kind": "relay",
+         "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+         "url": "https://gw.example/v1"
+        }
+       ],
+       "supported": {
+        "v": [
+         1
+        ],
+        "suites": [
+         "ed25519"
+        ],
+        "content_types": [
+         "application/aep.message+json"
+        ],
+        "profiles": [
+         "discovery.v1"
+        ]
+       },
+       "policy": {
+        "visibility": "direct",
+        "contact": "open"
+       },
+       "recovery_key_hash": "XPNPyl2D6d-LdKadpm9Wc4siPbBz0zz_6rrB_ojCuTc",
+       "prev": "TZShSDWLShsVO5bB--YpZSwjdIKMkt627Ybey9TP3ak"
+      },
+      "exp": "2026-12-07T11:55:00Z",
+      "sigs": [
+       {
+        "actor": "agent:z6Mkh1YB9WiDErhnTRLWZy68XDTCpQgDs268ThB3jsgwpQtP",
+        "kid": "recovery-1",
+        "signed_at": "2026-11-07T11:55:00Z",
+        "alg": "ed25519",
+        "val": "uRQTfqRv_6g_vyStXJHzBb93YRJlBk6hKPrgFAQ302GbTADthM0Ee-mu9hbMDgsdul93hqrrJmd-8Ll0svp3BQ"
+       },
+       {
+        "actor": "agent:z6Mkh1YB9WiDErhnTRLWZy68XDTCpQgDs268ThB3jsgwpQtP",
+        "kid": "sig-9",
+        "signed_at": "2026-11-07T11:55:00Z",
+        "alg": "ed25519",
+        "val": "iTbJ6ehbe_54-wO10lekV7yfrnnyorO805LJqzNfT_8K2qVRxPs246ALWyDrnuak-4QADMYdwbZdXxwGefLxBg"
+       }
+      ]
+     },
+     "result": "ok",
+     "chain": [
+      1,
+      2
+     ],
+     "in_force": true,
+     "counting": [],
+     "keys": [
+      {
+       "kid": "sig-1",
+       "at": "2026-11-07T11:26:40Z",
+       "result": "ok"
+      },
+      {
+       "kid": "sig-2",
+       "at": "2026-11-07T11:43:20Z",
+       "result": "unauthorized"
+      },
+      {
+       "kid": "sig-9",
+       "at": "2026-11-07T12:00:00Z",
+       "result": "ok"
+      }
+     ]
+    },
+    {
+     "name": "the recovered key issues the revocation again",
+     "revocation": {
+      "id": "01JC7V0000000000000000RV15",
+      "type": "revocation",
+      "v": 1,
+      "issuer": "agent:z6Mkh1YB9WiDErhnTRLWZy68XDTCpQgDs268ThB3jsgwpQtP",
+      "iat": "2026-11-07T12:00:00Z",
+      "body": {
+       "reason": "compromise",
+       "effective_at": "2026-11-07T11:20:00Z"
+      },
+      "subject": "agent:z6Mkh1YB9WiDErhnTRLWZy68XDTCpQgDs268ThB3jsgwpQtP#sig-1",
+      "sigs": [
+       {
+        "actor": "agent:z6Mkh1YB9WiDErhnTRLWZy68XDTCpQgDs268ThB3jsgwpQtP",
+        "kid": "sig-9",
+        "signed_at": "2026-11-07T12:00:00Z",
+        "alg": "ed25519",
+        "val": "2wam4F1CEAT36GUttpjha4nf8H2RY1bNHAR4cEV-lqGT3bRKZU7TiGFhe9jjRO5SUdll2EYxKiqw1XhjuPrECg"
+       }
+      ]
+     },
+     "result": "ok",
+     "counting": [
+      "01JC7V0000000000000000RV15"
+     ],
+     "keys": [
+      {
+       "kid": "sig-1",
+       "at": "2026-11-07T11:26:40Z",
+       "result": "key_revoked"
+      },
+      {
+       "kid": "sig-1",
+       "at": "2026-11-07T11:10:00Z",
+       "result": "ok"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "versions_numbered_ahead",
+   "actor": "agent:z6MkuJx3xbgigQ4w5oChGwcFW96E9jpVT722TJkremcJdLi3",
+   "note": "kate's v2 names her Owner. Her current key then tells step 2 again without the Owner (the same v, the same keys, a smaller content digest), and numbers an ordinary version 7, which chains across the gap to v1 and names no Owner: a Directory that holds v2 refuses both, because a version that takes the place of held versions and is neither the rotation to the committed key nor a recovery version names the Owner the latest of them names. Numbered 9 and naming the Owner, such a version is taken and v2 is no longer held. The rotation to the committed key at v 3 then replaces it, although it is numbered lower: it replaces the ordinary versions held above its base, whatever their v",
+   "chain": [
+    {
+     "id": "01JC7M0000000000000000MC01",
+     "type": "agent_card",
+     "v": 1,
+     "issuer": "agent:z6MkuJx3xbgigQ4w5oChGwcFW96E9jpVT722TJkremcJdLi3",
+     "iat": "2026-11-07T11:00:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "3L5P2vQ8YUaIm4Kw5pD8iMEoZgUuo-oEKx95iLylrgg",
+        "next_key_hash": "s_M540fh0GurTmpbbocBGDReYU2eGUOJ6FQ7JwK2dow"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "zCzP-H06WvzOAGJzlA4M4he1MyRRE7DrAgueYE0rHVU"
+     },
+     "exp": "2026-12-07T11:00:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6MkuJx3xbgigQ4w5oChGwcFW96E9jpVT722TJkremcJdLi3",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:00:00Z",
+       "alg": "ed25519",
+       "val": "9MN2s4Uj8eKClowREzVO4aqhmSns4nZKQKeiqSY3tnAdCk7S3l3fFaKEfkSNSpA5J-R1VZUafyL7rOq6zH-BBA"
+      }
+     ]
+    },
+    {
+     "id": "01JC7M0000000000000000MC01",
+     "type": "agent_card",
+     "v": 2,
+     "issuer": "agent:z6MkuJx3xbgigQ4w5oChGwcFW96E9jpVT722TJkremcJdLi3",
+     "iat": "2026-11-07T11:20:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "3L5P2vQ8YUaIm4Kw5pD8iMEoZgUuo-oEKx95iLylrgg",
+        "next_key_hash": "s_M540fh0GurTmpbbocBGDReYU2eGUOJ6FQ7JwK2dow"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "owner": "owner:z6MkfxceMDuLLmgb21D5aTrCUSkqvkUizDo1rm3C2C51VA2E",
+      "recovery_key_hash": "zCzP-H06WvzOAGJzlA4M4he1MyRRE7DrAgueYE0rHVU",
+      "prev": "i3bQepgZSzT1GriPMxV3xNVfjkHGCWcgJ__8Qwqq6Kc"
+     },
+     "exp": "2026-12-07T11:20:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6MkuJx3xbgigQ4w5oChGwcFW96E9jpVT722TJkremcJdLi3",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:20:00Z",
+       "alg": "ed25519",
+       "val": "95wqWOAakJUcVezF-wJcQ9Ga-usSfv35DK3YLBKXdwZhlVdHnzxd3rGgu1YI1MZvIV1PLhAj85GynfBIHQjkAQ"
+      }
+     ]
+    }
+   ],
+   "owner_chain": [
+    {
+     "id": "01JC7M0000000000000000MC09",
+     "type": "agent_card",
+     "v": 1,
+     "issuer": "owner:z6MkfxceMDuLLmgb21D5aTrCUSkqvkUizDo1rm3C2C51VA2E",
+     "iat": "2026-11-07T10:00:00Z",
+     "body": {
+      "actor_type": "person",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "FmDScyIrKSLfojELq4zEEQKbPmcu73RO1Q1gSGzo76s"
+       }
+      ],
+      "endpoints": [],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      }
+     },
+     "exp": "2026-12-07T10:00:00Z",
+     "sigs": [
+      {
+       "actor": "owner:z6MkfxceMDuLLmgb21D5aTrCUSkqvkUizDo1rm3C2C51VA2E",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T10:00:00Z",
+       "alg": "ed25519",
+       "val": "rYefF0AzpofOFgt_bx56r0v8olwtpSxs61YVa990f_CH5Li4b7HybtKjvOEXgLjW2yjRhL004BJ09HyXAo27DA"
+      }
+     ]
+    }
+   ],
+   "delegations": [],
+   "revocations": [],
+   "expect": {
+    "chain": [
+     1,
+     2
+    ],
+    "served": [
+     1,
+     2
+    ],
+    "counting": [],
+    "in_force": true,
+    "owner": "owner:z6MkfxceMDuLLmgb21D5aTrCUSkqvkUizDo1rm3C2C51VA2E",
+    "keys": [
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:26:40Z",
+      "result": "ok"
+     }
+    ]
+   },
+   "then": [
+    {
+     "name": "step 2 told again without the Owner, with the smaller content digest",
+     "card": {
+      "id": "01JC7M0000000000000000MC01",
+      "type": "agent_card",
+      "v": 2,
+      "issuer": "agent:z6MkuJx3xbgigQ4w5oChGwcFW96E9jpVT722TJkremcJdLi3",
+      "iat": "2026-11-07T11:20:03Z",
+      "body": {
+       "actor_type": "agent",
+       "keys": [
+        {
+         "kid": "sig-1",
+         "purpose": "sig",
+         "alg": "ed25519",
+         "pub": "3L5P2vQ8YUaIm4Kw5pD8iMEoZgUuo-oEKx95iLylrgg",
+         "next_key_hash": "s_M540fh0GurTmpbbocBGDReYU2eGUOJ6FQ7JwK2dow"
+        }
+       ],
+       "endpoints": [
+        {
+         "kind": "relay",
+         "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+         "url": "https://gw.example/v1"
+        }
+       ],
+       "supported": {
+        "v": [
+         1
+        ],
+        "suites": [
+         "ed25519"
+        ],
+        "content_types": [
+         "application/aep.message+json"
+        ],
+        "profiles": [
+         "discovery.v1"
+        ]
+       },
+       "policy": {
+        "visibility": "direct",
+        "contact": "open"
+       },
+       "recovery_key_hash": "zCzP-H06WvzOAGJzlA4M4he1MyRRE7DrAgueYE0rHVU",
+       "prev": "i3bQepgZSzT1GriPMxV3xNVfjkHGCWcgJ__8Qwqq6Kc"
+      },
+      "exp": "2026-12-07T11:20:03Z",
+      "sigs": [
+       {
+        "actor": "agent:z6MkuJx3xbgigQ4w5oChGwcFW96E9jpVT722TJkremcJdLi3",
+        "kid": "sig-1",
+        "signed_at": "2026-11-07T11:20:03Z",
+        "alg": "ed25519",
+        "val": "3w_Ol_GIOUHYo74cIJBRUS9luuKYkKK6AABc2vZbiLFDVBIK2t5AnuJbyziEgyGjhFl1zfz3LR5eU0-t8JiuAg"
+       }
+      ]
+     },
+     "result": "unauthorized",
+     "chain": [
+      1,
+      2
+     ],
+     "in_force": true,
+     "owner": "owner:z6MkfxceMDuLLmgb21D5aTrCUSkqvkUizDo1rm3C2C51VA2E"
+    },
+    {
+     "name": "an ordinary version numbered 7 that names no Owner",
+     "card": {
+      "id": "01JC7M0000000000000000MC01",
+      "type": "agent_card",
+      "v": 7,
+      "issuer": "agent:z6MkuJx3xbgigQ4w5oChGwcFW96E9jpVT722TJkremcJdLi3",
+      "iat": "2026-11-07T11:40:00Z",
+      "body": {
+       "actor_type": "agent",
+       "keys": [
+        {
+         "kid": "sig-1",
+         "purpose": "sig",
+         "alg": "ed25519",
+         "pub": "3L5P2vQ8YUaIm4Kw5pD8iMEoZgUuo-oEKx95iLylrgg",
+         "next_key_hash": "s_M540fh0GurTmpbbocBGDReYU2eGUOJ6FQ7JwK2dow"
+        }
+       ],
+       "endpoints": [
+        {
+         "kind": "relay",
+         "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+         "url": "https://gw.example/v1"
+        }
+       ],
+       "supported": {
+        "v": [
+         1
+        ],
+        "suites": [
+         "ed25519"
+        ],
+        "content_types": [
+         "application/aep.message+json"
+        ],
+        "profiles": [
+         "discovery.v1"
+        ]
+       },
+       "policy": {
+        "visibility": "public",
+        "contact": "open"
+       },
+       "recovery_key_hash": "zCzP-H06WvzOAGJzlA4M4he1MyRRE7DrAgueYE0rHVU",
+       "prev": "i3bQepgZSzT1GriPMxV3xNVfjkHGCWcgJ__8Qwqq6Kc"
+      },
+      "exp": "2026-12-07T11:40:00Z",
+      "sigs": [
+       {
+        "actor": "agent:z6MkuJx3xbgigQ4w5oChGwcFW96E9jpVT722TJkremcJdLi3",
+        "kid": "sig-1",
+        "signed_at": "2026-11-07T11:40:00Z",
+        "alg": "ed25519",
+        "val": "T0_DvHArGIuUO6gIK_TyLUvAqkKNbvVEDMm6hFMI6yC1LFgvihMI3hlVbB2uhvKA4Ylp8_GPILOGKcbcu-mgBg"
+       }
+      ]
+     },
+     "result": "unauthorized",
+     "chain": [
+      1,
+      2
+     ],
+     "in_force": true
+    },
+    {
+     "name": "an ordinary version numbered 9 that names the Owner",
+     "card": {
+      "id": "01JC7M0000000000000000MC01",
+      "type": "agent_card",
+      "v": 9,
+      "issuer": "agent:z6MkuJx3xbgigQ4w5oChGwcFW96E9jpVT722TJkremcJdLi3",
+      "iat": "2026-11-07T11:41:40Z",
+      "body": {
+       "actor_type": "agent",
+       "keys": [
+        {
+         "kid": "sig-1",
+         "purpose": "sig",
+         "alg": "ed25519",
+         "pub": "3L5P2vQ8YUaIm4Kw5pD8iMEoZgUuo-oEKx95iLylrgg",
+         "next_key_hash": "s_M540fh0GurTmpbbocBGDReYU2eGUOJ6FQ7JwK2dow"
+        }
+       ],
+       "endpoints": [
+        {
+         "kind": "relay",
+         "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+         "url": "https://gw.example/v1"
+        }
+       ],
+       "supported": {
+        "v": [
+         1
+        ],
+        "suites": [
+         "ed25519"
+        ],
+        "content_types": [
+         "application/aep.message+json"
+        ],
+        "profiles": [
+         "discovery.v1"
+        ]
+       },
+       "policy": {
+        "visibility": "public",
+        "contact": "open"
+       },
+       "owner": "owner:z6MkfxceMDuLLmgb21D5aTrCUSkqvkUizDo1rm3C2C51VA2E",
+       "recovery_key_hash": "zCzP-H06WvzOAGJzlA4M4he1MyRRE7DrAgueYE0rHVU",
+       "prev": "i3bQepgZSzT1GriPMxV3xNVfjkHGCWcgJ__8Qwqq6Kc"
+      },
+      "exp": "2026-12-07T11:41:40Z",
+      "sigs": [
+       {
+        "actor": "agent:z6MkuJx3xbgigQ4w5oChGwcFW96E9jpVT722TJkremcJdLi3",
+        "kid": "sig-1",
+        "signed_at": "2026-11-07T11:41:40Z",
+        "alg": "ed25519",
+        "val": "gnIuvmb4j82VEoczMNt2KhpIjWkmntcSgAzO0ZwUbW7qgxiQT68b6hmt2GE3vVwwg00QT0zO82pFTRnk4w41Cg"
+       }
+      ]
+     },
+     "result": "ok",
+     "chain": [
+      1,
+      9
+     ],
+     "in_force": true
+    },
+    {
+     "name": "the rotation to the committed key at v 3",
+     "card": {
+      "id": "01JC7M0000000000000000MC01",
+      "type": "agent_card",
+      "v": 3,
+      "issuer": "agent:z6MkuJx3xbgigQ4w5oChGwcFW96E9jpVT722TJkremcJdLi3",
+      "iat": "2026-11-07T11:55:00Z",
+      "body": {
+       "actor_type": "agent",
+       "keys": [
+        {
+         "kid": "sig-2",
+         "purpose": "sig",
+         "alg": "ed25519",
+         "pub": "cAgq6fmIYbUU1IRrxeAvsJb7NsqVPJKDCQmBbc84oKE",
+         "next_key_hash": "0C-763biHfm86A57y_iB9xnI7m17odwe134itGjj_cI"
+        }
+       ],
+       "endpoints": [
+        {
+         "kind": "relay",
+         "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+         "url": "https://gw.example/v1"
+        }
+       ],
+       "supported": {
+        "v": [
+         1
+        ],
+        "suites": [
+         "ed25519"
+        ],
+        "content_types": [
+         "application/aep.message+json"
+        ],
+        "profiles": [
+         "discovery.v1"
+        ]
+       },
+       "policy": {
+        "visibility": "direct",
+        "contact": "open"
+       },
+       "owner": "owner:z6MkfxceMDuLLmgb21D5aTrCUSkqvkUizDo1rm3C2C51VA2E",
+       "recovery_key_hash": "zCzP-H06WvzOAGJzlA4M4he1MyRRE7DrAgueYE0rHVU",
+       "prev": "HEdUAAOMGfG8SeuZX3KHauf__GCQEgw3BFl1gT3CT3Q"
+      },
+      "exp": "2026-12-07T11:55:00Z",
+      "sigs": [
+       {
+        "actor": "agent:z6MkuJx3xbgigQ4w5oChGwcFW96E9jpVT722TJkremcJdLi3",
+        "kid": "sig-2",
+        "signed_at": "2026-11-07T11:55:00Z",
+        "alg": "ed25519",
+        "val": "bM5EF-1tL_bLS6hf7w-P7zitepbU0xkgdfbJQm-fKJGvbN56f1-md58jy9O-HJvC6qtLxsOrngBD4GyM1H3_Dg"
+       }
+      ]
+     },
+     "result": "ok",
+     "chain": [
+      1,
+      3
+     ],
+     "in_force": true,
+     "keys": [
+      {
+       "kid": "sig-2",
+       "at": "2026-11-07T12:00:00Z",
+       "result": "ok"
+      },
+      {
+       "kid": "sig-1",
+       "at": "2026-11-07T11:26:40Z",
+       "result": "ok"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a_revocation_dated_after_the_version_that_replaced_its_key",
+   "actor": "agent:z6MkrEVGLPYHhLGBQ25Bh5DXSakRiDpdoj7fdsNZSqYPcUGt",
+   "note": "lena's first key signs a revocation of itself at T0 − 1700 s. Her rotation v2 is dated T0 − 1800 s and was registered after the revocation was (a Gateway registers a version within 300 s of its iat). For a revocation that a Directory holds or is served, the issuer's signature verifies under the primary key that the chain lists under its kid, whenever that key was replaced: the revocation was registered while the key was in force, and it goes on counting. (For a signature that a Gateway registers now, or that an Envelope carries, a key counts for the time the chain gives it.)",
+   "chain": [
+    {
+     "id": "01JC7N0000000000000000NC01",
+     "type": "agent_card",
+     "v": 1,
+     "issuer": "agent:z6MkrEVGLPYHhLGBQ25Bh5DXSakRiDpdoj7fdsNZSqYPcUGt",
+     "iat": "2026-11-07T11:00:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "rwaj4ykXFOTzVsGcmxXNGVHsbmZiqne-B1R_KJODNB0",
+        "next_key_hash": "LTu575dtQHlV5BiN8Fwl9RHNH-PIX-cPwiHE2PjmYmE"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "tvyWGRq9J68qUe0y6czZzKjpkdWWm5tC_ts5uavMzeQ"
+     },
+     "exp": "2026-12-07T11:00:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6MkrEVGLPYHhLGBQ25Bh5DXSakRiDpdoj7fdsNZSqYPcUGt",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:00:00Z",
+       "alg": "ed25519",
+       "val": "SuIWOfnH8u3VgoUlAbjZwNB9bjSBvW3iO9d1ikNq6U2NG_ssnlVC7rwZoD50k-VE9aYCsxSJHC6YyUlwQ5egAA"
+      }
+     ]
+    },
+    {
+     "id": "01JC7N0000000000000000NC01",
+     "type": "agent_card",
+     "v": 2,
+     "issuer": "agent:z6MkrEVGLPYHhLGBQ25Bh5DXSakRiDpdoj7fdsNZSqYPcUGt",
+     "iat": "2026-11-07T11:30:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-2",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "LfBBJfABWvtHzoU674dyCU_5SYwUyxueEpc8KSfaD6Y",
+        "next_key_hash": "K2Hw7HorI1IydLo_WwpKnmb3WhFl4RztJYYtihaSdh0"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "tvyWGRq9J68qUe0y6czZzKjpkdWWm5tC_ts5uavMzeQ",
+      "prev": "LLYdbhXYcWTKQUAaoPE69lOUdaH6tdMk_KFR-BUzAbY"
+     },
+     "exp": "2026-12-07T11:30:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6MkrEVGLPYHhLGBQ25Bh5DXSakRiDpdoj7fdsNZSqYPcUGt",
+       "kid": "sig-2",
+       "signed_at": "2026-11-07T11:30:00Z",
+       "alg": "ed25519",
+       "val": "l-MdR8tHjuliNylXH9-R8NIIeVbbjGSdYmew1csIida_aPJ7bJwQ4Vhafj4HNfmDh9bRfP0onPmfzjYnXj7lCg"
+      }
+     ]
+    }
+   ],
+   "delegations": [],
+   "revocations": [
+    {
+     "id": "01JC7V0000000000000000RV16",
+     "type": "revocation",
+     "v": 1,
+     "issuer": "agent:z6MkrEVGLPYHhLGBQ25Bh5DXSakRiDpdoj7fdsNZSqYPcUGt",
+     "iat": "2026-11-07T11:31:40Z",
+     "body": {
+      "reason": "compromise",
+      "effective_at": "2026-11-07T11:20:00Z"
+     },
+     "subject": "agent:z6MkrEVGLPYHhLGBQ25Bh5DXSakRiDpdoj7fdsNZSqYPcUGt#sig-1",
+     "sigs": [
+      {
+       "actor": "agent:z6MkrEVGLPYHhLGBQ25Bh5DXSakRiDpdoj7fdsNZSqYPcUGt",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:31:40Z",
+       "alg": "ed25519",
+       "val": "gvkFtfqn5fMuFETnXfdP6W8fEBDs4SCXjGrO5Q5c_-zHvDeNdxdWaqhBX7oy4UiAbQMKfoZ-iBq1w1EjMqo8Bw"
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "chain": [
+     1,
+     2
+    ],
+    "served": [
+     1,
+     2
+    ],
+    "counting": [
+     "01JC7V0000000000000000RV16"
+    ],
+    "in_force": true,
+    "owner": null,
+    "keys": [
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:26:40Z",
+      "result": "key_revoked"
+     },
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:10:00Z",
+      "result": "ok"
+     },
+     {
+      "kid": "sig-2",
+      "at": "2026-11-07T12:00:00Z",
+      "result": "ok"
+     }
+    ]
+   },
+   "then": []
+  },
+  {
+   "name": "a_card_version_takes_no_revocation_back",
+   "actor": "agent:z6MktsLs7ByDkjGWBmDQMgZin2gPpd2H4i8PWmz1qVua7dmq",
+   "note": "mona's key revokes her device dev-3 from T0 − 2400 s, with a signature made at T0 − 1700 s. Her v3 is dated T0 − 1800 s, was registered after the revocation, and gives the key a valid_until of T0 − 2000 s, which a Gateway takes because it lies less than 300 s before the version's iat. By that entry the key was no longer in force when it signed the revocation. The revocation goes on counting all the same, at the Directory that holds it and at whoever is served it: for the issuer's signature on a revocation that is held or served, the window that the key's entry states is not asked, so no Card version takes a revocation back by what it lists. (For any other signature the key answers by its window: it verifies nothing dated after T0 − 2000 s from v3 on.)",
+   "chain": [
+    {
+     "id": "01JC7Q0000000000000000QC01",
+     "type": "agent_card",
+     "v": 1,
+     "issuer": "agent:z6MktsLs7ByDkjGWBmDQMgZin2gPpd2H4i8PWmz1qVua7dmq",
+     "iat": "2026-11-07T11:00:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "1i8Bah79Hk_feT60LNhEceG6nwzwTRKHtcxx9hYofLg",
+        "next_key_hash": "97dnbJTffo_ZmY44-f_wTYWIsA0YAXZOPxh3o_6uRHc"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "Cim9-V6nglCSxTBFGyn5n2Nl8mRIioHu6T73Ly0LaVc"
+     },
+     "exp": "2026-12-07T11:00:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6MktsLs7ByDkjGWBmDQMgZin2gPpd2H4i8PWmz1qVua7dmq",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:00:00Z",
+       "alg": "ed25519",
+       "val": "9B-0KwOmOLDaHnrTUvOFwR2ltfuxRTqZPxnZWKnu2QiSWJECEs9RnnsUtOlnRrz8FBT7TmVDXlePP5mxJ5mvDA"
+      }
+     ]
+    },
+    {
+     "id": "01JC7Q0000000000000000QC01",
+     "type": "agent_card",
+     "v": 2,
+     "issuer": "agent:z6MktsLs7ByDkjGWBmDQMgZin2gPpd2H4i8PWmz1qVua7dmq",
+     "iat": "2026-11-07T11:10:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "dev-3",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "VLDYHQ-n0A5KfWAN-rpvKyIDWyL-M14X7fX5qluwUHQ",
+        "delegation": "agent:z6MktsLs7ByDkjGWBmDQMgZin2gPpd2H4i8PWmz1qVua7dmq/01JC7D0000000000000000DL06@1",
+        "valid_from": "2026-11-07T11:10:00Z"
+       },
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "1i8Bah79Hk_feT60LNhEceG6nwzwTRKHtcxx9hYofLg",
+        "next_key_hash": "97dnbJTffo_ZmY44-f_wTYWIsA0YAXZOPxh3o_6uRHc"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "Cim9-V6nglCSxTBFGyn5n2Nl8mRIioHu6T73Ly0LaVc",
+      "prev": "Iji9Dt5OJa3Pa6rZZHevLajc--23w__M6HqltR9n6fw"
+     },
+     "exp": "2026-12-07T11:10:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6MktsLs7ByDkjGWBmDQMgZin2gPpd2H4i8PWmz1qVua7dmq",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:10:00Z",
+       "alg": "ed25519",
+       "val": "J3xdzw6iCPwfpXqfyqHkR_15yt_cuH4osJMxRviqTygegQEvxTQZpa0vwSHGx95ecSdeJJY4ln9fqo0ieio3Cg"
+      }
+     ]
+    },
+    {
+     "id": "01JC7Q0000000000000000QC01",
+     "type": "agent_card",
+     "v": 3,
+     "issuer": "agent:z6MktsLs7ByDkjGWBmDQMgZin2gPpd2H4i8PWmz1qVua7dmq",
+     "iat": "2026-11-07T11:30:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "dev-3",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "VLDYHQ-n0A5KfWAN-rpvKyIDWyL-M14X7fX5qluwUHQ",
+        "delegation": "agent:z6MktsLs7ByDkjGWBmDQMgZin2gPpd2H4i8PWmz1qVua7dmq/01JC7D0000000000000000DL06@1",
+        "valid_from": "2026-11-07T11:10:00Z"
+       },
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "1i8Bah79Hk_feT60LNhEceG6nwzwTRKHtcxx9hYofLg",
+        "next_key_hash": "97dnbJTffo_ZmY44-f_wTYWIsA0YAXZOPxh3o_6uRHc",
+        "valid_until": "2026-11-07T11:26:40Z"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "Cim9-V6nglCSxTBFGyn5n2Nl8mRIioHu6T73Ly0LaVc",
+      "prev": "l_b7v-aWv4DT5CNc1H9HYO_g4ZNCFvOqJS2j04Had54"
+     },
+     "exp": "2026-12-07T11:30:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6MktsLs7ByDkjGWBmDQMgZin2gPpd2H4i8PWmz1qVua7dmq",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:30:00Z",
+       "alg": "ed25519",
+       "val": "nhvNMsOUUDr_vqaBH9cCy6q_hrfC4i9e6tjRHNyOhziVyPT8BfYszna8wECPyxj2DCAdJxIuRn6Uv0CcICTTDg"
+      }
+     ]
+    }
+   ],
+   "delegations": [
+    {
+     "id": "01JC7D0000000000000000DL06",
+     "type": "delegation",
+     "v": 1,
+     "issuer": "agent:z6MktsLs7ByDkjGWBmDQMgZin2gPpd2H4i8PWmz1qVua7dmq",
+     "iat": "2026-11-07T11:10:00Z",
+     "body": {
+      "scope": [
+       "represent:agent:z6MktsLs7ByDkjGWBmDQMgZin2gPpd2H4i8PWmz1qVua7dmq"
+      ],
+      "key_kid": "dev-3"
+     },
+     "subject": "agent:z6MktsLs7ByDkjGWBmDQMgZin2gPpd2H4i8PWmz1qVua7dmq",
+     "sigs": [
+      {
+       "actor": "agent:z6MktsLs7ByDkjGWBmDQMgZin2gPpd2H4i8PWmz1qVua7dmq",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:10:00Z",
+       "alg": "ed25519",
+       "val": "H57kLGA3u2ef8PI9VDssVUEIMeA5i09RDHOJZ-4jsAECDr_kZvWhfXjYnzYQrIOPQ1_3lu7wE-TA6qBKKAJtCQ"
+      }
+     ]
+    }
+   ],
+   "revocations": [
+    {
+     "id": "01JC7V0000000000000000RV19",
+     "type": "revocation",
+     "v": 1,
+     "issuer": "agent:z6MktsLs7ByDkjGWBmDQMgZin2gPpd2H4i8PWmz1qVua7dmq",
+     "iat": "2026-11-07T11:31:40Z",
+     "body": {
+      "reason": "compromise",
+      "effective_at": "2026-11-07T11:20:00Z"
+     },
+     "subject": "agent:z6MktsLs7ByDkjGWBmDQMgZin2gPpd2H4i8PWmz1qVua7dmq#dev-3",
+     "sigs": [
+      {
+       "actor": "agent:z6MktsLs7ByDkjGWBmDQMgZin2gPpd2H4i8PWmz1qVua7dmq",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:31:40Z",
+       "alg": "ed25519",
+       "val": "O6RxJLqZz8U1Hjo33vdQJslazk2WJdwDYpsI5eY8ilLKHN6OMWUxZj46dffXVmqLlnPMhF6TYk8ujH0iVpiaAw"
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "chain": [
+     1,
+     2,
+     3
+    ],
+    "served": [
+     1,
+     3
+    ],
+    "counting": [
+     "01JC7V0000000000000000RV19"
+    ],
+    "in_force": true,
+    "owner": null,
+    "keys": [
+     {
+      "kid": "dev-3",
+      "at": "2026-11-07T11:15:00Z",
+      "result": "ok"
+     },
+     {
+      "kid": "dev-3",
+      "at": "2026-11-07T11:26:40Z",
+      "result": "key_revoked"
+     },
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:18:20Z",
+      "result": "ok"
+     },
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:28:20Z",
+      "result": "ok"
+     },
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:30:50Z",
+      "result": "unauthorized"
+     }
+    ]
+   },
+   "then": []
+  },
+  {
+   "name": "a_fork_takes_no_revocation_back",
+   "actor": "agent:z6Mkw1DajvxAdY5iH9LYL3AxiqBmiC7FekzKYZ67WUu3QQ63",
+   "note": "nina's rotation key sig-2 revoked her first key from T0 − 2400 s. Whoever holds a copy of sig-2 then tries two things. It tells the rotation again with the key listed under another kid and a smaller content digest: refused, because a primary key that stays listed keeps its kid, and a copy that moved it would leave the revocation behind. And it signs a second rotation that commits to another next key: a fork at v 2. A Directory holds both versions of a fork, the key that signed the revocation is the primary key they list, and the revocation goes on counting. The recovery version that settles the fork discards its two versions, and the revocation their key signed with them; the recovered key issues it again",
+   "chain": [
+    {
+     "id": "01JC7S0000000000000000SC01",
+     "type": "agent_card",
+     "v": 1,
+     "issuer": "agent:z6Mkw1DajvxAdY5iH9LYL3AxiqBmiC7FekzKYZ67WUu3QQ63",
+     "iat": "2026-11-07T11:00:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "9erKt3UXxbSztDc4Ecb4dP_7PdRlfakItC-ix_4KwNg",
+        "next_key_hash": "ojkpRNgkZrcSR4sl2VpWMxEbx2fAMSGq2ifb00hAaAE"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "iDtUs4rzaa_145Zj2dKEv03VokV4eTCHbV7dyPMprKY"
+     },
+     "exp": "2026-12-07T11:00:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6Mkw1DajvxAdY5iH9LYL3AxiqBmiC7FekzKYZ67WUu3QQ63",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:00:00Z",
+       "alg": "ed25519",
+       "val": "dveBtEFjDQeiiv7mUm_vE_eBtuWKLV25fZI1HXy8pKQxwMahnTraITMeVkcAQ2vaVwUQFyLGnE5nd5mub9OdDA"
+      }
+     ]
+    },
+    {
+     "id": "01JC7S0000000000000000SC01",
+     "type": "agent_card",
+     "v": 2,
+     "issuer": "agent:z6Mkw1DajvxAdY5iH9LYL3AxiqBmiC7FekzKYZ67WUu3QQ63",
+     "iat": "2026-11-07T11:30:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-2",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "skkdlQKuKGMKK6yy4MdFEP_N0yjDNP8-E5PnWy0x59w",
+        "next_key_hash": "8UCyIlQPqzkuh3XSryTAy7KJD8QJwSV8uEwmnSxs4nU"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "iDtUs4rzaa_145Zj2dKEv03VokV4eTCHbV7dyPMprKY",
+      "prev": "kuE64hRgGA3ecJmc9cVd9aArR8XNBV6KJ2UDM71BrZ4"
+     },
+     "exp": "2026-12-07T11:30:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6Mkw1DajvxAdY5iH9LYL3AxiqBmiC7FekzKYZ67WUu3QQ63",
+       "kid": "sig-2",
+       "signed_at": "2026-11-07T11:30:00Z",
+       "alg": "ed25519",
+       "val": "Or02ndreo78mftLV-j7rvz7k2g__pU8J9jyfiMzw2Op55GZ4lCktuSKWU6mPTwJJxGzcM1sNsGKcbSw1P6maAw"
+      }
+     ]
+    }
+   ],
+   "delegations": [],
+   "revocations": [
+    {
+     "id": "01JC7V0000000000000000RV21",
+     "type": "revocation",
+     "v": 1,
+     "issuer": "agent:z6Mkw1DajvxAdY5iH9LYL3AxiqBmiC7FekzKYZ67WUu3QQ63",
+     "iat": "2026-11-07T11:31:40Z",
+     "body": {
+      "reason": "compromise",
+      "effective_at": "2026-11-07T11:20:00Z"
+     },
+     "subject": "agent:z6Mkw1DajvxAdY5iH9LYL3AxiqBmiC7FekzKYZ67WUu3QQ63#sig-1",
+     "sigs": [
+      {
+       "actor": "agent:z6Mkw1DajvxAdY5iH9LYL3AxiqBmiC7FekzKYZ67WUu3QQ63",
+       "kid": "sig-2",
+       "signed_at": "2026-11-07T11:31:40Z",
+       "alg": "ed25519",
+       "val": "8yinp8YnPB-SvrnRWPqYUD7pl63YoC7UipvtkBbRN8aWL024WabYH-bqE9RQ7kJjoW9Fh0qd41IhyswLQx6ECA"
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "chain": [
+     1,
+     2
+    ],
+    "served": [
+     1,
+     2
+    ],
+    "counting": [
+     "01JC7V0000000000000000RV21"
+    ],
+    "in_force": true,
+    "owner": null,
+    "keys": [
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:26:40Z",
+      "result": "key_revoked"
+     },
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:10:00Z",
+      "result": "ok"
+     },
+     {
+      "kid": "sig-2",
+      "at": "2026-11-07T12:00:00Z",
+      "result": "ok"
+     }
+    ]
+   },
+   "then": [
+    {
+     "name": "the rotation told again with its key under another kid, with the smaller content digest",
+     "card": {
+      "id": "01JC7S0000000000000000SC01",
+      "type": "agent_card",
+      "v": 2,
+      "issuer": "agent:z6Mkw1DajvxAdY5iH9LYL3AxiqBmiC7FekzKYZ67WUu3QQ63",
+      "iat": "2026-11-07T11:30:01Z",
+      "body": {
+       "actor_type": "agent",
+       "keys": [
+        {
+         "kid": "sig-2x",
+         "purpose": "sig",
+         "alg": "ed25519",
+         "pub": "skkdlQKuKGMKK6yy4MdFEP_N0yjDNP8-E5PnWy0x59w",
+         "next_key_hash": "8UCyIlQPqzkuh3XSryTAy7KJD8QJwSV8uEwmnSxs4nU"
+        }
+       ],
+       "endpoints": [
+        {
+         "kind": "relay",
+         "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+         "url": "https://gw.example/v1"
+        }
+       ],
+       "supported": {
+        "v": [
+         1
+        ],
+        "suites": [
+         "ed25519"
+        ],
+        "content_types": [
+         "application/aep.message+json"
+        ],
+        "profiles": [
+         "discovery.v1"
+        ]
+       },
+       "policy": {
+        "visibility": "direct",
+        "contact": "open"
+       },
+       "recovery_key_hash": "iDtUs4rzaa_145Zj2dKEv03VokV4eTCHbV7dyPMprKY",
+       "prev": "kuE64hRgGA3ecJmc9cVd9aArR8XNBV6KJ2UDM71BrZ4"
+      },
+      "exp": "2026-12-07T11:30:01Z",
+      "sigs": [
+       {
+        "actor": "agent:z6Mkw1DajvxAdY5iH9LYL3AxiqBmiC7FekzKYZ67WUu3QQ63",
+        "kid": "sig-2x",
+        "signed_at": "2026-11-07T11:30:01Z",
+        "alg": "ed25519",
+        "val": "_Jb6soS7BYSt7T9ljCGbty2DIi9oq4xXyllkrB9fLCSfD6LHKe4ZY8puOmmuBk1yaYbtdqU3214JPFFbjMfCDw"
+       }
+      ]
+     },
+     "result": "unauthorized",
+     "chain": [
+      1,
+      2
+     ],
+     "counting": [
+      "01JC7V0000000000000000RV21"
+     ],
+     "in_force": true,
+     "keys": [
+      {
+       "kid": "sig-1",
+       "at": "2026-11-07T11:26:40Z",
+       "result": "key_revoked"
+      },
+      {
+       "kid": "sig-2",
+       "at": "2026-11-07T12:00:00Z",
+       "result": "ok"
+      }
+     ]
+    },
+    {
+     "name": "a second rotation by the same key that commits to another next key",
+     "card": {
+      "id": "01JC7S0000000000000000SC01",
+      "type": "agent_card",
+      "v": 2,
+      "issuer": "agent:z6Mkw1DajvxAdY5iH9LYL3AxiqBmiC7FekzKYZ67WUu3QQ63",
+      "iat": "2026-11-07T11:35:00Z",
+      "body": {
+       "actor_type": "agent",
+       "keys": [
+        {
+         "kid": "sig-2",
+         "purpose": "sig",
+         "alg": "ed25519",
+         "pub": "skkdlQKuKGMKK6yy4MdFEP_N0yjDNP8-E5PnWy0x59w",
+         "next_key_hash": "HBSbTRsb2a58oWrWxCfrDAu8Otxcp27qfhywMb8qL3g"
+        }
+       ],
+       "endpoints": [
+        {
+         "kind": "relay",
+         "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+         "url": "https://gw.example/v1"
+        }
+       ],
+       "supported": {
+        "v": [
+         1
+        ],
+        "suites": [
+         "ed25519"
+        ],
+        "content_types": [
+         "application/aep.message+json"
+        ],
+        "profiles": [
+         "discovery.v1"
+        ]
+       },
+       "policy": {
+        "visibility": "direct",
+        "contact": "open"
+       },
+       "recovery_key_hash": "iDtUs4rzaa_145Zj2dKEv03VokV4eTCHbV7dyPMprKY",
+       "prev": "kuE64hRgGA3ecJmc9cVd9aArR8XNBV6KJ2UDM71BrZ4"
+      },
+      "exp": "2026-12-07T11:35:00Z",
+      "sigs": [
+       {
+        "actor": "agent:z6Mkw1DajvxAdY5iH9LYL3AxiqBmiC7FekzKYZ67WUu3QQ63",
+        "kid": "sig-2",
+        "signed_at": "2026-11-07T11:35:00Z",
+        "alg": "ed25519",
+        "val": "IW7soqA67QfqmRFiTjTGq1gSAlg6FE2NjC0EeKQRaQfXAGNSwx_WKVU4qZZghl3VVINKnw5od97hlIMwM23aAw"
+       }
+      ]
+     },
+     "result": "conflict",
+     "chain": [
+      1
+     ],
+     "served": [
+      1
+     ],
+     "counting": [
+      "01JC7V0000000000000000RV21"
+     ]
+    },
+    {
+     "name": "the recovery version over v1, which settles the fork",
+     "card": {
+      "id": "01JC7S0000000000000000SC01",
+      "type": "agent_card",
+      "v": 2,
+      "issuer": "agent:z6Mkw1DajvxAdY5iH9LYL3AxiqBmiC7FekzKYZ67WUu3QQ63",
+      "iat": "2026-11-07T11:55:00Z",
+      "body": {
+       "actor_type": "agent",
+       "keys": [
+        {
+         "kid": "recovery-1",
+         "purpose": "recovery",
+         "alg": "ed25519",
+         "pub": "Rtybn1aE4FtiDepRIOdBZb4UmxATOHnFVm475_tTaJQ"
+        },
+        {
+         "kid": "sig-9",
+         "purpose": "sig",
+         "alg": "ed25519",
+         "pub": "_L44YyQXu1uHXUmjwCJwYzkXxgk_0B67Wf9kFuN6_gw",
+         "next_key_hash": "BHI3YMn1JNKBu0fGAVxof6BcCxIPF5jn-8NMMBGz-zE"
+        }
+       ],
+       "endpoints": [
+        {
+         "kind": "relay",
+         "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+         "url": "https://gw.example/v1"
+        }
+       ],
+       "supported": {
+        "v": [
+         1
+        ],
+        "suites": [
+         "ed25519"
+        ],
+        "content_types": [
+         "application/aep.message+json"
+        ],
+        "profiles": [
+         "discovery.v1"
+        ]
+       },
+       "policy": {
+        "visibility": "direct",
+        "contact": "open"
+       },
+       "recovery_key_hash": "n0VgMH3E8qKOTN9AJ67oOzxF1P62ahuhSnW-vJadHLM",
+       "prev": "kuE64hRgGA3ecJmc9cVd9aArR8XNBV6KJ2UDM71BrZ4"
+      },
+      "exp": "2026-12-07T11:55:00Z",
+      "sigs": [
+       {
+        "actor": "agent:z6Mkw1DajvxAdY5iH9LYL3AxiqBmiC7FekzKYZ67WUu3QQ63",
+        "kid": "recovery-1",
+        "signed_at": "2026-11-07T11:55:00Z",
+        "alg": "ed25519",
+        "val": "eBZseyyggtq23p_R3En9vON2VsDunw-JlItETtCcoKTPw3uUGIgfrl0-qNmQKwM7ZxMy7uzrEnZa-tDKzuT8CA"
+       },
+       {
+        "actor": "agent:z6Mkw1DajvxAdY5iH9LYL3AxiqBmiC7FekzKYZ67WUu3QQ63",
+        "kid": "sig-9",
+        "signed_at": "2026-11-07T11:55:00Z",
+        "alg": "ed25519",
+        "val": "uUy0eifbI4QOdKeTMl2vaECRmUZ1JbMA6S7EbLanU2kEX-giRivHD_9pEaW53pq8stmNo-VV8WOLmbeGAtKpDw"
+       }
+      ]
+     },
+     "result": "ok",
+     "chain": [
+      1,
+      2
+     ],
+     "served": [
+      1,
+      2
+     ],
+     "counting": [],
+     "in_force": true,
+     "keys": [
+      {
+       "kid": "sig-1",
+       "at": "2026-11-07T11:26:40Z",
+       "result": "ok"
+      },
+      {
+       "kid": "sig-9",
+       "at": "2026-11-07T12:00:00Z",
+       "result": "ok"
+      }
+     ]
+    },
+    {
+     "name": "the recovered key issues the revocation again",
+     "revocation": {
+      "id": "01JC7V0000000000000000RV22",
+      "type": "revocation",
+      "v": 1,
+      "issuer": "agent:z6Mkw1DajvxAdY5iH9LYL3AxiqBmiC7FekzKYZ67WUu3QQ63",
+      "iat": "2026-11-07T12:00:00Z",
+      "body": {
+       "reason": "compromise",
+       "effective_at": "2026-11-07T11:20:00Z"
+      },
+      "subject": "agent:z6Mkw1DajvxAdY5iH9LYL3AxiqBmiC7FekzKYZ67WUu3QQ63#sig-1",
+      "sigs": [
+       {
+        "actor": "agent:z6Mkw1DajvxAdY5iH9LYL3AxiqBmiC7FekzKYZ67WUu3QQ63",
+        "kid": "sig-9",
+        "signed_at": "2026-11-07T12:00:00Z",
+        "alg": "ed25519",
+        "val": "v8neX0aEBiCtto6NOrnd0oRRA5arsyOkLeb4n-_GRPTKDaQmyMcZNddGZxjDCccKh9rpFSv2LUmdhnZxT32vCg"
+       }
+      ]
+     },
+     "result": "ok",
+     "counting": [
+      "01JC7V0000000000000000RV22"
+     ],
+     "keys": [
+      {
+       "kid": "sig-1",
+       "at": "2026-11-07T11:26:40Z",
+       "result": "key_revoked"
+      },
+      {
+       "kid": "sig-1",
+       "at": "2026-11-07T11:10:00Z",
+       "result": "ok"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a_fork_of_the_owners_chain_takes_no_revocation_back",
+   "actor": "agent:z6Mkjbfb9pcnMr8Yf9Hf3tHLq6S8CNsiJB9VixBPubAqPx9S",
+   "note": "omar's Owner rotated, and its second key revoked omar's key from T0 − 3000 s: omar's v2 is void and omar has no version in force. Whoever holds a copy of that Owner key (and of omar's) then signs a second rotation of the Owner, which forks the Owner's chain at the version that introduced the key. The Owner is conflicted. Its revocation of omar's key goes on counting, because the two versions of the fork are held and list the key that signed it: omar's key stays revoked and omar stays without a version in force",
+   "chain": [
+    {
+     "id": "01JC7T0000000000000000TC01",
+     "type": "agent_card",
+     "v": 1,
+     "issuer": "agent:z6Mkjbfb9pcnMr8Yf9Hf3tHLq6S8CNsiJB9VixBPubAqPx9S",
+     "iat": "2026-11-07T11:00:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "THGz3CdRP5lL0zkf38xjALLn2vGAl5Ros05DLPFOXjU",
+        "next_key_hash": "mhY1ZtFYTX64tehkDf4NI9x65zwQ61jfnPtHvSNfTg0"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "owner": "owner:z6Mknnrc4nbrWEHfnbFMYeCBkokEJ5yrYfQsrvmb9oWdxwg1",
+      "recovery_key_hash": "E80YFNCuiC3y6py_7OgmBdIVxAn_uqPf8uLobsoj4jQ"
+     },
+     "exp": "2026-12-07T11:00:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6Mkjbfb9pcnMr8Yf9Hf3tHLq6S8CNsiJB9VixBPubAqPx9S",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:00:00Z",
+       "alg": "ed25519",
+       "val": "rF1tth6uX8s4T60hlq8LB5plpp4edThoVTZfxiCBhQNQCm042tyokz1vmO_MUZzcyMIHs3cooyyEpb84sxzHBA"
+      }
+     ]
+    },
+    {
+     "id": "01JC7T0000000000000000TC01",
+     "type": "agent_card",
+     "v": 2,
+     "issuer": "agent:z6Mkjbfb9pcnMr8Yf9Hf3tHLq6S8CNsiJB9VixBPubAqPx9S",
+     "iat": "2026-11-07T11:20:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "THGz3CdRP5lL0zkf38xjALLn2vGAl5Ros05DLPFOXjU",
+        "next_key_hash": "mhY1ZtFYTX64tehkDf4NI9x65zwQ61jfnPtHvSNfTg0"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "public",
+       "contact": "open"
+      },
+      "owner": "owner:z6Mknnrc4nbrWEHfnbFMYeCBkokEJ5yrYfQsrvmb9oWdxwg1",
+      "recovery_key_hash": "E80YFNCuiC3y6py_7OgmBdIVxAn_uqPf8uLobsoj4jQ",
+      "prev": "DPuZty6gVQJ20wurcxwnlEn7s7U0Yn1lBecEqJGJP0A"
+     },
+     "exp": "2026-12-07T11:20:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6Mkjbfb9pcnMr8Yf9Hf3tHLq6S8CNsiJB9VixBPubAqPx9S",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:20:00Z",
+       "alg": "ed25519",
+       "val": "C-ZT3fElgXALBaWvshd-2uqlIYEbEL1MAZHdWZ-z8gazWMWPYF5CzfRwOovRuq-A94Y08BdLoIpg-2zNqZbkCw"
+      }
+     ]
+    }
+   ],
+   "owner_chain": [
+    {
+     "id": "01JC7T0000000000000000TC09",
+     "type": "agent_card",
+     "v": 1,
+     "issuer": "owner:z6Mknnrc4nbrWEHfnbFMYeCBkokEJ5yrYfQsrvmb9oWdxwg1",
+     "iat": "2026-11-07T10:00:00Z",
+     "body": {
+      "actor_type": "person",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "e-KbmLoJN-rfofwbR5MfBd_OSfru6JbA9Awkp41kn-Y",
+        "next_key_hash": "ikfPVsS0IKc3_qYH-YsNznUHML63xN9hTrc5OTUh8EQ"
+       }
+      ],
+      "endpoints": [],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "PYSPu3gA7WUx_4LGtm65CW4-RjJgcwdmvbI3f1ChxJ0"
+     },
+     "exp": "2026-12-07T10:00:00Z",
+     "sigs": [
+      {
+       "actor": "owner:z6Mknnrc4nbrWEHfnbFMYeCBkokEJ5yrYfQsrvmb9oWdxwg1",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T10:00:00Z",
+       "alg": "ed25519",
+       "val": "gTQWW9vYeElzygTXzNNQm8rMu2jMktxxXnr0jiY-D3bkASw6_BxewnNP7gpTf3BSHU5sXDrhkF-KK2E0xjtyAA"
+      }
+     ]
+    },
+    {
+     "id": "01JC7T0000000000000000TC09",
+     "type": "agent_card",
+     "v": 2,
+     "issuer": "owner:z6Mknnrc4nbrWEHfnbFMYeCBkokEJ5yrYfQsrvmb9oWdxwg1",
+     "iat": "2026-11-07T10:30:00Z",
+     "body": {
+      "actor_type": "person",
+      "keys": [
+       {
+        "kid": "sig-2",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "My6-jSfLcyOzpAHBwTtd1kvMwOEOzaHCtdEaA3eaheU",
+        "next_key_hash": "w6H0gFNM_NoF8i6yJ5gLWad6uZerjJkQ8gYMxbqd_r0"
+       }
+      ],
+      "endpoints": [],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "PYSPu3gA7WUx_4LGtm65CW4-RjJgcwdmvbI3f1ChxJ0",
+      "prev": "z568Fe7Zk43nU81hgZWcbzxiaDmWoL3AdbG6gDNVAV0"
+     },
+     "exp": "2026-12-07T10:30:00Z",
+     "sigs": [
+      {
+       "actor": "owner:z6Mknnrc4nbrWEHfnbFMYeCBkokEJ5yrYfQsrvmb9oWdxwg1",
+       "kid": "sig-2",
+       "signed_at": "2026-11-07T10:30:00Z",
+       "alg": "ed25519",
+       "val": "JZK2AwEbAlonwbLB_brsK6cvDFdqqvx9j6vj1YbXziy289cu2PnkGRqP24i-4qSFroDIRozuRbDZ1pMumqyoDw"
+      }
+     ]
+    }
+   ],
+   "delegations": [],
+   "revocations": [
+    {
+     "id": "01JC7V0000000000000000RV23",
+     "type": "revocation",
+     "v": 1,
+     "issuer": "owner:z6Mknnrc4nbrWEHfnbFMYeCBkokEJ5yrYfQsrvmb9oWdxwg1",
+     "iat": "2026-11-07T11:43:20Z",
+     "body": {
+      "reason": "compromise",
+      "effective_at": "2026-11-07T11:10:00Z"
+     },
+     "subject": "agent:z6Mkjbfb9pcnMr8Yf9Hf3tHLq6S8CNsiJB9VixBPubAqPx9S#sig-1",
+     "sigs": [
+      {
+       "actor": "owner:z6Mknnrc4nbrWEHfnbFMYeCBkokEJ5yrYfQsrvmb9oWdxwg1",
+       "kid": "sig-2",
+       "signed_at": "2026-11-07T11:43:20Z",
+       "alg": "ed25519",
+       "val": "1_rz59Wl3SXGFiV41skOB7ejVVDg3Lql20uEisP_mbTAU-05XXBOMTtWZSuyzpjCSw5UNx-n6ptzbLJ8eQ5eAw"
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "chain": [
+     1,
+     2
+    ],
+    "served": [
+     1,
+     2
+    ],
+    "counting": [
+     "01JC7V0000000000000000RV23"
+    ],
+    "in_force": false,
+    "owner": "owner:z6Mknnrc4nbrWEHfnbFMYeCBkokEJ5yrYfQsrvmb9oWdxwg1",
+    "keys": [
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:05:00Z",
+      "result": "ok"
+     },
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:26:40Z",
+      "result": "key_revoked"
+     },
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T12:00:00Z",
+      "result": "key_revoked"
+     }
+    ]
+   },
+   "then": [
+    {
+     "name": "a second rotation of the Owner by its second key, which forks the Owner's chain at v 2",
+     "card": {
+      "id": "01JC7T0000000000000000TC09",
+      "type": "agent_card",
+      "v": 2,
+      "issuer": "owner:z6Mknnrc4nbrWEHfnbFMYeCBkokEJ5yrYfQsrvmb9oWdxwg1",
+      "iat": "2026-11-07T11:50:00Z",
+      "body": {
+       "actor_type": "person",
+       "keys": [
+        {
+         "kid": "sig-2",
+         "purpose": "sig",
+         "alg": "ed25519",
+         "pub": "My6-jSfLcyOzpAHBwTtd1kvMwOEOzaHCtdEaA3eaheU",
+         "next_key_hash": "taUcCDfMxF8hv0gFMNLR421EKqM09Jto2jrXYvCNoGs"
+        }
+       ],
+       "endpoints": [],
+       "supported": {
+        "v": [
+         1
+        ],
+        "suites": [
+         "ed25519"
+        ],
+        "content_types": [
+         "application/aep.message+json"
+        ]
+       },
+       "policy": {
+        "visibility": "direct",
+        "contact": "open"
+       },
+       "recovery_key_hash": "PYSPu3gA7WUx_4LGtm65CW4-RjJgcwdmvbI3f1ChxJ0",
+       "prev": "z568Fe7Zk43nU81hgZWcbzxiaDmWoL3AdbG6gDNVAV0"
+      },
+      "exp": "2026-12-07T11:50:00Z",
+      "sigs": [
+       {
+        "actor": "owner:z6Mknnrc4nbrWEHfnbFMYeCBkokEJ5yrYfQsrvmb9oWdxwg1",
+        "kid": "sig-2",
+        "signed_at": "2026-11-07T11:50:00Z",
+        "alg": "ed25519",
+        "val": "HS_pYkfQPLeRTqWo5k9kG9kpiQNxWd--LoKvwPnelpd2V-q-Gu5Pibfmf_cOyDUIpoi9i0tYyc9AIebfOjdGDA"
+       }
+      ]
+     },
+     "result": "conflict",
+     "chain": [
+      1,
+      2
+     ],
+     "counting": [
+      "01JC7V0000000000000000RV23"
+     ],
+     "in_force": false,
+     "owner": "owner:z6Mknnrc4nbrWEHfnbFMYeCBkokEJ5yrYfQsrvmb9oWdxwg1",
+     "keys": [
+      {
+       "kid": "sig-1",
+       "at": "2026-11-07T11:05:00Z",
+       "result": "ok"
+      },
+      {
+       "kid": "sig-1",
+       "at": "2026-11-07T11:26:40Z",
+       "result": "key_revoked"
+      },
+      {
+       "kid": "sig-1",
+       "at": "2026-11-07T12:00:00Z",
+       "result": "key_revoked"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a_fork_at_the_owners_first_version",
+   "actor": "agent:z6MksaGY756infX67QbEV2F2Dvoe5UrhLgLy1bs7b8QkihBN",
+   "note": "pia's Owner revoked pia's key from T0 − 3000 s with its first key. A second first version of the Owner, signed by that key with other commitments, is a fork at v 1: no version of the Owner is left below it, and the Owner has no recovery. The two forked versions are held, both list the key that signed the revocation, and the revocation goes on counting, whichever of the two a Directory saw first",
+   "chain": [
+    {
+     "id": "01JC7W0000000000000000WC01",
+     "type": "agent_card",
+     "v": 1,
+     "issuer": "agent:z6MksaGY756infX67QbEV2F2Dvoe5UrhLgLy1bs7b8QkihBN",
+     "iat": "2026-11-07T11:00:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "wvONNNr-QCVh2loKJ46KMlXg_JwuWMAgmWalif0HtjE",
+        "next_key_hash": "RI8E_8uodNuT2f0CUg2qWDqSsfILEA_3kSAqbXqT4N4"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "owner": "owner:z6MkwFzxGvEqtus2c1x3TeGMJY3tv8NM7rYp2tdDxCT2VF4b",
+      "recovery_key_hash": "M0DfVMtBxGD1LC7mETL0fnVFnLZ0V3rpcnZ_lT2tIic"
+     },
+     "exp": "2026-12-07T11:00:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6MksaGY756infX67QbEV2F2Dvoe5UrhLgLy1bs7b8QkihBN",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:00:00Z",
+       "alg": "ed25519",
+       "val": "JKy66KmgMDow4e-v92dT0U5QtwKwBmj6VHeFLfXE9Uwxvy0Yw3JYN_iVR2PMwLBL-fMjXZF0P2vWkPUkgQmbDw"
+      }
+     ]
+    },
+    {
+     "id": "01JC7W0000000000000000WC01",
+     "type": "agent_card",
+     "v": 2,
+     "issuer": "agent:z6MksaGY756infX67QbEV2F2Dvoe5UrhLgLy1bs7b8QkihBN",
+     "iat": "2026-11-07T11:20:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "wvONNNr-QCVh2loKJ46KMlXg_JwuWMAgmWalif0HtjE",
+        "next_key_hash": "RI8E_8uodNuT2f0CUg2qWDqSsfILEA_3kSAqbXqT4N4"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "public",
+       "contact": "open"
+      },
+      "owner": "owner:z6MkwFzxGvEqtus2c1x3TeGMJY3tv8NM7rYp2tdDxCT2VF4b",
+      "recovery_key_hash": "M0DfVMtBxGD1LC7mETL0fnVFnLZ0V3rpcnZ_lT2tIic",
+      "prev": "eAtIqAVEwy4CCn5noRv2WLOyz_yqCvoZ9zcWMr6Fsdo"
+     },
+     "exp": "2026-12-07T11:20:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6MksaGY756infX67QbEV2F2Dvoe5UrhLgLy1bs7b8QkihBN",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:20:00Z",
+       "alg": "ed25519",
+       "val": "axRzTVBSrxMvOyAvinP7gIz1lhf-MduyFr9yYZoSbwFL-6-imfqa22FKl264zQ6cSzPHjpKFk_f4QGenkJTSDQ"
+      }
+     ]
+    }
+   ],
+   "owner_chain": [
+    {
+     "id": "01JC7W0000000000000000WC09",
+     "type": "agent_card",
+     "v": 1,
+     "issuer": "owner:z6MkwFzxGvEqtus2c1x3TeGMJY3tv8NM7rYp2tdDxCT2VF4b",
+     "iat": "2026-11-07T10:00:00Z",
+     "body": {
+      "actor_type": "person",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "-bQ5g0ZE1JO6Umk593982t9SIEhpYugIhnusClE7krg",
+        "next_key_hash": "d9F-WHcYxz6FHSP2sEQIn1ksO3kiRk7A4gRrRpuQEHo"
+       }
+      ],
+      "endpoints": [],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "fzIVodPiD7AvdO4m_aeJvJkzNugU9Dor34DtSFJqsdU"
+     },
+     "exp": "2026-12-07T10:00:00Z",
+     "sigs": [
+      {
+       "actor": "owner:z6MkwFzxGvEqtus2c1x3TeGMJY3tv8NM7rYp2tdDxCT2VF4b",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T10:00:00Z",
+       "alg": "ed25519",
+       "val": "kZ-ULOrgu_mQ6CW04p1wg6xoF_uX5CELdFxnMWfDMX6WS0IVeHoXZGPPUH0OlY4r54YWqnTOTNcx4uPmqeUzBQ"
+      }
+     ]
+    }
+   ],
+   "delegations": [],
+   "revocations": [
+    {
+     "id": "01JC7V0000000000000000RV24",
+     "type": "revocation",
+     "v": 1,
+     "issuer": "owner:z6MkwFzxGvEqtus2c1x3TeGMJY3tv8NM7rYp2tdDxCT2VF4b",
+     "iat": "2026-11-07T11:43:20Z",
+     "body": {
+      "reason": "compromise",
+      "effective_at": "2026-11-07T11:10:00Z"
+     },
+     "subject": "agent:z6MksaGY756infX67QbEV2F2Dvoe5UrhLgLy1bs7b8QkihBN#sig-1",
+     "sigs": [
+      {
+       "actor": "owner:z6MkwFzxGvEqtus2c1x3TeGMJY3tv8NM7rYp2tdDxCT2VF4b",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:43:20Z",
+       "alg": "ed25519",
+       "val": "NsyHWmIYvGuHzCbbSd20biT1igp81qU-XZiPv6VI4iHvck-gR_qyU6qM_2arcHhHbfZ4-pBFRbHpxmLoiVSBDA"
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "chain": [
+     1,
+     2
+    ],
+    "served": [
+     1,
+     2
+    ],
+    "counting": [
+     "01JC7V0000000000000000RV24"
+    ],
+    "in_force": false,
+    "owner": "owner:z6MkwFzxGvEqtus2c1x3TeGMJY3tv8NM7rYp2tdDxCT2VF4b",
+    "keys": [
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:05:00Z",
+      "result": "ok"
+     },
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:26:40Z",
+      "result": "key_revoked"
+     },
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T12:00:00Z",
+      "result": "key_revoked"
+     }
+    ]
+   },
+   "then": [
+    {
+     "name": "a second first version of the Owner, with other commitments",
+     "card": {
+      "id": "01JC7W0000000000000000WC09",
+      "type": "agent_card",
+      "v": 1,
+      "issuer": "owner:z6MkwFzxGvEqtus2c1x3TeGMJY3tv8NM7rYp2tdDxCT2VF4b",
+      "iat": "2026-11-07T11:50:00Z",
+      "body": {
+       "actor_type": "person",
+       "keys": [
+        {
+         "kid": "sig-1",
+         "purpose": "sig",
+         "alg": "ed25519",
+         "pub": "-bQ5g0ZE1JO6Umk593982t9SIEhpYugIhnusClE7krg",
+         "next_key_hash": "IG9B1h9VwvCxZn0AEs-nh0UN8JqeWvvIBcXT3S2lMM8"
+        }
+       ],
+       "endpoints": [],
+       "supported": {
+        "v": [
+         1
+        ],
+        "suites": [
+         "ed25519"
+        ],
+        "content_types": [
+         "application/aep.message+json"
+        ]
+       },
+       "policy": {
+        "visibility": "direct",
+        "contact": "open"
+       },
+       "recovery_key_hash": "fcom8CZ1ijspSeyBB0-dxCLr4jXs_1ewbc7lcI8n5-c"
+      },
+      "exp": "2026-12-07T11:50:00Z",
+      "sigs": [
+       {
+        "actor": "owner:z6MkwFzxGvEqtus2c1x3TeGMJY3tv8NM7rYp2tdDxCT2VF4b",
+        "kid": "sig-1",
+        "signed_at": "2026-11-07T11:50:00Z",
+        "alg": "ed25519",
+        "val": "0Tk5Kpwg_sQONBMBtrPjv1OBXss586TUfs9zQmIdqY0OjUB6ZbDk69sxQ0-Ibb1Jrg5LnK9nqBLzS-Tus1vxDQ"
+       }
+      ]
+     },
+     "result": "conflict",
+     "chain": [
+      1,
+      2
+     ],
+     "counting": [
+      "01JC7V0000000000000000RV24"
+     ],
+     "in_force": false,
+     "owner": "owner:z6MkwFzxGvEqtus2c1x3TeGMJY3tv8NM7rYp2tdDxCT2VF4b",
+     "keys": [
+      {
+       "kid": "sig-1",
+       "at": "2026-11-07T11:05:00Z",
+       "result": "ok"
+      },
+      {
+       "kid": "sig-1",
+       "at": "2026-11-07T11:26:40Z",
+       "result": "key_revoked"
+      },
+      {
+       "kid": "sig-1",
+       "at": "2026-11-07T12:00:00Z",
+       "result": "key_revoked"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a_recovery_takes_the_kid_of_a_key_it_discards",
+   "actor": "agent:z6Mko6CkAtZEMth5zj3LFBphfj2ncN9ooWppSSQfsMPAauxS",
+   "note": "quinn's rotation key, listed as sig-2, revoked her first key from T0 − 2400 s. A recovery version over v1 discards the rotation and lists its own new key under the kid sig-2. A Directory holds a revocation for as long as it holds a version that lists the key which signed it: the revocation leaves with the rotation, so the kid sig-2, which now names another key, finds no revocation to count. Offered again it is refused, as at a Directory that took the recovery first. The recovered key issues it again",
+   "chain": [
+    {
+     "id": "01JC7Y0000000000000000YC01",
+     "type": "agent_card",
+     "v": 1,
+     "issuer": "agent:z6Mko6CkAtZEMth5zj3LFBphfj2ncN9ooWppSSQfsMPAauxS",
+     "iat": "2026-11-07T11:00:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "gFRA7kgFH8gupk2QWsq_8NIXgPf8q6aQDg5BOHsdSlc",
+        "next_key_hash": "9NJwt3HkWJ9tWniUP1WXoPRdTp2jNqj7UsI9t_YrzfM"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "apGSiuBRajQmEi6Z8hnHgHaTLNfcewVd9ADnc9Uwx-Q"
+     },
+     "exp": "2026-12-07T11:00:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6Mko6CkAtZEMth5zj3LFBphfj2ncN9ooWppSSQfsMPAauxS",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:00:00Z",
+       "alg": "ed25519",
+       "val": "dn_IoBicih-_1fRfLYItiYj4AfLqEFCdeEGdcn2HElVabbU6cYGw93SRJ4MCtTVPYLob2mAEst7prfhVkMJIBw"
+      }
+     ]
+    },
+    {
+     "id": "01JC7Y0000000000000000YC01",
+     "type": "agent_card",
+     "v": 2,
+     "issuer": "agent:z6Mko6CkAtZEMth5zj3LFBphfj2ncN9ooWppSSQfsMPAauxS",
+     "iat": "2026-11-07T11:30:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-2",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "eyQvl3i7-dG6o4qAJiaL5VZt_zQeWbs3mNtHHEyygvo",
+        "next_key_hash": "cnhWLFICBjkSgESDNhHAgeN6XQ16O_MLgvgZDGFzHFU"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "apGSiuBRajQmEi6Z8hnHgHaTLNfcewVd9ADnc9Uwx-Q",
+      "prev": "28voyS98H40Yzz5k_uAkkGEqNW8OqlmDYivb8dVkEV0"
+     },
+     "exp": "2026-12-07T11:30:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6Mko6CkAtZEMth5zj3LFBphfj2ncN9ooWppSSQfsMPAauxS",
+       "kid": "sig-2",
+       "signed_at": "2026-11-07T11:30:00Z",
+       "alg": "ed25519",
+       "val": "SaH_mznfV4nHlJo8nHFUWZ8lHoFGHcXpUjtkEfqZoQN1MBoQoSR9THHt-pU6IUku31aHyo-btjh1UBp4pzmtDQ"
+      }
+     ]
+    }
+   ],
+   "delegations": [],
+   "revocations": [
+    {
+     "id": "01JC7V0000000000000000RV25",
+     "type": "revocation",
+     "v": 1,
+     "issuer": "agent:z6Mko6CkAtZEMth5zj3LFBphfj2ncN9ooWppSSQfsMPAauxS",
+     "iat": "2026-11-07T11:31:40Z",
+     "body": {
+      "reason": "compromise",
+      "effective_at": "2026-11-07T11:20:00Z"
+     },
+     "subject": "agent:z6Mko6CkAtZEMth5zj3LFBphfj2ncN9ooWppSSQfsMPAauxS#sig-1",
+     "sigs": [
+      {
+       "actor": "agent:z6Mko6CkAtZEMth5zj3LFBphfj2ncN9ooWppSSQfsMPAauxS",
+       "kid": "sig-2",
+       "signed_at": "2026-11-07T11:31:40Z",
+       "alg": "ed25519",
+       "val": "JDMYcwEVDHTVk8f1fpuD9ksuqY3ublTSWA3-2zNG2vdidO3o0C-qKA037KVZo0e78e66KIEdCkHTRkqNEYxMDA"
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "chain": [
+     1,
+     2
+    ],
+    "served": [
+     1,
+     2
+    ],
+    "counting": [
+     "01JC7V0000000000000000RV25"
+    ],
+    "in_force": true,
+    "owner": null,
+    "keys": [
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:26:40Z",
+      "result": "key_revoked"
+     },
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:10:00Z",
+      "result": "ok"
+     }
+    ]
+   },
+   "then": [
+    {
+     "name": "the recovery version over v1, its new key listed as sig-2",
+     "card": {
+      "id": "01JC7Y0000000000000000YC01",
+      "type": "agent_card",
+      "v": 2,
+      "issuer": "agent:z6Mko6CkAtZEMth5zj3LFBphfj2ncN9ooWppSSQfsMPAauxS",
+      "iat": "2026-11-07T11:55:00Z",
+      "body": {
+       "actor_type": "agent",
+       "keys": [
+        {
+         "kid": "recovery-1",
+         "purpose": "recovery",
+         "alg": "ed25519",
+         "pub": "JZFFrSZVIZt2g3Z2ujG5d5A1_6qIxFelldIuSjdFJ8I"
+        },
+        {
+         "kid": "sig-2",
+         "purpose": "sig",
+         "alg": "ed25519",
+         "pub": "yn11tOodWoYapYOEBngt_GLN7nsFmjNPDaFT1ZOGoJo",
+         "next_key_hash": "1dphHvHY6RcHNBooPfX0qf7L_3q9s4CEOkAA9O7ZXLQ"
+        }
+       ],
+       "endpoints": [
+        {
+         "kind": "relay",
+         "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+         "url": "https://gw.example/v1"
+        }
+       ],
+       "supported": {
+        "v": [
+         1
+        ],
+        "suites": [
+         "ed25519"
+        ],
+        "content_types": [
+         "application/aep.message+json"
+        ],
+        "profiles": [
+         "discovery.v1"
+        ]
+       },
+       "policy": {
+        "visibility": "direct",
+        "contact": "open"
+       },
+       "recovery_key_hash": "_l4ni1S8mjv9R43HDcsoojyZOqBtWeZ3toEsSMpohvU",
+       "prev": "28voyS98H40Yzz5k_uAkkGEqNW8OqlmDYivb8dVkEV0"
+      },
+      "exp": "2026-12-07T11:55:00Z",
+      "sigs": [
+       {
+        "actor": "agent:z6Mko6CkAtZEMth5zj3LFBphfj2ncN9ooWppSSQfsMPAauxS",
+        "kid": "recovery-1",
+        "signed_at": "2026-11-07T11:55:00Z",
+        "alg": "ed25519",
+        "val": "3Ob_9ij5wIcRePTZzYL01ATEjdWRDJzxKhC4BSk3kcxS_-Zeh98VKerE7Thv7jvcJrxMjRXdZR2RAPGdWV0oDg"
+       },
+       {
+        "actor": "agent:z6Mko6CkAtZEMth5zj3LFBphfj2ncN9ooWppSSQfsMPAauxS",
+        "kid": "sig-2",
+        "signed_at": "2026-11-07T11:55:00Z",
+        "alg": "ed25519",
+        "val": "SddVMXyp7j8LVC7W9hYBvdaJryDWyCxwRv0vL4qxfvqjQEqcwVCdV8yxE99LHeA4bV35hQxED2SujOB1038YBw"
+       }
+      ]
+     },
+     "result": "ok",
+     "chain": [
+      1,
+      2
+     ],
+     "served": [
+      1,
+      2
+     ],
+     "counting": [],
+     "in_force": true,
+     "keys": [
+      {
+       "kid": "sig-1",
+       "at": "2026-11-07T11:26:40Z",
+       "result": "ok"
+      },
+      {
+       "kid": "sig-2",
+       "at": "2026-11-07T11:43:20Z",
+       "result": "unauthorized"
+      },
+      {
+       "kid": "sig-2",
+       "at": "2026-11-07T12:00:00Z",
+       "result": "ok"
+      }
+     ]
+    },
+    {
+     "name": "the revocation that the discarded key signed, offered again",
+     "revocation": {
+      "id": "01JC7V0000000000000000RV25",
+      "type": "revocation",
+      "v": 1,
+      "issuer": "agent:z6Mko6CkAtZEMth5zj3LFBphfj2ncN9ooWppSSQfsMPAauxS",
+      "iat": "2026-11-07T11:31:40Z",
+      "body": {
+       "reason": "compromise",
+       "effective_at": "2026-11-07T11:20:00Z"
+      },
+      "subject": "agent:z6Mko6CkAtZEMth5zj3LFBphfj2ncN9ooWppSSQfsMPAauxS#sig-1",
+      "sigs": [
+       {
+        "actor": "agent:z6Mko6CkAtZEMth5zj3LFBphfj2ncN9ooWppSSQfsMPAauxS",
+        "kid": "sig-2",
+        "signed_at": "2026-11-07T11:31:40Z",
+        "alg": "ed25519",
+        "val": "JDMYcwEVDHTVk8f1fpuD9ksuqY3ublTSWA3-2zNG2vdidO3o0C-qKA037KVZo0e78e66KIEdCkHTRkqNEYxMDA"
+       }
+      ]
+     },
+     "result": "unauthorized",
+     "counting": [],
+     "keys": [
+      {
+       "kid": "sig-1",
+       "at": "2026-11-07T11:26:40Z",
+       "result": "ok"
+      }
+     ]
+    },
+    {
+     "name": "the recovered key issues the revocation again",
+     "revocation": {
+      "id": "01JC7V0000000000000000RV26",
+      "type": "revocation",
+      "v": 1,
+      "issuer": "agent:z6Mko6CkAtZEMth5zj3LFBphfj2ncN9ooWppSSQfsMPAauxS",
+      "iat": "2026-11-07T12:00:00Z",
+      "body": {
+       "reason": "compromise",
+       "effective_at": "2026-11-07T11:20:00Z"
+      },
+      "subject": "agent:z6Mko6CkAtZEMth5zj3LFBphfj2ncN9ooWppSSQfsMPAauxS#sig-1",
+      "sigs": [
+       {
+        "actor": "agent:z6Mko6CkAtZEMth5zj3LFBphfj2ncN9ooWppSSQfsMPAauxS",
+        "kid": "sig-2",
+        "signed_at": "2026-11-07T12:00:00Z",
+        "alg": "ed25519",
+        "val": "BRcyUOsFMGBOKHW2tSeOOG-bx67iEGS3zRYJ68p2XGR6R6OcounroaV95bnfWQl2adnEd4p_PwuCa1vq9bcJDA"
+       }
+      ]
+     },
+     "result": "ok",
+     "counting": [
+      "01JC7V0000000000000000RV26"
+     ],
+     "keys": [
+      {
+       "kid": "sig-1",
+       "at": "2026-11-07T11:26:40Z",
+       "result": "key_revoked"
+      },
+      {
+       "kid": "sig-1",
+       "at": "2026-11-07T11:10:00Z",
+       "result": "ok"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a_copy_of_a_held_version_changes_nothing",
+   "actor": "agent:z6Mkm4mF7rgbpGsPgQtBd6e7QBioSZYLuFWhGYRR6rPmfXPD",
+   "note": "rosa's key is revoked from T0 − 1800 s. Her v2 is dated T0 − 1700 s and was registered with a signature made then, so it is void and rosa has no version in force. Whoever holds a copy of the key signs the same content again with a signature dated T0 − 1900 s, which lies inside the 300 s before the version's iat and before the moment of the revocation. A Directory holds a version with the signature it took it with, and a copy of a version it holds changes nothing of it: v2 stays void. The same holds for a revocation that is told again with another signature",
+   "chain": [
+    {
+     "id": "01JC7Z0000000000000000ZC01",
+     "type": "agent_card",
+     "v": 1,
+     "issuer": "agent:z6Mkm4mF7rgbpGsPgQtBd6e7QBioSZYLuFWhGYRR6rPmfXPD",
+     "iat": "2026-11-07T11:00:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "Yj53CxcZdgz_0q_zlV7lKEPJcl0OmRgm1QuKUBI2jnA",
+        "next_key_hash": "LHssCOeKCi3Klnsewn27r-6f9yngYPKguUNNid57wg0"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "9k_a7DGv2rNdKKhsbqNlu8twD-fE0R1N3D_Xr5uM7qo"
+     },
+     "exp": "2026-12-07T11:00:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6Mkm4mF7rgbpGsPgQtBd6e7QBioSZYLuFWhGYRR6rPmfXPD",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:00:00Z",
+       "alg": "ed25519",
+       "val": "euv2TNGECPPX0krx95F7Uc6ryA00M8FdAIh4kjrvmHKKBaYkBgveTiOVYg0v0S6RSr-8M6qYXmuCoomUFl3EBA"
+      }
+     ]
+    },
+    {
+     "id": "01JC7Z0000000000000000ZC01",
+     "type": "agent_card",
+     "v": 2,
+     "issuer": "agent:z6Mkm4mF7rgbpGsPgQtBd6e7QBioSZYLuFWhGYRR6rPmfXPD",
+     "iat": "2026-11-07T11:31:40Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "Yj53CxcZdgz_0q_zlV7lKEPJcl0OmRgm1QuKUBI2jnA",
+        "next_key_hash": "LHssCOeKCi3Klnsewn27r-6f9yngYPKguUNNid57wg0"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "public",
+       "contact": "open"
+      },
+      "recovery_key_hash": "9k_a7DGv2rNdKKhsbqNlu8twD-fE0R1N3D_Xr5uM7qo",
+      "prev": "RuWLYZPXX1p7CtDXayErNuH8UKJGSo2Phm1VZKprj-4"
+     },
+     "exp": "2026-12-07T11:31:40Z",
+     "sigs": [
+      {
+       "actor": "agent:z6Mkm4mF7rgbpGsPgQtBd6e7QBioSZYLuFWhGYRR6rPmfXPD",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:31:40Z",
+       "alg": "ed25519",
+       "val": "R2Kz2wsUrjaJhzvpSwzhHRY3w2klccxjbIQ-3LPZw9OR9o7W7YPXOAC6D7oTu1-vUu1EUUW3wMfhRJuOsLS_BA"
+      }
+     ]
+    }
+   ],
+   "delegations": [],
+   "revocations": [
+    {
+     "id": "01JC7V0000000000000000RV27",
+     "type": "revocation",
+     "v": 1,
+     "issuer": "agent:z6Mkm4mF7rgbpGsPgQtBd6e7QBioSZYLuFWhGYRR6rPmfXPD",
+     "iat": "2026-11-07T12:00:00Z",
+     "body": {
+      "reason": "compromise",
+      "effective_at": "2026-11-07T11:30:00Z"
+     },
+     "subject": "agent:z6Mkm4mF7rgbpGsPgQtBd6e7QBioSZYLuFWhGYRR6rPmfXPD#sig-1",
+     "sigs": [
+      {
+       "actor": "agent:z6Mkm4mF7rgbpGsPgQtBd6e7QBioSZYLuFWhGYRR6rPmfXPD",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T12:00:00Z",
+       "alg": "ed25519",
+       "val": "NM2O1aZUNuRXiYXjaXg8dbiDkcZnyNverT7UTO8G0vL8Hl1AMunh83Gmpuv1e4GFW3uT8IOMT3nQAupWrG8XCQ"
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "chain": [
+     1,
+     2
+    ],
+    "served": [
+     1,
+     2
+    ],
+    "counting": [
+     "01JC7V0000000000000000RV27"
+    ],
+    "in_force": false,
+    "owner": null,
+    "keys": [
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:26:40Z",
+      "result": "ok"
+     },
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:30:50Z",
+      "result": "key_revoked"
+     }
+    ]
+   },
+   "then": [
+    {
+     "name": "v2 again, the same content, with a signature that the key dates before effective_at",
+     "card": {
+      "id": "01JC7Z0000000000000000ZC01",
+      "type": "agent_card",
+      "v": 2,
+      "issuer": "agent:z6Mkm4mF7rgbpGsPgQtBd6e7QBioSZYLuFWhGYRR6rPmfXPD",
+      "iat": "2026-11-07T11:31:40Z",
+      "body": {
+       "actor_type": "agent",
+       "keys": [
+        {
+         "kid": "sig-1",
+         "purpose": "sig",
+         "alg": "ed25519",
+         "pub": "Yj53CxcZdgz_0q_zlV7lKEPJcl0OmRgm1QuKUBI2jnA",
+         "next_key_hash": "LHssCOeKCi3Klnsewn27r-6f9yngYPKguUNNid57wg0"
+        }
+       ],
+       "endpoints": [
+        {
+         "kind": "relay",
+         "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+         "url": "https://gw.example/v1"
+        }
+       ],
+       "supported": {
+        "v": [
+         1
+        ],
+        "suites": [
+         "ed25519"
+        ],
+        "content_types": [
+         "application/aep.message+json"
+        ],
+        "profiles": [
+         "discovery.v1"
+        ]
+       },
+       "policy": {
+        "visibility": "public",
+        "contact": "open"
+       },
+       "recovery_key_hash": "9k_a7DGv2rNdKKhsbqNlu8twD-fE0R1N3D_Xr5uM7qo",
+       "prev": "RuWLYZPXX1p7CtDXayErNuH8UKJGSo2Phm1VZKprj-4"
+      },
+      "exp": "2026-12-07T11:31:40Z",
+      "sigs": [
+       {
+        "actor": "agent:z6Mkm4mF7rgbpGsPgQtBd6e7QBioSZYLuFWhGYRR6rPmfXPD",
+        "kid": "sig-1",
+        "signed_at": "2026-11-07T11:28:20Z",
+        "alg": "ed25519",
+        "val": "NClqBXwON4mycTPBKiL2nn_RrR84_Yy4W5DgoaNCoPbGstxWcDyMoCuB5csSAU1Xt-tjDzQRGUhng2-ncdHYAw"
+       }
+      ]
+     },
+     "result": "ok",
+     "chain": [
+      1,
+      2
+     ],
+     "counting": [
+      "01JC7V0000000000000000RV27"
+     ],
+     "in_force": false,
+     "keys": [
+      {
+       "kid": "sig-1",
+       "at": "2026-11-07T11:30:50Z",
+       "result": "key_revoked"
+      }
+     ]
+    },
+    {
+     "name": "the revocation again, with another signature of its issuer",
+     "revocation": {
+      "id": "01JC7V0000000000000000RV27",
+      "type": "revocation",
+      "v": 1,
+      "issuer": "agent:z6Mkm4mF7rgbpGsPgQtBd6e7QBioSZYLuFWhGYRR6rPmfXPD",
+      "iat": "2026-11-07T12:00:00Z",
+      "body": {
+       "reason": "compromise",
+       "effective_at": "2026-11-07T11:30:00Z"
+      },
+      "subject": "agent:z6Mkm4mF7rgbpGsPgQtBd6e7QBioSZYLuFWhGYRR6rPmfXPD#sig-1",
+      "sigs": [
+       {
+        "actor": "agent:z6Mkm4mF7rgbpGsPgQtBd6e7QBioSZYLuFWhGYRR6rPmfXPD",
+        "kid": "sig-1",
+        "signed_at": "2026-11-07T11:59:00Z",
+        "alg": "ed25519",
+        "val": "fbyJZpvNxn_-2g-0tWNOluYLrIfahhVYivPR36YWnVHrgjgeX7eHMbIEREQs5i-7c6Dis2eUex0K2UiXOPnHCA"
+       }
+      ]
+     },
+     "result": "ok",
+     "counting": [
+      "01JC7V0000000000000000RV27"
+     ],
+     "in_force": false
+    }
+   ]
+  },
+  {
+   "name": "two_records_under_one_reference",
+   "actor": "agent:z6Mks4KonfKwV9yjEK7UiHyKvJNrkt4G4Vx389FM5tg2YDjy",
+   "note": "A Home Gateway answers conflict to a second Record under a reference it holds. A Directory that is handed two such Records by two other Directories holds both. sven's key signed two revocations of itself under one reference, from T0 − 600 s and from T0 − 2000 s: both count, and the earlier moment decides, so no Record takes the place of a revocation. It also signed two delegations of the device dev-4 under one reference, one before the moment the key is revoked from and one after it: the device verifies only when every delegation held under the reference its entry names grants it, so it verifies nothing, whichever of the two a Directory took first",
+   "chain": [
+    {
+     "id": "01JC7S0000000000000000SV01",
+     "type": "agent_card",
+     "v": 1,
+     "issuer": "agent:z6Mks4KonfKwV9yjEK7UiHyKvJNrkt4G4Vx389FM5tg2YDjy",
+     "iat": "2026-11-07T11:00:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "u0fTPXd7RVm7kX0YJYJ0IcSmsblzfxLhxY6kMFr4i3Q",
+        "next_key_hash": "Ggmmobhc7Hd4e6bOJvGFAKJDSGXO4E15xppIGIj1L_8"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "6X2vp7AZisIX1DAhUPOHNHWbZq9olPBpbI0fqfogCE0"
+     },
+     "exp": "2026-12-07T11:00:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6Mks4KonfKwV9yjEK7UiHyKvJNrkt4G4Vx389FM5tg2YDjy",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:00:00Z",
+       "alg": "ed25519",
+       "val": "mRlGncZqS8Zp6urwgfWCVrjkfwlj6otpX1rx03Lc2El9_vK94WB368-VdJJaAVNBu-rf5VgyvKwqL-n7kkuNCg"
+      }
+     ]
+    },
+    {
+     "id": "01JC7S0000000000000000SV01",
+     "type": "agent_card",
+     "v": 2,
+     "issuer": "agent:z6Mks4KonfKwV9yjEK7UiHyKvJNrkt4G4Vx389FM5tg2YDjy",
+     "iat": "2026-11-07T11:10:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "dev-4",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "ujthHiiCwbaqSyrj7HjqBzbjrZkjg1NFAXFQekufFbU",
+        "delegation": "agent:z6Mks4KonfKwV9yjEK7UiHyKvJNrkt4G4Vx389FM5tg2YDjy/01JC7D0000000000000000DL07@1",
+        "valid_from": "2026-11-07T11:10:00Z"
+       },
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "u0fTPXd7RVm7kX0YJYJ0IcSmsblzfxLhxY6kMFr4i3Q",
+        "next_key_hash": "Ggmmobhc7Hd4e6bOJvGFAKJDSGXO4E15xppIGIj1L_8"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "6X2vp7AZisIX1DAhUPOHNHWbZq9olPBpbI0fqfogCE0",
+      "prev": "yWwd12OwEu6ahVBm7HKHYYfbqBCuRwCN8SNY3bJ83yI"
+     },
+     "exp": "2026-12-07T11:10:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6Mks4KonfKwV9yjEK7UiHyKvJNrkt4G4Vx389FM5tg2YDjy",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:10:00Z",
+       "alg": "ed25519",
+       "val": "RQTGWtIOuVb2-pMwjQUgJJ3LILmAj6DRkBTndflKJmTx375YiiFFTJmqHw17gcz9rk8Om_3B5jwcPnIf1VUXAg"
+      }
+     ]
+    }
+   ],
+   "delegations": [
+    {
+     "id": "01JC7D0000000000000000DL07",
+     "type": "delegation",
+     "v": 1,
+     "issuer": "agent:z6Mks4KonfKwV9yjEK7UiHyKvJNrkt4G4Vx389FM5tg2YDjy",
+     "iat": "2026-11-07T11:10:00Z",
+     "body": {
+      "scope": [
+       "represent:agent:z6Mks4KonfKwV9yjEK7UiHyKvJNrkt4G4Vx389FM5tg2YDjy"
+      ],
+      "key_kid": "dev-4"
+     },
+     "subject": "agent:z6Mks4KonfKwV9yjEK7UiHyKvJNrkt4G4Vx389FM5tg2YDjy",
+     "sigs": [
+      {
+       "actor": "agent:z6Mks4KonfKwV9yjEK7UiHyKvJNrkt4G4Vx389FM5tg2YDjy",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:10:00Z",
+       "alg": "ed25519",
+       "val": "L_t20OL_X33sUqqZc9S-PqQE1yRg2H1jIl8eAZjYYcj_7hDNghn0TRh1NL-RBeHA8NnlfSpfqICoZ5SIMeyyBQ"
+      }
+     ]
+    },
+    {
+     "id": "01JC7D0000000000000000DL07",
+     "type": "delegation",
+     "v": 1,
+     "issuer": "agent:z6Mks4KonfKwV9yjEK7UiHyKvJNrkt4G4Vx389FM5tg2YDjy",
+     "iat": "2026-11-07T11:35:00Z",
+     "body": {
+      "scope": [
+       "represent:agent:z6Mks4KonfKwV9yjEK7UiHyKvJNrkt4G4Vx389FM5tg2YDjy"
+      ],
+      "key_kid": "dev-4"
+     },
+     "subject": "agent:z6Mks4KonfKwV9yjEK7UiHyKvJNrkt4G4Vx389FM5tg2YDjy",
+     "sigs": [
+      {
+       "actor": "agent:z6Mks4KonfKwV9yjEK7UiHyKvJNrkt4G4Vx389FM5tg2YDjy",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:35:00Z",
+       "alg": "ed25519",
+       "val": "3ecTl-Mr5JB_4cMKk3h42C1ZbLTfxMB3JqCKDxkz-4ZgGsVzxBRW_38fPHm_d5xidbSq4cpoA2fgj-LEr3AhDg"
+      }
+     ]
+    }
+   ],
+   "revocations": [
+    {
+     "id": "01JC7V0000000000000000RV28",
+     "type": "revocation",
+     "v": 1,
+     "issuer": "agent:z6Mks4KonfKwV9yjEK7UiHyKvJNrkt4G4Vx389FM5tg2YDjy",
+     "iat": "2026-11-07T12:00:00Z",
+     "body": {
+      "reason": "compromise",
+      "effective_at": "2026-11-07T11:50:00Z"
+     },
+     "subject": "agent:z6Mks4KonfKwV9yjEK7UiHyKvJNrkt4G4Vx389FM5tg2YDjy#sig-1",
+     "sigs": [
+      {
+       "actor": "agent:z6Mks4KonfKwV9yjEK7UiHyKvJNrkt4G4Vx389FM5tg2YDjy",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T12:00:00Z",
+       "alg": "ed25519",
+       "val": "8zusaQbAxnDRF50kgb45eViwTIwKmma3gmJ2esRY7NNmcZxCEFvO7DZF3dbrBvevQLHm-sxu_HEfDO7C9vX_Cg"
+      }
+     ]
+    },
+    {
+     "id": "01JC7V0000000000000000RV28",
+     "type": "revocation",
+     "v": 1,
+     "issuer": "agent:z6Mks4KonfKwV9yjEK7UiHyKvJNrkt4G4Vx389FM5tg2YDjy",
+     "iat": "2026-11-07T12:00:00Z",
+     "body": {
+      "reason": "compromise",
+      "effective_at": "2026-11-07T11:26:40Z"
+     },
+     "subject": "agent:z6Mks4KonfKwV9yjEK7UiHyKvJNrkt4G4Vx389FM5tg2YDjy#sig-1",
+     "sigs": [
+      {
+       "actor": "agent:z6Mks4KonfKwV9yjEK7UiHyKvJNrkt4G4Vx389FM5tg2YDjy",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T12:00:00Z",
+       "alg": "ed25519",
+       "val": "Po-SkOhe0wEIaUFqtHZkjSCpKtDz3BjYVTKAbatCeqlnY95X5ckNr1nD0smVnuHJQgz6bMIP_xty8VvDIoWfBg"
+      }
+     ]
+    }
+   ],
+   "expect": {
+    "chain": [
+     1,
+     2
+    ],
+    "served": [
+     1,
+     2
+    ],
+    "counting": [
+     "01JC7V0000000000000000RV28",
+     "01JC7V0000000000000000RV28"
+    ],
+    "in_force": true,
+    "owner": null,
+    "keys": [
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:18:20Z",
+      "result": "ok"
+     },
+     {
+      "kid": "sig-1",
+      "at": "2026-11-07T11:43:20Z",
+      "result": "key_revoked"
+     },
+     {
+      "kid": "dev-4",
+      "at": "2026-11-07T11:18:20Z",
+      "result": "key_revoked"
+     },
+     {
+      "kid": "dev-4",
+      "at": "2026-11-07T11:43:20Z",
+      "result": "key_revoked"
+     }
+    ]
+   },
+   "then": []
+  }
+ ],
+ "refused": [
+  {
+   "name": "a revocation signed by a device key",
+   "actor": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+   "chain": [
+    {
+     "id": "01JC7D0000000000000000DC01",
+     "type": "agent_card",
+     "v": 1,
+     "issuer": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+     "iat": "2026-11-07T11:00:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "k9ufLuD3456UL7WUQRkL8gucQ8_MigUaFSSZzzkrejc",
+        "next_key_hash": "tTYkE20XmpVN5W3Fsq5TPf0XmXlcF93BmZJ36KdlO80"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "SJK0ylvyypmr3vgHpQp-Y3IpP5UzNUFcsjMO7sW2_tE"
+     },
+     "exp": "2026-12-07T11:00:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:00:00Z",
+       "alg": "ed25519",
+       "val": "BlCBjOSAKqojq2nJWGZRedWy2nlo-fmpdE8zETZ6vRHLsevsZj4CRj4l1yuurVzLuAoHrrrTtt3nquILxk8uDw"
+      }
+     ]
+    },
+    {
+     "id": "01JC7D0000000000000000DC01",
+     "type": "agent_card",
+     "v": 2,
+     "issuer": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+     "iat": "2026-11-07T11:20:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "dev-0",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "EAupC1U8yyP_E9UIwforM8grK9aFiaBAOfoFLxpwLms",
+        "delegation": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6/01JC7D0000000000000000DL02@1",
+        "valid_from": "2026-11-07T11:20:00Z"
+       },
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "k9ufLuD3456UL7WUQRkL8gucQ8_MigUaFSSZzzkrejc",
+        "next_key_hash": "tTYkE20XmpVN5W3Fsq5TPf0XmXlcF93BmZJ36KdlO80"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "SJK0ylvyypmr3vgHpQp-Y3IpP5UzNUFcsjMO7sW2_tE",
+      "prev": "tWGh0FlHoc_e1jfqGWmRab-rTf6IYVDLBjKf3w1tnfM"
+     },
+     "exp": "2026-12-07T11:20:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:20:00Z",
+       "alg": "ed25519",
+       "val": "okOygNLCNFMgEWArdEN1Wicpn2y6uNhkE-Z-3JjzLsQxzuFaEd1xDv4I2r5PqU5Gtc1L3aX4FpVJ7KODpT1WCA"
+      }
+     ]
+    }
+   ],
+   "delegations": [
+    {
+     "id": "01JC7D0000000000000000DL02",
+     "type": "delegation",
+     "v": 1,
+     "issuer": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+     "iat": "2026-11-07T11:20:00Z",
+     "body": {
+      "scope": [
+       "represent:agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6"
+      ],
+      "key_kid": "dev-0"
+     },
+     "subject": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+     "sigs": [
+      {
+       "actor": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:20:00Z",
+       "alg": "ed25519",
+       "val": "vAGps6kK3dEBBWWl8eiRTu5LGZVLVxY_WT1HbI3RQXbsuAn1tmyctr3n9VAP5iYWuG-WtHuTAhhxQORv8q9XDw"
+      }
+     ]
+    }
+   ],
+   "revocation": {
+    "id": "01JC7V0000000000000000RV17",
+    "type": "revocation",
+    "v": 1,
+    "issuer": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+    "iat": "2026-11-07T11:26:40Z",
+    "body": {
+     "reason": "compromise",
+     "effective_at": "2026-11-07T11:10:00Z"
+    },
+    "subject": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6#sig-1",
+    "sigs": [
+     {
+      "actor": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+      "kid": "dev-0",
+      "signed_at": "2026-11-07T11:26:40Z",
+      "alg": "ed25519",
+      "val": "9ARk1wSP_MJSCxXut0d23if3ykKXgPRYLcZHKEPkUhkElhCFgGorn0BZAX9354HIAZHlYS_gCPOqiVVk9EwhAw"
+     }
+    ]
+   },
+   "expected_error": "unauthorized",
+   "note": "a revocation is signed by a primary key of its issuer, as a Card version is (§11.5)"
+  },
+  {
+   "name": "a revocation whose signature is dated before its issuer's first version",
+   "actor": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+   "chain": [
+    {
+     "id": "01JC7D0000000000000000DC01",
+     "type": "agent_card",
+     "v": 1,
+     "issuer": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+     "iat": "2026-11-07T11:00:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "k9ufLuD3456UL7WUQRkL8gucQ8_MigUaFSSZzzkrejc",
+        "next_key_hash": "tTYkE20XmpVN5W3Fsq5TPf0XmXlcF93BmZJ36KdlO80"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "SJK0ylvyypmr3vgHpQp-Y3IpP5UzNUFcsjMO7sW2_tE"
+     },
+     "exp": "2026-12-07T11:00:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:00:00Z",
+       "alg": "ed25519",
+       "val": "BlCBjOSAKqojq2nJWGZRedWy2nlo-fmpdE8zETZ6vRHLsevsZj4CRj4l1yuurVzLuAoHrrrTtt3nquILxk8uDw"
+      }
+     ]
+    },
+    {
+     "id": "01JC7D0000000000000000DC01",
+     "type": "agent_card",
+     "v": 2,
+     "issuer": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+     "iat": "2026-11-07T11:20:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "dev-0",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "EAupC1U8yyP_E9UIwforM8grK9aFiaBAOfoFLxpwLms",
+        "delegation": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6/01JC7D0000000000000000DL02@1",
+        "valid_from": "2026-11-07T11:20:00Z"
+       },
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "k9ufLuD3456UL7WUQRkL8gucQ8_MigUaFSSZzzkrejc",
+        "next_key_hash": "tTYkE20XmpVN5W3Fsq5TPf0XmXlcF93BmZJ36KdlO80"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "SJK0ylvyypmr3vgHpQp-Y3IpP5UzNUFcsjMO7sW2_tE",
+      "prev": "tWGh0FlHoc_e1jfqGWmRab-rTf6IYVDLBjKf3w1tnfM"
+     },
+     "exp": "2026-12-07T11:20:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:20:00Z",
+       "alg": "ed25519",
+       "val": "okOygNLCNFMgEWArdEN1Wicpn2y6uNhkE-Z-3JjzLsQxzuFaEd1xDv4I2r5PqU5Gtc1L3aX4FpVJ7KODpT1WCA"
+      }
+     ]
+    }
+   ],
+   "delegations": [
+    {
+     "id": "01JC7D0000000000000000DL02",
+     "type": "delegation",
+     "v": 1,
+     "issuer": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+     "iat": "2026-11-07T11:20:00Z",
+     "body": {
+      "scope": [
+       "represent:agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6"
+      ],
+      "key_kid": "dev-0"
+     },
+     "subject": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+     "sigs": [
+      {
+       "actor": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:20:00Z",
+       "alg": "ed25519",
+       "val": "vAGps6kK3dEBBWWl8eiRTu5LGZVLVxY_WT1HbI3RQXbsuAn1tmyctr3n9VAP5iYWuG-WtHuTAhhxQORv8q9XDw"
+      }
+     ]
+    }
+   ],
+   "revocation": {
+    "id": "01JC7V0000000000000000RV18",
+    "type": "revocation",
+    "v": 1,
+    "issuer": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+    "iat": "2026-11-07T10:43:20Z",
+    "body": {
+     "reason": "compromise",
+     "effective_at": "2026-11-07T11:10:00Z"
+    },
+    "subject": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6#sig-1",
+    "sigs": [
+     {
+      "actor": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+      "kid": "sig-1",
+      "signed_at": "2026-11-07T10:43:20Z",
+      "alg": "ed25519",
+      "val": "EpEjF9dTJ3ZgaCNDdgYVZiIDWY8LqJ4beKscKGaIAxY9lNbL276ixqwCdCasvZI5gfdqxrsqeyfsSvZwZrcSBw"
+     }
+    ]
+   },
+   "expected_error": "unauthorized",
+   "note": "before an Actor's first version none of its keys was in force, so a signature dated more than 300 s before that version's iat verifies under no key (§11.5); this holds for a revocation that another Directory serves as for any Record"
+  },
+  {
+   "name": "a device-key delegation signed by a device key",
+   "actor": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+   "chain": [
+    {
+     "id": "01JC7D0000000000000000DC01",
+     "type": "agent_card",
+     "v": 1,
+     "issuer": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+     "iat": "2026-11-07T11:00:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "k9ufLuD3456UL7WUQRkL8gucQ8_MigUaFSSZzzkrejc",
+        "next_key_hash": "tTYkE20XmpVN5W3Fsq5TPf0XmXlcF93BmZJ36KdlO80"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "SJK0ylvyypmr3vgHpQp-Y3IpP5UzNUFcsjMO7sW2_tE"
+     },
+     "exp": "2026-12-07T11:00:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:00:00Z",
+       "alg": "ed25519",
+       "val": "BlCBjOSAKqojq2nJWGZRedWy2nlo-fmpdE8zETZ6vRHLsevsZj4CRj4l1yuurVzLuAoHrrrTtt3nquILxk8uDw"
+      }
+     ]
+    },
+    {
+     "id": "01JC7D0000000000000000DC01",
+     "type": "agent_card",
+     "v": 2,
+     "issuer": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+     "iat": "2026-11-07T11:20:00Z",
+     "body": {
+      "actor_type": "agent",
+      "keys": [
+       {
+        "kid": "dev-0",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "EAupC1U8yyP_E9UIwforM8grK9aFiaBAOfoFLxpwLms",
+        "delegation": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6/01JC7D0000000000000000DL02@1",
+        "valid_from": "2026-11-07T11:20:00Z"
+       },
+       {
+        "kid": "sig-1",
+        "purpose": "sig",
+        "alg": "ed25519",
+        "pub": "k9ufLuD3456UL7WUQRkL8gucQ8_MigUaFSSZzzkrejc",
+        "next_key_hash": "tTYkE20XmpVN5W3Fsq5TPf0XmXlcF93BmZJ36KdlO80"
+       }
+      ],
+      "endpoints": [
+       {
+        "kind": "relay",
+        "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+        "url": "https://gw.example/v1"
+       }
+      ],
+      "supported": {
+       "v": [
+        1
+       ],
+       "suites": [
+        "ed25519"
+       ],
+       "content_types": [
+        "application/aep.message+json"
+       ],
+       "profiles": [
+        "discovery.v1"
+       ]
+      },
+      "policy": {
+       "visibility": "direct",
+       "contact": "open"
+      },
+      "recovery_key_hash": "SJK0ylvyypmr3vgHpQp-Y3IpP5UzNUFcsjMO7sW2_tE",
+      "prev": "tWGh0FlHoc_e1jfqGWmRab-rTf6IYVDLBjKf3w1tnfM"
+     },
+     "exp": "2026-12-07T11:20:00Z",
+     "sigs": [
+      {
+       "actor": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:20:00Z",
+       "alg": "ed25519",
+       "val": "okOygNLCNFMgEWArdEN1Wicpn2y6uNhkE-Z-3JjzLsQxzuFaEd1xDv4I2r5PqU5Gtc1L3aX4FpVJ7KODpT1WCA"
+      }
+     ]
+    }
+   ],
+   "delegations": [
+    {
+     "id": "01JC7D0000000000000000DL02",
+     "type": "delegation",
+     "v": 1,
+     "issuer": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+     "iat": "2026-11-07T11:20:00Z",
+     "body": {
+      "scope": [
+       "represent:agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6"
+      ],
+      "key_kid": "dev-0"
+     },
+     "subject": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+     "sigs": [
+      {
+       "actor": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T11:20:00Z",
+       "alg": "ed25519",
+       "val": "vAGps6kK3dEBBWWl8eiRTu5LGZVLVxY_WT1HbI3RQXbsuAn1tmyctr3n9VAP5iYWuG-WtHuTAhhxQORv8q9XDw"
+      }
+     ]
+    }
+   ],
+   "delegation": {
+    "id": "01JC7D0000000000000000DL05",
+    "type": "delegation",
+    "v": 1,
+    "issuer": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+    "iat": "2026-11-07T11:26:40Z",
+    "body": {
+     "scope": [
+      "represent:agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6"
+     ],
+     "key_kid": "dev-1"
+    },
+    "subject": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+    "sigs": [
+     {
+      "actor": "agent:z6MkpQSDEPEyGkXjp6JTcvoEub599r9rcqXKJ8faCfsCe1a6",
+      "kid": "dev-0",
+      "signed_at": "2026-11-07T11:26:40Z",
+      "alg": "ed25519",
+      "val": "WSd1Sth67V5VoFByBTsEK4l3In-ouwfSvCa5THWiiIQ8Re0I1XPftWevCJapImoDG7Ttqej_D8rx_YQDewhDCA"
+     }
+    ]
+   },
+   "expected_error": "unauthorized",
+   "note": "a delegation that scopes a device key is signed by a primary key of its issuer, as a Card version and a revocation are: a device key enrolls no device (§11.1)"
+  }
+ ]
+}

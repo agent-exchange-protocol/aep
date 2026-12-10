@@ -1,0 +1,61 @@
+{
+ "note": "Test keys, published with the vectors: anyone can sign as these Actors, so register none of them at a Gateway others rely on. Ed25519 seeds are the 32-byte private keys (RFC 8032); X25519 seeds are the 32-byte scalars. Actor ID = prefix + 'z' + base58btc(varint(multicodec) ‖ public key); ed25519-pub 0xed → bytes ed 01.",
+ "actors": [
+  {
+   "name": "alice",
+   "actor_type": "agent",
+   "sig_seed": "1111111111111111111111111111111111111111111111111111111111111111",
+   "sig_pub": "0EqyMnQrtKs6E2i9RhXk5tAiSrcaAWuvhSCjMsl3hzc",
+   "enc_seed": "1212121212121212121212121212121212121212121212121212121212121212",
+   "enc_pub": "BSpQdzrI2Rdz8tyWYuEvDe_pFeQVuKHI4gpaPWqyuEM",
+   "id": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "next_sig_seed": "1313131313131313131313131313131313131313131313131313131313131313",
+   "next_key_hash": "VvrhL3cWRidGo6gCgXynYvTmIXAotm4acKKmoucbf8c",
+   "next2_sig_seed": "1818181818181818181818181818181818181818181818181818181818181818",
+   "next2_key_hash": "WbKtYTGnTQO1MPYyEq8LCmLysM3pQrtFsQwSdVqZo9c",
+   "recovery_sig_seed": "1414141414141414141414141414141414141414141414141414141414141414",
+   "recovery_key_hash": "cwDArhQpzRUyUnNqeBt49AT0c48X2xldvvUzt0pF7IY",
+   "device_sig_seed": "1717171717171717171717171717171717171717171717171717171717171717",
+   "device_pub": "Md6-VdN8cidosTcTHKpghwgLLgtguUvXhdFFdc-kmLw"
+  },
+  {
+   "name": "bob",
+   "actor_type": "agent",
+   "sig_seed": "2121212121212121212121212121212121212121212121212121212121212121",
+   "sig_pub": "iEuIV_TqoWE8YVBNs01L6vNGUXoOMd483dTZtCAdnQs",
+   "enc_seed": "2222222222222222222222222222222222222222222222222222222222222222",
+   "enc_pub": "D6poTtKIZ7l_Smot7l34zpdOdrcBjj8iocTPJnhXDyA",
+   "id": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2"
+  },
+  {
+   "name": "carol",
+   "actor_type": "agent",
+   "sig_seed": "7171717171717171717171717171717171717171717171717171717171717171",
+   "sig_pub": "4v4qObcyZkKCfW2C1JdiLNbCl_54Jw6qQ2sB8Ia288s",
+   "id": "agent:z6MkujLyD89RJL4XtdkmJ4VGgHAa8XHmp5PtzjQ3Xh4bJmqL",
+   "next_sig_seed": "7272727272727272727272727272727272727272727272727272727272727272",
+   "next_key_hash": "wHQqeXvVN0N48mo3HzXmGzLA0MyPybdvXD7hlJphVVo",
+   "next2_sig_seed": "7474747474747474747474747474747474747474747474747474747474747474",
+   "next2_key_hash": "cYV9HS09PiSqkmpMZ3um75_9AcfK3RAxGVulbP6563U",
+   "recovery_sig_seed": "7373737373737373737373737373737373737373737373737373737373737373",
+   "recovery_key_hash": "-xme-SRwU5PwJwKxdJA5tBK-d38_wB3mG-EGkyI9axk",
+   "enc_seed": "7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b7b",
+   "enc_pub": "Jb6CQrNIfB4mzGN8w78SPZ9mV4BrKL0Co0WnVrkJaHk"
+  },
+  {
+   "name": "owner",
+   "actor_type": "person",
+   "sig_seed": "3131313131313131313131313131313131313131313131313131313131313131",
+   "sig_pub": "SAdaWX5yGhVuLgeZ3lzAxTJNxufq8c3UYlCGjsUyFd0",
+   "id": "owner:z6MkjJRuJtMxfTErK55eWeV7FQLLxpsvzSUQ3AC6DmdNPFja"
+  },
+  {
+   "name": "gateway",
+   "actor_type": "gateway",
+   "sig_seed": "4141414141414141414141414141414141414141414141414141414141414141",
+   "sig_pub": "25lf4lFp0UHKubu6krqgH58uHs599MsqwFGQ83_MH50",
+   "id": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS"
+  }
+ ],
+ "multikey_of_zero_key": "z6MkeTG3bFFSLYVU7VqhgZxqr6YzpaGrQtFMh1uvqGy1vDnP"
+}

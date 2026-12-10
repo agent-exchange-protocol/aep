@@ -1,0 +1,789 @@
+{
+ "note": "record is signed by alice's current key sig-2 (the v3 rotation retired sig-1); record_by_retired_key_in_force is signed by sig-1 at T0 − 900 s, before that rotation, and stays valid (§11.5). record_by_device_key is signed by the device key dev-1 at the same moment, between v2, which enrolled it, and v3: it verifies for a verifier that holds only [v1, v3], from the valid_from on v3's entry. L0: plaintext body. L1: body = base64url(nonce ‖ ChaCha20-Poly1305(K, nonce, JCS(Record), aad)), aad = utf8(id) ‖ 0x00 ‖ utf8(from); K wrapped with HPKE base mode (DHKEM X25519, HKDF-SHA256, ChaCha20-Poly1305), info = utf8(id) ‖ 0x00 ‖ utf8(from) ‖ 0x00 ‖ utf8(to), empty aad. The ephemeral X25519 scalar is fixed here only to make ek reproducible. sealed_three is the record sealed once for alice, bob and carol (from alice, the sender among them) with L1's content key and nonce: one body and one wrap per recipient, each under its own info = utf8(id) ‖ 0x00 ‖ utf8(from) ‖ 0x00 ‖ utf8(to_i), the ephemeral scalars in the order of enc.recipients. It is the sealed body and enc only, with the id and from they are bound to, and no Envelope: one around it would name the room in ctx (groups.v1). carol's enc key is in keys.json and on none of her Cards. envelope_foreign_cosignature carries the record with a second entry in sigs[], bob's in a suite v1 does not have: a verifier drops that entry like one that does not verify, and the Envelope and its Record verify. record_pq_cosigned is bob's Record with two issuer entries, pq-1's in the reserved suite ml-dsa-65 (a placeholder value) and sig-1's in ed25519: verified against [bob_card, bob_card_pq] it stands on sig-1's entry alone, and the other is dropped (§6.2, §11.2). listing is a Record that says how it is found, in ext[\"index.v1\"] (Profiles §9.3): tags in NFKC_Casefold, in English and in Korean, and a region, ISO 3166-2 KR-26; a query with tag=자전거, with region=KR-26 or with region=KR finds it. room_listing is bob's listing of his room (Profiles §10.5): a payload of application/aep.room+json that names the room's context at its version and repeats its settings, with the room's title as summary and, like any Record, the block; it has no exp. context_chain is alice's room in three versions (Profiles §10.5: every controller acts): v1 by alice, who makes bob a controller beside her; v2 by bob, a controller of v1, which makes bob the only controller; v3 by bob, which takes alice out (epoch 2). Each version keeps alice as issuer and the room's id, carries the v of the one before + 1 and is signed by a controller of that one; a later version verifies only with the version before it (or as the room's Gateway serves it), not alone. context_chain_unread_members is a room whose v1 also carries controllers[] (alice alone) and predecessor, members the profile does not define and nothing reads; its roles make bob a controller, and his v2 follows it. a2a_request is alice's A2A SendMessage, a JSON-RPC request object carried byte for byte in data_bytes (the A2A binding, spec/aep-a2a-binding.md §4); a2a_status_update is bob's later StreamResponse (a statusUpdate), parent = a2a_request, foreign.task_id and context_id set. Each content_digest is SHA-256 of its own data_bytes. a2a_extension_request is alice's SendMessage with UCP's A2A extension in force, its URI in foreign.extensions (spec/aep-a2a-binding.md §4). ucp_complete_checkout, ucp_order_event and ap2_checkout_receipt are the UCP and AP2 binding's (spec/aep-ucp-binding.md §8); x402_payment_required, x402_payment_payload and x402_settlement the x402 binding's (spec/aep-x402-binding.md §8), the first two passing x402_payto_problem with bob as the seller.",
+ "listing": {
+  "id": "01JC7S0000000000000000LS01",
+  "type": "listing",
+  "v": 1,
+  "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+  "iat": "2026-11-07T12:00:00Z",
+  "body": {
+   "kind": "used_product",
+   "title": "Road bike, 54 cm",
+   "price": {
+    "amount": "480000",
+    "currency": "KRW"
+   },
+   "location": "KR-26"
+  },
+  "exp": "2026-12-07T12:00:00Z",
+  "profile": "exchange.v1",
+  "summary": "Used road bike in Busan",
+  "ext": {
+   "index.v1": {
+    "tags": [
+     "used_goods",
+     "bicycle",
+     "자전거",
+     "size-54"
+    ],
+    "region": [
+     "KR-26"
+    ]
+   }
+  },
+  "sigs": [
+   {
+    "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "kid": "sig-2",
+    "signed_at": "2026-11-07T12:00:00Z",
+    "alg": "ed25519",
+    "val": "kuiE5dlS3ngO7Du3vqZ__IB270w9FQfQM3sYNPqaBhmgMKgDlIIGBTWI5s2o07NH2jSxnV4LgHrdRaxKITEnBA"
+   }
+  ]
+ },
+ "room_listing": {
+  "id": "01JC7S0000000000000000RL01",
+  "type": "payload",
+  "v": 1,
+  "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+  "iat": "2026-11-07T12:00:00Z",
+  "body": {
+   "content_type": "application/aep.room+json",
+   "data": {
+    "ctx": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2/01JC7X0000000000000000RM01@1",
+    "read": "public",
+    "write": "members",
+    "join": "open",
+    "about": "Rides and used bikes around Busan"
+   }
+  },
+  "summary": "Busan cyclists",
+  "ext": {
+   "index.v1": {
+    "tags": [
+     "bicycle",
+     "부산"
+    ],
+    "region": [
+     "KR-26"
+    ]
+   }
+  },
+  "sigs": [
+   {
+    "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "kid": "sig-1",
+    "signed_at": "2026-11-07T12:00:00Z",
+    "alg": "ed25519",
+    "val": "kSsTCQqI7FmQmdPvFeQszSm_Ei8_4pMyEF3wU097HlvsMOjO1YtUEAFf8-UDka1FqFOOOiWdTAS5JCYvdyR7DQ"
+   }
+  ]
+ },
+ "context_chain": [
+  {
+   "id": "01JC7X0000000000000000RM03",
+   "type": "context",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:01Z",
+   "body": {
+    "kind": "room",
+    "members": [
+     {
+      "id": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+      "role": "controller",
+      "since_epoch": 1
+     },
+     {
+      "id": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "role": "controller",
+      "since_epoch": 1
+     }
+    ],
+    "acl": {
+     "read": "members",
+     "write": "members",
+     "invite": "controller"
+    },
+    "join": "invite",
+    "epoch": 1
+   },
+   "summary": "Climbing partners",
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T12:00:01Z",
+     "alg": "ed25519",
+     "val": "5BAJZ18Zmrw2TasZGL4gb4L3wA5GEt_0FQIK2rtF0s1v2zuiRwP98cWabva4Pb9JylROTEeJEmoOKfoisa8ACQ"
+    }
+   ]
+  },
+  {
+   "id": "01JC7X0000000000000000RM03",
+   "type": "context",
+   "v": 2,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:02Z",
+   "body": {
+    "kind": "room",
+    "members": [
+     {
+      "id": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+      "role": "controller",
+      "since_epoch": 1
+     },
+     {
+      "id": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "role": "member",
+      "since_epoch": 1
+     }
+    ],
+    "acl": {
+     "read": "members",
+     "write": "members",
+     "invite": "controller"
+    },
+    "join": "invite",
+    "epoch": 1
+   },
+   "summary": "Climbing partners",
+   "sigs": [
+    {
+     "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+     "kid": "sig-1",
+     "signed_at": "2026-11-07T12:00:02Z",
+     "alg": "ed25519",
+     "val": "zVrM3w36HQApr_7FBKWqFpJIaJfQVzPb_-IXO_pCGBrt0NJtduyx9fJqQDNEYg9w-valYtIh8dm2TZJ-_vLRCg"
+    }
+   ]
+  },
+  {
+   "id": "01JC7X0000000000000000RM03",
+   "type": "context",
+   "v": 3,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:03Z",
+   "body": {
+    "kind": "room",
+    "members": [
+     {
+      "id": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+      "role": "controller",
+      "since_epoch": 1
+     }
+    ],
+    "acl": {
+     "read": "members",
+     "write": "members",
+     "invite": "controller"
+    },
+    "join": "invite",
+    "epoch": 2
+   },
+   "summary": "Climbing partners",
+   "sigs": [
+    {
+     "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+     "kid": "sig-1",
+     "signed_at": "2026-11-07T12:00:03Z",
+     "alg": "ed25519",
+     "val": "GaU9fTCSct2xk7ONxEUkNoJnDs4ejx6lbn_UvLTbQO3UEuoSfvj4mTqjoa0PXE_JDm-Ksp7nxfoqSPklaMxeBg"
+    }
+   ]
+  }
+ ],
+ "context_chain_unread_members": [
+  {
+   "id": "01JC7X0000000000000000RM04",
+   "type": "context",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:01Z",
+   "body": {
+    "kind": "room",
+    "members": [
+     {
+      "id": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+      "role": "controller",
+      "since_epoch": 1
+     },
+     {
+      "id": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "role": "controller",
+      "since_epoch": 1
+     }
+    ],
+    "acl": {
+     "read": "members",
+     "write": "members",
+     "invite": "controller"
+    },
+    "join": "invite",
+    "epoch": 1,
+    "controllers": [
+     "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S"
+    ],
+    "predecessor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S/01JC7X0000000000000000RM02@3"
+   },
+   "summary": "Climbing partners",
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T12:00:01Z",
+     "alg": "ed25519",
+     "val": "THjVrzS61OVSIuiLPyzYjPVt1BnOJvx4OyZTrn2wiLWnQybeAA8TOYlHjWtG2Bz9hXF5rRDm68d2TbsydezRCA"
+    }
+   ]
+  },
+  {
+   "id": "01JC7X0000000000000000RM04",
+   "type": "context",
+   "v": 2,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:02Z",
+   "body": {
+    "kind": "room",
+    "members": [
+     {
+      "id": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+      "role": "controller",
+      "since_epoch": 1
+     },
+     {
+      "id": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+      "role": "controller",
+      "since_epoch": 1
+     }
+    ],
+    "acl": {
+     "read": "members",
+     "write": "members",
+     "invite": "controller"
+    },
+    "join": "approval",
+    "epoch": 1
+   },
+   "summary": "Climbing partners",
+   "sigs": [
+    {
+     "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+     "kid": "sig-1",
+     "signed_at": "2026-11-07T12:00:02Z",
+     "alg": "ed25519",
+     "val": "5goSREdNEBaQfUjh_d6hONfAIm5CxBcxPEnW0FO2D_XOeOq-LulWn_3s1LOfsMpyLJxNwJC8CMIGb6SsRkZgCw"
+    }
+   ]
+  }
+ ],
+ "a2a_request": {
+  "id": "01JC7A2A00000000000000AR01",
+  "type": "payload",
+  "v": 1,
+  "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+  "iat": "2026-11-07T12:00:00Z",
+  "body": {
+   "content_type": "application/aep.a2a+json",
+   "data_bytes": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsIm1ldGhvZCI6IlNlbmRNZXNzYWdlIiwicGFyYW1zIjp7Im1lc3NhZ2UiOnsibWVzc2FnZUlkIjoiYTJhLW1zZy0wMDEiLCJyb2xlIjoiUk9MRV9VU0VSIiwicGFydHMiOlt7InRleHQiOiJCb29rIHRoZSA3cG0gdGFibGUgZm9yIHR3by4ifV19fX0",
+   "content_digest": "t22IZNsPJOrsWMzM6gXNum8FIP4zwoYXjziR8g9oEGM",
+   "foreign": {
+    "protocol": "a2a",
+    "version": "1.0",
+    "message_id": "a2a-msg-001"
+   }
+  },
+  "exp": "2026-11-14T12:00:00Z",
+  "summary": "Book the 7pm table for two.",
+  "sigs": [
+   {
+    "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "kid": "sig-2",
+    "signed_at": "2026-11-07T12:00:00Z",
+    "alg": "ed25519",
+    "val": "Ps4Xg4xD57ingBk4MIflUvRFuXXyzAO9aWmbT_Dvi4GUCTt1BLIJeN0WeHXFRzlm07fPXTdePV3kNkFkB9lLDg"
+   }
+  ]
+ },
+ "a2a_status_update": {
+  "id": "01JC7A2A00000000000000AS01",
+  "type": "payload",
+  "v": 1,
+  "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+  "iat": "2026-11-07T12:00:30Z",
+  "body": {
+   "content_type": "application/aep.a2a+json",
+   "data_bytes": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjEsInJlc3VsdCI6eyJzdGF0dXNVcGRhdGUiOnsidGFza0lkIjoidGFzay0wMDEiLCJjb250ZXh0SWQiOiJjdHgtMDAxIiwic3RhdHVzIjp7InN0YXRlIjoiVEFTS19TVEFURV9DT01QTEVURUQiLCJ0aW1lc3RhbXAiOiIyMDI2LTExLTA3VDEyOjAwOjMwWiJ9fX19",
+   "content_digest": "HbXMbhQ0T6Zke0d9QSQMvVevbiM_JOIAtzISIiEP4I0",
+   "foreign": {
+    "protocol": "a2a",
+    "version": "1.0",
+    "context_id": "ctx-001",
+    "task_id": "task-001"
+   }
+  },
+  "exp": "2026-11-14T12:00:30Z",
+  "parent": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S/01JC7A2A00000000000000AR01@1",
+  "summary": "Task completed",
+  "sigs": [
+   {
+    "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "kid": "sig-1",
+    "signed_at": "2026-11-07T12:00:30Z",
+    "alg": "ed25519",
+    "val": "vJ45szTZ9S87LASd7BQFnKqCWCihX4lfiVf4Sey_f14aeMCdptAuMKtOBHwAEIxdY1gt1pq9z7rvKFtbpAdsBQ"
+   }
+  ]
+ },
+ "a2a_extension_request": {
+  "id": "01JC7A2A00000000000000AX01",
+  "type": "payload",
+  "v": 1,
+  "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+  "iat": "2026-11-07T12:00:00Z",
+  "body": {
+   "content_type": "application/aep.a2a+json",
+   "data_bytes": "eyJqc29ucnBjIjoiMi4wIiwiaWQiOjIsIm1ldGhvZCI6IlNlbmRNZXNzYWdlIiwicGFyYW1zIjp7Im1lc3NhZ2UiOnsibWVzc2FnZUlkIjoiYTJhLW1zZy0wMDIiLCJyb2xlIjoiUk9MRV9VU0VSIiwicGFydHMiOlt7ImRhdGEiOnsiYTJhLnVjcC5jaGVja291dCI6eyJsaW5lX2l0ZW1zIjpbeyJpdGVtIjp7ImlkIjoic2t1LTEifSwicXVhbnRpdHkiOjF9XX19fV19fX0",
+   "content_digest": "xGURzDEwB7_luP30LDfkGgQgfRCq1oRSLUDFNdlN-i8",
+   "foreign": {
+    "protocol": "a2a",
+    "version": "1.0",
+    "message_id": "a2a-msg-002",
+    "extensions": [
+     "https://ucp.dev/2026-08-25/specification/reference"
+    ]
+   }
+  },
+  "exp": "2026-11-14T12:00:00Z",
+  "sigs": [
+   {
+    "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "kid": "sig-2",
+    "signed_at": "2026-11-07T12:00:00Z",
+    "alg": "ed25519",
+    "val": "UtqM0pg4m76iPryr1kDpXoReTaqqe10JhkMllJiF7454u_NZylRTSwuqOpG9uuq0Kz7sFwunlb0Q6kzBsbXQAw"
+   }
+  ]
+ },
+ "ucp_complete_checkout": {
+  "id": "01JC7C0C00000000000000UC01",
+  "type": "payload",
+  "v": 1,
+  "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+  "iat": "2026-11-07T12:01:00Z",
+  "body": {
+   "content_type": "application/aep.ucp+json",
+   "data_bytes": "eyJvcGVyYXRpb24iOiJjb21wbGV0ZV9jaGVja291dCIsInVjcF9hZ2VudCI6Imh0dHBzOi8vcGxhdGZvcm0uZXhhbXBsZS8ud2VsbC1rbm93bi91Y3AiLCJib2R5Ijp7InBheW1lbnQiOnsiaW5zdHJ1bWVudHMiOlt7ImlkIjoicGktMSIsImhhbmRsZXJfaWQiOiJncGF5XzEyMzQiLCJjcmVkZW50aWFsIjp7InR5cGUiOiJQQVlNRU5UX0dBVEVXQVkiLCJ0b2tlbiI6ImV5SmhiR2NpT2lKRlV6STFOaUo5LmUzMC5jMmxufiJ9fV19LCJhcDIiOnsiY2hlY2tvdXRfbWFuZGF0ZSI6ImV5SmhiR2NpT2lKRlV6STFOaUo5LmUzMC5jMmxufld5SnpZV3gwSWwwfiJ9fX0",
+   "content_digest": "Ty8WsusQIAWImE6qHPtje9EieF6e_BSikOSVvu5Zj3M",
+   "foreign": {
+    "protocol": "ucp",
+    "version": "2026-08-25",
+    "context_id": "chk-001",
+    "request_id": "idem-001"
+   }
+  },
+  "exp": "2026-11-14T12:01:00Z",
+  "sigs": [
+   {
+    "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "kid": "sig-2",
+    "signed_at": "2026-11-07T12:01:00Z",
+    "alg": "ed25519",
+    "val": "W1F33HxksLancQBuhnFnB8SrYBR150_4TogA7HaVgBVT9C6WK8LlpZs9pnsVHxPidhDe3oxLThK4bsqEB-atDg"
+   }
+  ]
+ },
+ "ucp_order_event": {
+  "id": "01JC7C0C00000000000000UO01",
+  "type": "payload",
+  "v": 1,
+  "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+  "iat": "2026-11-07T12:02:00Z",
+  "body": {
+   "content_type": "application/aep.ucp+json",
+   "data_bytes": "eyJvcGVyYXRpb24iOiJvcmRlcl9ldmVudCIsImJvZHkiOnsiaWQiOiJvcmQtMDAxIiwiY2hlY2tvdXRfaWQiOiJjaGstMDAxIiwiZnVsZmlsbG1lbnQiOnsic3RhdHVzIjoic2hpcHBlZCJ9LCJ0b3RhbCI6MTIuNSwibm90ZSI6bnVsbH19",
+   "content_digest": "UIAw7JYHyKfuRj43QaVaeljWs--ruu6Z3TNU_jygjdQ",
+   "foreign": {
+    "protocol": "ucp",
+    "version": "2026-08-25",
+    "context_id": "chk-001",
+    "request_id": "whk-001"
+   }
+  },
+  "exp": "2026-11-14T12:02:00Z",
+  "parent": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S/01JC7C0C00000000000000UC01@1",
+  "sigs": [
+   {
+    "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "kid": "sig-1",
+    "signed_at": "2026-11-07T12:02:00Z",
+    "alg": "ed25519",
+    "val": "L7pgowpYENKQXd9iDJzDBlwG7rbd0jKlrUCl5QRrlUhTCSFkDyJD-aF5Nk3dsweCThzmnz48_SLOxXKO5-JVAQ"
+   }
+  ]
+ },
+ "ap2_checkout_receipt": {
+  "id": "01JC7C0C00000000000000AP01",
+  "type": "payload",
+  "v": 1,
+  "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+  "iat": "2026-11-07T12:01:30Z",
+  "body": {
+   "content_type": "application/aep.ap2+json",
+   "data_bytes": "eyJvYmplY3QiOiJjaGVja291dF9yZWNlaXB0Iiwiand0IjoiZXlKaGJHY2lPaUpGVXpJMU5pSjkuZXlKemRHRjBkWE1pT2lKemRXTmpaWE56SW4wLmMybG4ifQ",
+   "content_digest": "-Ycp_ta1e7o9jaLXBiGg_63B7N2bqWq6rsdu-RrKmb4",
+   "foreign": {
+    "protocol": "ap2",
+    "request_id": "txn-001"
+   }
+  },
+  "exp": "2026-11-14T12:01:30Z",
+  "parent": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S/01JC7C0C00000000000000UC01@1",
+  "sigs": [
+   {
+    "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "kid": "sig-1",
+    "signed_at": "2026-11-07T12:01:30Z",
+    "alg": "ed25519",
+    "val": "wpe0L7Vma_R9m7fvHNQQ0ceo_6WI7Tcbl05ywmHfPr4LnvXEH5q8CXSIYo7VH4czVSE14yqhc4WnWeeQFLsfBQ"
+   }
+  ]
+ },
+ "x402_payment_required": {
+  "id": "01JC7C0C00000000000000XR01",
+  "type": "payload",
+  "v": 1,
+  "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+  "iat": "2026-11-07T12:00:30Z",
+  "body": {
+   "content_type": "application/aep.x402+json",
+   "data_bytes": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9ib2IuZXhhbXBsZS9yZXBvcnQiLCJkZXNjcmlwdGlvbiI6Ik9uZSByZXBvcnQiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0cyI6W3sic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwMCIsImFzc2V0IjoiMHg4MzM1ODlmQ0Q2ZURiNkUwOGY0YzdDMzJENGY3MWI1NGJkQTAyOTEzIiwicGF5VG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dHJhIjp7Im5hbWUiOiJVU0RDIiwidmVyc2lvbiI6IjIifX1dfQ",
+   "content_digest": "1pd58zHP2QktDbxD1YXi2mpdjCgqKhV3i2RAMkHaC6I",
+   "foreign": {
+    "protocol": "x402",
+    "version": "2"
+   }
+  },
+  "exp": "2026-11-14T12:00:30Z",
+  "parent": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S/01JC7A2A00000000000000AR01@1",
+  "sigs": [
+   {
+    "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "kid": "sig-1",
+    "signed_at": "2026-11-07T12:00:30Z",
+    "alg": "ed25519",
+    "val": "t74KqFkgxgl6HQWbdIUqPjKOQnXFYn9Od5yFkUlUECA90iIemPyorT4HToirqFbWDx48Yw-jqdvFFhg8ZtG-Ag"
+   }
+  ]
+ },
+ "x402_payment_payload": {
+  "id": "01JC7C0C00000000000000XP01",
+  "type": "payload",
+  "v": 1,
+  "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+  "iat": "2026-11-07T12:00:40Z",
+  "body": {
+   "content_type": "application/aep.x402+json",
+   "data_bytes": "eyJ4NDAyVmVyc2lvbiI6MiwiYWNjZXB0ZWQiOnsic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhbW91bnQiOiIxMDAwMCIsImFzc2V0IjoiMHg4MzM1ODlmQ0Q2ZURiNkUwOGY0YzdDMzJENGY3MWI1NGJkQTAyOTEzIiwicGF5VG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJtYXhUaW1lb3V0U2Vjb25kcyI6NjAsImV4dHJhIjp7Im5hbWUiOiJVU0RDIiwidmVyc2lvbiI6IjIifX0sInBheWxvYWQiOnsic2lnbmF0dXJlIjoiMHhhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiIiwiYXV0aG9yaXphdGlvbiI6eyJmcm9tIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwidG8iOiIweDIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIiLCJ2YWx1ZSI6IjEwMDAwIiwidmFsaWRBZnRlciI6IjAiLCJ2YWxpZEJlZm9yZSI6IjE3NjI1MjA0NjAiLCJub25jZSI6IjB4MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMSJ9fX0",
+   "content_digest": "6d0nS_d0Ur-EwdL4TGvYxpIgpXICyQ0BZBkBoasqexs",
+   "foreign": {
+    "protocol": "x402",
+    "version": "2"
+   }
+  },
+  "exp": "2026-11-14T12:00:40Z",
+  "parent": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2/01JC7C0C00000000000000XR01@1",
+  "sigs": [
+   {
+    "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "kid": "sig-2",
+    "signed_at": "2026-11-07T12:00:40Z",
+    "alg": "ed25519",
+    "val": "ZXn7yGI4OLkcmAxCVYRpC6LIG_Kai8kdAQ-aIQbaPvkxW17J61rMRBqQWJRJnOxfQLt6ipILLYMkpvQOlCWgAw"
+   }
+  ]
+ },
+ "x402_settlement": {
+  "id": "01JC7C0C00000000000000XS01",
+  "type": "payload",
+  "v": 1,
+  "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+  "iat": "2026-11-07T12:00:50Z",
+  "body": {
+   "content_type": "application/aep.x402+json",
+   "data_bytes": "eyJzdWNjZXNzIjp0cnVlLCJ0cmFuc2FjdGlvbiI6IjB4Y2RjZGNkY2RjZGNkY2RjZGNkY2RjZGNkY2RjZGNkY2RjZGNkY2RjZGNkY2RjZGNkY2RjZGNkY2RjZGNkY2RjZCIsIm5ldHdvcmsiOiJlaXAxNTU6ODQ1MyIsInBheWVyIjoiMHgxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIn0",
+   "content_digest": "mFbfYcRUgMnZTOA5dpAuAZIhu8RlVINFUr8JGYfNv3k",
+   "foreign": {
+    "protocol": "x402",
+    "version": "2"
+   }
+  },
+  "exp": "2026-11-14T12:00:50Z",
+  "parent": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S/01JC7C0C00000000000000XP01@1",
+  "sigs": [
+   {
+    "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "kid": "sig-1",
+    "signed_at": "2026-11-07T12:00:50Z",
+    "alg": "ed25519",
+    "val": "csf09AMMIZTfzYX7u4s683eoJ0c1jV6B-q43N4Sfw-RUL67wk2Wp-sfX72wdaNCtf0d0F07bmERRyifr9R_NDA"
+   }
+  ]
+ },
+ "record": {
+  "id": "01JC7P0000000000000000PL01",
+  "type": "payload",
+  "v": 1,
+  "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+  "iat": "2026-11-07T12:00:00Z",
+  "body": {
+   "content_type": "application/aep.message+json",
+   "data": {
+    "text": "Dinner next week? Thursday or Friday works for me."
+   }
+  },
+  "exp": "2026-11-14T12:00:00Z",
+  "summary": "Dinner next week?",
+  "sigs": [
+   {
+    "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "kid": "sig-2",
+    "signed_at": "2026-11-07T12:00:00Z",
+    "alg": "ed25519",
+    "val": "kCWSk6xj6rtz9Qu2FatlyBZR-7B899CoVXIMaKx6ubwL7j64SIMFizoM7rPmog5YZTYUU7JK0SFV8K_y2Ty3Dw"
+   }
+  ]
+ },
+ "record_by_retired_key_in_force": {
+  "id": "01JC7P0000000000000000PL00",
+  "type": "payload",
+  "v": 1,
+  "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+  "iat": "2026-11-07T11:45:00Z",
+  "body": {
+   "content_type": "application/aep.message+json",
+   "data": {
+    "text": "Signed before the rotation."
+   }
+  },
+  "exp": "2026-11-14T11:45:00Z",
+  "sigs": [
+   {
+    "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "kid": "sig-1",
+    "signed_at": "2026-11-07T11:45:00Z",
+    "alg": "ed25519",
+    "val": "vO0uhRxwMFytzzciW0VB-pv736EwvFBabA0VT-rBTguPYZNLSrptXF8NykZ34qNPFciKeCCXmu6Z-abXEpmvDg"
+   }
+  ]
+ },
+ "record_by_device_key": {
+  "id": "01JC7P0000000000000000PL04",
+  "type": "payload",
+  "v": 1,
+  "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+  "iat": "2026-11-07T11:45:00Z",
+  "body": {
+   "content_type": "application/aep.message+json",
+   "data": {
+    "text": "From my phone."
+   }
+  },
+  "exp": "2026-11-14T11:45:00Z",
+  "sigs": [
+   {
+    "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "kid": "dev-1",
+    "signed_at": "2026-11-07T11:45:00Z",
+    "alg": "ed25519",
+    "val": "BEJ9lhXojBeZOmNIpsNimJkwcCrvp89QhBgT4hK8rZ72-d-CvyPdKtkJGW5Iv74SepEM-l0x5W-KAL-JZ49PBQ"
+   }
+  ]
+ },
+ "record_sig_input_hex": "6165702f312f7265636f7264007b22626f6479223a7b22636f6e74656e745f74797065223a226170706c69636174696f6e2f6165702e6d6573736167652b6a736f6e222c2264617461223a7b2274657874223a2244696e6e6572206e657874207765656b3f205468757273646179206f722046726964617920776f726b7320666f72206d652e227d7d2c22657870223a22323032362d31312d31345431323a30303a30305a222c22696174223a22323032362d31312d30375431323a30303a30305a222c226964223a2230314a43375030303030303030303030303030303030504c3031222c22697373756572223a226167656e743a7a364d6b74554c75645474417341685265675950695a363633315256337669763132716434475146387a317842323253222c2273756d6d617279223a2244696e6e6572206e657874207765656b3f222c2274797065223a227061796c6f6164222c2276223a317d00323032362d31312d30375431323a30303a30305a",
+ "record_canonical_hex": "7b22626f6479223a7b22636f6e74656e745f74797065223a226170706c69636174696f6e2f6165702e6d6573736167652b6a736f6e222c2264617461223a7b2274657874223a2244696e6e6572206e657874207765656b3f205468757273646179206f722046726964617920776f726b7320666f72206d652e227d7d2c22657870223a22323032362d31312d31345431323a30303a30305a222c22696174223a22323032362d31312d30375431323a30303a30305a222c226964223a2230314a43375030303030303030303030303030303030504c3031222c22697373756572223a226167656e743a7a364d6b74554c75645474417341685265675950695a363633315256337669763132716434475146387a317842323253222c2273696773223a5b7b226163746f72223a226167656e743a7a364d6b74554c75645474417341685265675950695a363633315256337669763132716434475146387a317842323253222c22616c67223a2265643235353139222c226b6964223a227369672d32222c227369676e65645f6174223a22323032362d31312d30375431323a30303a30305a222c2276616c223a226b4357536b36786a3672747a395175324661746c79425a522d3742383939436f5658494d614b78367562774c376a363453494d46697a6f4d3772506d6f6735595a54595555374a4b30534656384b5f79325479334477227d5d2c2273756d6d617279223a2244696e6e6572206e657874207765656b3f222c2274797065223a227061796c6f6164222c2276223a317d",
+ "envelope_l0": {
+  "v": 1,
+  "id": "01JC7E0000000000000000EL00",
+  "from": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+  "to": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+  "iat": "2026-11-07T12:00:00Z",
+  "exp": "2026-11-08T12:00:00Z",
+  "body": {
+   "id": "01JC7P0000000000000000PL01",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.message+json",
+    "data": {
+     "text": "Dinner next week? Thursday or Friday works for me."
+    }
+   },
+   "exp": "2026-11-14T12:00:00Z",
+   "summary": "Dinner next week?",
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "kCWSk6xj6rtz9Qu2FatlyBZR-7B899CoVXIMaKx6ubwL7j64SIMFizoM7rPmog5YZTYUU7JK0SFV8K_y2Ty3Dw"
+    }
+   ]
+  },
+  "sig": {
+   "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "kid": "sig-2",
+   "alg": "ed25519",
+   "val": "Soerp9GMeG2yi44KVK-ikmiYCuBRHVD4CXPFfsCrpDmycQo-jz6p_bkLcRkEUB7K78Lu65aWdHMRoHvUd3T0Bg"
+  }
+ },
+ "envelope_l0_sig_input_hex": "6165702f312f656e76656c6f7065007b22626f6479223a7b22626f6479223a7b22636f6e74656e745f74797065223a226170706c69636174696f6e2f6165702e6d6573736167652b6a736f6e222c2264617461223a7b2274657874223a2244696e6e6572206e657874207765656b3f205468757273646179206f722046726964617920776f726b7320666f72206d652e227d7d2c22657870223a22323032362d31312d31345431323a30303a30305a222c22696174223a22323032362d31312d30375431323a30303a30305a222c226964223a2230314a43375030303030303030303030303030303030504c3031222c22697373756572223a226167656e743a7a364d6b74554c75645474417341685265675950695a363633315256337669763132716434475146387a317842323253222c2273696773223a5b7b226163746f72223a226167656e743a7a364d6b74554c75645474417341685265675950695a363633315256337669763132716434475146387a317842323253222c22616c67223a2265643235353139222c226b6964223a227369672d32222c227369676e65645f6174223a22323032362d31312d30375431323a30303a30305a222c2276616c223a226b4357536b36786a3672747a395175324661746c79425a522d3742383939436f5658494d614b78367562774c376a363453494d46697a6f4d3772506d6f6735595a54595555374a4b30534656384b5f79325479334477227d5d2c2273756d6d617279223a2244696e6e6572206e657874207765656b3f222c2274797065223a227061796c6f6164222c2276223a317d2c22657870223a22323032362d31312d30385431323a30303a30305a222c2266726f6d223a226167656e743a7a364d6b74554c75645474417341685265675950695a363633315256337669763132716434475146387a317842323253222c22696174223a22323032362d31312d30375431323a30303a30305a222c226964223a2230314a43374530303030303030303030303030303030454c3030222c22746f223a226167656e743a7a364d6b6f644a487a5938426e36507963527533706f6e375633767a666b31326e626e645763427a326d784d41736132222c2276223a317d",
+ "envelope_foreign_cosignature": {
+  "v": 1,
+  "id": "01JC7E0000000000000000EL04",
+  "from": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+  "to": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+  "iat": "2026-11-07T12:00:00Z",
+  "exp": "2026-11-08T12:00:00Z",
+  "body": {
+   "id": "01JC7P0000000000000000PL01",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.message+json",
+    "data": {
+     "text": "Dinner next week? Thursday or Friday works for me."
+    }
+   },
+   "exp": "2026-11-14T12:00:00Z",
+   "summary": "Dinner next week?",
+   "sigs": [
+    {
+     "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "sig-2",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "kCWSk6xj6rtz9Qu2FatlyBZR-7B899CoVXIMaKx6ubwL7j64SIMFizoM7rPmog5YZTYUU7JK0SFV8K_y2Ty3Dw"
+    },
+    {
+     "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+     "kid": "sig-1",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed448",
+     "val": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+   ]
+  },
+  "sig": {
+   "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "kid": "sig-2",
+   "alg": "ed25519",
+   "val": "7YcP0NDbLa1JtcgBy4DNME2kq5p0rnc46lUmM64H1LaEkmDE8Nvwu66YWv-NeXMBFi-26HRGBTMXqg97SbFBCw"
+  }
+ },
+ "record_pq_cosigned": {
+  "id": "01JC7P0000000000000000PQ01",
+  "type": "payload",
+  "v": 1,
+  "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+  "iat": "2026-11-07T12:00:00Z",
+  "body": {
+   "content_type": "application/aep.message+json",
+   "data": {
+    "text": "Signed twice."
+   }
+  },
+  "exp": "2026-11-14T12:00:00Z",
+  "sigs": [
+   {
+    "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "kid": "pq-1",
+    "signed_at": "2026-11-07T12:00:00Z",
+    "alg": "ml-dsa-65",
+    "val": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWl"
+   },
+   {
+    "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "kid": "sig-1",
+    "signed_at": "2026-11-07T12:00:00Z",
+    "alg": "ed25519",
+    "val": "h8XaFHGNiSD57Djjg99oWO1SskVIdaX_-1yIvQv23EuSBPBauBrrqPQct3jxLgAfvBpx5m_sSmwOjabVFjykCQ"
+   }
+  ]
+ },
+ "envelope_l1": {
+  "v": 1,
+  "id": "01JC7E0000000000000000EL01",
+  "from": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+  "to": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+  "iat": "2026-11-07T12:00:00Z",
+  "exp": "2026-11-08T12:00:00Z",
+  "body": "UlJSUlJSUlJSUlJSqYZ8KFCMYXUEDYANHy76P2UgFcXmh_Nh9HxeKxDBdKKx5H24HwmAEZ15T9WkNzmnA2PnA-zUa0X73ZQ99vdhKz7VzrVBD0teyJTI3q-hTgVyUqr5Wn4ulQEVwiMWw9fJ5wDSgU6kZFUaCkRy_TzfVawt4yAVH7dvBklt06t6FpnzCBPce_H3dpHy4526KtbqF1pnnOrHwJ8T9rjp-pVMqJDHoma5VNaA6z70Ja6poY0WF27QEQnYK7Dn1ruQqKB1wj8fT7SZr4_8LmwXG2e6YLss6eVJgLj7520mMuNIDXMkMwbnrzhDNnsf7f9l04LWhyHdaEiEd1usALZjrAlTtQNUBEeaJaTbibDeN7WzWKOaOCD_8WvE856e7rD1a2Fm7RRFoA0ycqekYR9kIbcooHlBS7wMklEs1CHJflIXQst7FGY5VcZTJBX5Hg-hpqj09-C3oIwADHAlByiS_uajnp73rpDEGTz0cJQwALPY3cPGvaRCE3UrQUmbfslY58zpnY7o2MYeA-OPsA4EtmxstH-UikoAkvYrcQXnNm5akS1DbKqM80eR7HR22EbLBi7WnIUyGBuixJEnD1QibySVV5fLoaIwN4mOwQWtmxC-V4kl0h5eDqr-pZdLPZz1E8juRS0CrZSReDbWWF3mbM_Z9htePlmOdKNwTeokl6cWZn5BiBOgR5Hn4X2FsvdyAhB74IAViHmM0wFN3-CCtxwp8fqBiVXZPtKULMSf-fRJ7TqI6olVbEzx1hlF9Nmar3CgJpm4G_LSDMUnexUd",
+  "enc": {
+   "alg": "hpke-x25519-sha256-chacha20",
+   "recipients": [
+    {
+     "to": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+     "kid": "enc-1",
+     "ek": "JhzZzS6TX5wkVYdqgPAqTWeGuKuHfwcidzfKC1d78WE",
+     "ct": "eUKn8yI_5IO9jJVFiSz_XFbBVr9Y7ZCOdHqxOsHN6DLNF0LMpDgWg5jhSHuDHoPV"
+    }
+   ]
+  },
+  "sig": {
+   "actor": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+   "kid": "sig-2",
+   "alg": "ed25519",
+   "val": "CIw21YyXBMurR6wyjv2V4ZXH5pfPApbT39hU9hAfDmNq1ME0y6FsXm8pp7oalBWD9uTEDj3OgJXO0IgNEfVzBA"
+  }
+ },
+ "envelope_l1_sig_input_hex": "6165702f312f656e76656c6f7065007b22626f6479223a22556c4a53556c4a53556c4a53556c4a5371595a384b46434d595855454459414e48793736503255674663586d685f4e68394878654b784442644b4b783548323448776d41455a31355439576b4e7a6d6e4132506e412d7a5561305837335a5139397664684b7a37567a72564244307465794a544933712d685467567955717235576e34756c51455677694d577739664a357744536755366b5a465561436b52795f547a66566177743479415648376476426b6c743036743646706e7a43425063655f483364704879343532364b7462714631706e6e4f7248774a385439726a702d70564d714a44486f6d6135564e6141367a37304a6136706f5930574632375145516e594b37446e31727551714b4231776a38665437535a72345f384c6d775847326536594c73733665564a674c6a373532306d4d754e4944584d6b4d77626e727a68444e6e73663766396c30344c57687948646145694564317573414c5a6a72416c5474514e55424565614a615462696244654e37577a574b4f614f43445f3857764538353665377244316132466d375252466f4130796371656b5952396b4962636f6f486c425337774d6b6c45733143484a666c4958517374374647593556635a544a42583548672d6870716a30392d43336f4977414448416c427969535f75616a6e7037337270444547547a30634a5177414c505933635047766152434533557251556d6266736c5935387a706e59376f324d5965412d4f5073413445746d787374482d55696b6f416b7659726351586e4e6d35616b533144624b714d38306552374852323245624c426937576e49557947427569784a456e44315169627953565635664c6f6149774e346d4f775157746d78432d56346b6c306835654471722d705a644c505a7a3145386a7552533043725a5352654462575746336d624d5f5a39687465506c6d4f644b4e7754656f6b6c3663575a6e354269424f675235486e3458324673766479416842373449415669486d4d3077464e332d434374787770386671426956585a50744b554c4d53662d66524a37547149366f6c5662457a7831686c46394e6d61723343674a706d34475f4c53444d556e65785564222c22656e63223a7b22616c67223a2268706b652d7832353531392d7368613235362d6368616368613230222c22726563697069656e7473223a5b7b226374223a2265554b6e3879495f35494f396a4a564669537a5f5846624256723959375a434f644871784f73484e36444c4e46304c4d7044675767356a6853487544486f5056222c22656b223a224a687a5a7a5336545835776b565964716750417154576547754b754866776369647a664b43316437385745222c226b6964223a22656e632d31222c22746f223a226167656e743a7a364d6b6f644a487a5938426e36507963527533706f6e375633767a666b31326e626e645763427a326d784d41736132227d5d7d2c22657870223a22323032362d31312d30385431323a30303a30305a222c2266726f6d223a226167656e743a7a364d6b74554c75645474417341685265675950695a363633315256337669763132716434475146387a317842323253222c22696174223a22323032362d31312d30375431323a30303a30305a222c226964223a2230314a43374530303030303030303030303030303030454c3031222c22746f223a226167656e743a7a364d6b6f644a487a5938426e36507963527533706f6e375633767a666b31326e626e645763427a326d784d41736132222c2276223a317d",
+ "l1_content_key_hex": "5151515151515151515151515151515151515151515151515151515151515151",
+ "l1_nonce_hex": "525252525252525252525252",
+ "l1_ephemeral_scalar_hex": "5353535353535353535353535353535353535353535353535353535353535353",
+ "l1_aad_hex": "30314a43374530303030303030303030303030303030454c3031006167656e743a7a364d6b74554c75645474417341685265675950695a363633315256337669763132716434475146387a317842323253",
+ "l1_hpke_info_hex": "30314a43374530303030303030303030303030303030454c3031006167656e743a7a364d6b74554c75645474417341685265675950695a363633315256337669763132716434475146387a317842323253006167656e743a7a364d6b6f644a487a5938426e36507963527533706f6e375633767a666b31326e626e645763427a326d784d41736132",
+ "sealed_three": {
+  "id": "01JC7E0000000000000000EL03",
+  "from": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+  "body": "UlJSUlJSUlJSUlJSqYZ8KFCMYXUEDYANHy76P2UgFcXmh_Nh9HxeKxDBdKKx5H24HwmAEZ15T9WkNzmnA2PnA-zUa0X73ZQ99vdhKz7VzrVBD0teyJTI3q-hTgVyUqr5Wn4ulQEVwiMWw9fJ5wDSgU6kZFUaCkRy_TzfVawt4yAVH7dvBklt06t6FpnzCBPce_H3dpHy4526KtbqF1pnnOrHwJ8T9rjp-pVMqJDHoma5VNaA6z70Ja6poY0WF27QEQnYK7Dn1ruQqKB1wj8fT7SZr4_8LmwXG2e6YLss6eVJgLj7520mMuNIDXMkMwbnrzhDNnsf7f9l04LWhyHdaEiEd1usALZjrAlTtQNUBEeaJaTbibDeN7WzWKOaOCD_8WvE856e7rD1a2Fm7RRFoA0ycqekYR9kIbcooHlBS7wMklEs1CHJflIXQst7FGY5VcZTJBX5Hg-hpqj09-C3oIwADHAlByiS_uajnp73rpDEGTz0cJQwALPY3cPGvaRCE3UrQUmbfslY58zpnY7o2MYeA-OPsA4EtmxstH-UikoAkvYrcQXnNm5akS1DbKqM80eR7HR22EbLBi7WnIUyGBuixJEnD1QibySVV5fLoaIwN4mOwQWtmxC-V4kl0h5eDqr-pZdLPZz1E8juRS0CrZSReDbWWF3mbM_Z9htePlmOdKNwTeokl6cWZn5BiBOgR5Hn4X2FsvdyAhB74IAViHmM0wFN3-CCtxwp8fqBiVXZPtKULMSf-fRJ7TqI6olVbEzx1hlF9NnFrHjY1P3xX2UGmtHI4Cmo",
+  "enc": {
+   "alg": "hpke-x25519-sha256-chacha20",
+   "recipients": [
+    {
+     "to": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+     "kid": "enc-1",
+     "ek": "lOnHHMrN3Sxvv1KeJj8NObrw_tRp3g0ifSStgaQ5S3A",
+     "ct": "nxZaskL6Lw18b6SJ0-HM2mxZXBo-P1FOlPx8_Q0rBLqx1JQcivK9O0EewUcuYqKk"
+    },
+    {
+     "to": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+     "kid": "enc-1",
+     "ek": "OKtmS9hvd9fma92a4HkpE6lP2LM6EmACfktGwfSITGc",
+     "ct": "pytwhs_eW-FLkYi9taXHMCHUlyAa8j-sWjOC1LptsalN0mwNIpEjn_iPXvuPllGV"
+    },
+    {
+     "to": "agent:z6MkujLyD89RJL4XtdkmJ4VGgHAa8XHmp5PtzjQ3Xh4bJmqL",
+     "kid": "enc-1",
+     "ek": "3M-fwAGzRcd0dOduECG94E9-oO2O5h9_bxpOR6WvL1Q",
+     "ct": "D9CArRXiU3_M1UbrC8iD-Kw_qulvmvS7NMG5Fx79LxNS05upa96IDvQ4BgsD-3MT"
+    }
+   ]
+  }
+ },
+ "sealed_three_ephemeral_scalars_hex": [
+  "5454545454545454545454545454545454545454545454545454545454545454",
+  "5555555555555555555555555555555555555555555555555555555555555555",
+  "5656565656565656565656565656565656565656565656565656565656565656"
+ ],
+ "sealed_three_hpke_info_hex": [
+  "30314a43374530303030303030303030303030303030454c3033006167656e743a7a364d6b74554c75645474417341685265675950695a363633315256337669763132716434475146387a317842323253006167656e743a7a364d6b6f644a487a5938426e36507963527533706f6e375633767a666b31326e626e645763427a326d784d41736132",
+  "30314a43374530303030303030303030303030303030454c3033006167656e743a7a364d6b74554c75645474417341685265675950695a363633315256337669763132716434475146387a317842323253006167656e743a7a364d6b74554c75645474417341685265675950695a363633315256337669763132716434475146387a317842323253",
+  "30314a43374530303030303030303030303030303030454c3033006167656e743a7a364d6b74554c75645474417341685265675950695a363633315256337669763132716434475146387a317842323253006167656e743a7a364d6b756a4c79443839524a4c345874646b6d4a345647674841613858486d703550747a6a5133586834624a6d714c"
+ ]
+}

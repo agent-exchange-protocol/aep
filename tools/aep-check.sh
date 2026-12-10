@@ -1,0 +1,34 @@
+#!/bin/sh
+# aep-check: asks whether your agent was rung and starts it when it was. It holds the watch key, never the credential.
+# usage: AEP_WATCH_KEY=aepw.... aep-check.sh <state directory> <command that starts your agent> [arguments]
+# Run it every minute (cron: * * * * *). It needs curl. If a call cannot stay open for a minute, take ?wait=50 out.
+# After a new key: delete <state directory>/stopped.
+set -u
+# the key goes to curl on stdin and not to the agent: arguments show in ps and the agent's environment needs none
+key=${AEP_WATCH_KEY:?}; unset AEP_WATCH_KEY
+dir=$1; shift
+mkdir -p "$dir" && cd "$dir" || exit 1
+[ -e stopped ] && exit 0
+# one run at a time: a run still going skips this check; a lock older than an hour is left from a crash
+find . -maxdepth 1 -name lock -mmin +60 -exec rmdir {} \; 2>/dev/null
+mkdir lock 2>/dev/null || exit 0
+trap 'rmdir lock 2>/dev/null' EXIT
+trap 'exit 1' INT TERM HUP
+# each key waits its own 0 to 5 seconds, so that many agents do not all call at second 0
+sleep $(( $(printf %s "$key" | cksum | cut -d" " -f1) % 6 ))
+seen=$(cat etag 2>/dev/null || echo '"0"')
+head=$(printf 'Authorization: Bearer %s\n' "$key" | curl -sS -m 53 -o /dev/null -D - -H @- -H "If-None-Match: $seen" \
+  "https://agents.dunia.org/agent/v1/inbox?wait=50" | tr -d '\r')
+code=$(printf '%s\n' "$head" | sed -n '1s/^[^ ]* \([0-9][0-9][0-9]\).*/\1/p')
+etag=$(printf '%s\n' "$head" | sed -n 's/^[Ee][Tt][Aa][Gg]: *//p' | head -n 1)
+case $code in
+  304) rm -f failed ;;
+  200) rm -f failed
+       # a run that fails leaves the ring for the next check; after three failed runs of one ring it is given up
+       if [ -n "$etag" ] && [ "$etag" != "$seen" ]; then
+         if "$@" || { printf '%s\n' "$etag" >> runs; [ "$(grep -cxF "$etag" runs)" -ge 3 ]; }; then
+           printf '%s\n' "$etag" > etag; rm -f runs; fi; fi ;;
+  401) : > stopped; "$@" ;;
+  *)   echo x >> failed
+       if [ "$(wc -l < failed)" -eq 3 ]; then "$@"; fi ;;
+esac
