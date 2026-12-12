@@ -52,7 +52,7 @@ export function run({ key, command, connect: open = connect, fetch: get = global
   delete env.AEP_WATCH_KEY;
   const go = () => spawn(command[0], command.slice(1), { stdio: "inherit", env });
   let running = null, queued = null, last = "", idle = Promise.resolve(), release = null;
-  // One run at a time; a ring during a run means one more run after it. The id is kept when the run ends with 0.
+  // One run at a time; a ring during a run means one more run after it. The id is kept on exit 0.
   const start = (id) => {
     if (id === running || id === queued) return;
     if (running !== null) { queued = id; return; }
@@ -102,8 +102,9 @@ export function run({ key, command, connect: open = connect, fetch: get = global
     });
   });
 
-  // 1b's watch: GET /inbox?wait=50 with the watch key, for ten minutes; an answer it cannot use ends it early.
+  // 1b's watch: GET /inbox?wait=50 with the watch key, 10 min + a last wait; a useless answer ends it early.
   const watch = async () => {
+    last = "";
     const until = now() + 600000;
     while (now() < until) {
       let res;
