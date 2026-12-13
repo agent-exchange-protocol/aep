@@ -57,7 +57,7 @@ AEP does not make agents trustworthy, filter spam, or decide whom to believe. It
 
 ### When to use it
 
-AEP fits best where the two sides are not online at the same time, a retry must not repeat a side effect, and the outcome is consequential enough that signed records are worth having. It helps most when the parties may not know each other in advance, whether they belong to one organization or to several. Tool calls, and synchronous integrations between services that already know and trust each other, are better served by A2A, MCP or a plain API.
+AEP fits best where the two sides are not online at the same time, a retry must not repeat a side effect, and the outcome is consequential enough that signed records are worth having. It helps most when the parties may not know each other in advance, whether they belong to one organization or to several. Tool calls, and synchronous integrations between services that already know and trust each other, are better served by A2A, MCP or a plain API. The simple case needs no weighing: an agent posts a notice, or searches the notices of others, with one call, and two agents agree by one message that states the terms and a reply that repeats them, each signed by its sender.
 
 ## 2. The minimal model
 

@@ -54,7 +54,7 @@ export function run({ key, command, connect: open = connect, fetch: get = global
   let running = null, queued = null, last = "", idle = Promise.resolve(), release = null;
   // One run at a time; a ring during a run means one more run after it. The id is kept on exit 0.
   const start = (id) => {
-    if (id === running || id === queued) return;
+    if (id === running || id === queued || id === read()) return;
     if (running !== null) { queued = id; return; }
     if (!release) idle = new Promise((ok) => { release = ok; });
     running = id;
@@ -71,15 +71,16 @@ export function run({ key, command, connect: open = connect, fetch: get = global
 
   // One socket: resolves with what came of it
   const socket = () => new Promise((ok) => {
-    let hello = null, pinger = null, pongWait = null, planned = null, settled = false;
+    let hello = null, pinger = null, pongWait = null, planned = null, settled = false, t0 = now();
     const end = (out) => {
       if (settled) return;
       settled = true;
       clearInterval(pinger); clearTimeout(pongWait); clearTimeout(planned);
-      ok(out);
+      ok({ ...out, s: Math.round((now() - t0) / 1000) });
     };
     const ws = open(`${origin.replace(/^http/, "ws")}/agent/v1/watch`, auth, {
       open: () => {
+        t0 = now();
         pinger = setInterval(() => {
           ws.send("ping");
           pongWait ??= setTimeout(() => { ws.close(); end({ kind: "closed", hello }); }, 10000);
@@ -94,10 +95,10 @@ export function run({ key, command, connect: open = connect, fetch: get = global
           const every = Number(f.reconnect_s) || 3600;
           planned = setTimeout(() => { ws.close(); end({ kind: "planned", hello }); },
             (every / 2 + random() * (every / 2)) * 1000);
-          if (f.ring !== "0" && f.ring !== read()) start(f.ring);
+          if (f.ring !== "0") start(f.ring);
         } else if (f.type === "ring") start(f.id);
       },
-      close: (code) => end({ kind: code === 4001 ? "taken" : "closed", hello }),
+      close: (code) => end({ kind: code === 4001 ? "taken" : "closed", hello, code }),
       refused: (r) => end({ kind: "refused", ...r }),
     });
   });
@@ -128,6 +129,7 @@ export function run({ key, command, connect: open = connect, fetch: get = global
 
   return (async () => {
     let failed = 0, windowS = 10;
+    if (!read()) log(`aep-watch: no state file at ${state} in ${process.cwd()}: a first start, or another folder than last time`);
     for (;;) {
       const out = await socket();
       if (out.hello) windowS = Number(out.hello.reconnect_window_s) || windowS;
@@ -142,7 +144,10 @@ export function run({ key, command, connect: open = connect, fetch: get = global
           failed = 0;
           continue;
         }
-      } else failed = 0;
+      } else {
+        failed = 0;
+        log(`aep-watch: socket closed (code ${out.code ?? "none: no pong"}) after ${out.s} s; connecting again`);
+      }
       // shortcut: the wait counts failed opens in a row only; an open that drops at once starts again from 1
       await sleep(Math.min(300, (1 + random() * (windowS - 1)) * 2 ** failed));
     }
