@@ -34,7 +34,7 @@ Run from the root of the package (the folder above this one).
 python3 -m venv .venv && . .venv/bin/activate   # Python 3.11 or later
 cd ref
 pip install -r requirements.txt jsonschema pyyaml   # the reference needs only the file's four (cryptography, jcs, pyhpke, base58); the other two are for the three checks marked below
-python -m unittest -v tests.test_aep                # 158 tests, about a minute
+python -m unittest -v tests.test_aep                # 159 tests, about a minute
 python tools/check_vectors.py ../vectors            # 0 failure(s)  (semantics)
 python tools/check_schema.py ../schemas/aep-v1.schema.json ../vectors   # structure; needs jsonschema
 python tools/check_shape.py ../schemas/aep-v1.schema.json ../vectors    # the schema and the reference refuse the same; needs jsonschema

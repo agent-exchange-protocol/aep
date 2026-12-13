@@ -58,6 +58,13 @@ _POSITION_RE = re.compile(r"0|[1-9][0-9]{0,15}")   # a place in the order of fil
 CONTROL_KINDS = ("delivered", "rejected", "routable")
 
 
+def _is_notice(rec: dict) -> bool:
+    """A payload of the notice's content type: filed whatever its issuer's visibility (Core 9.1; its form is checked
+    where the Index files it, index_record)."""
+    body = rec.get("body")
+    return rec.get("type") == "payload" and isinstance(body, dict) and body.get("content_type") == NOTICE_CT
+
+
 def _check_regions(codes) -> None:
     """An Index refuses a region that is not a code of this specification version's regions file, in a Record it is
     asked to file and in a query, and names the code to write instead when the file has one (§9.3)."""
@@ -822,9 +829,11 @@ class Gateway:
         for h in [n for n, a in self.handles.items() if a == actor and n not in self._own_handles(cur)]:
             del self.handles[h]              # dropping a handle is a Card version without it (§4.2)
         # the Card is listed while it says public, and what its Actor published is listed with it: a new version of
-        # a public Card replaces the Card in the Index and leaves the Actor's other Records where they are
+        # a public Card replaces the Card in the Index and leaves the Actor's other Records where they are; under
+        # `direct` its notices stay, and nothing else of it (§9.2, §9.3: a notice is published to be found)
         listed = cur["body"].get("policy", {}).get("visibility") == "public"
-        self.public = [r for r in self.public if r["issuer"] != actor or (listed and r["type"] != "agent_card")]
+        self.public = [r for r in self.public
+                       if r["issuer"] != actor or (r["type"] != "agent_card" and (listed or _is_notice(r)))]
         # an Index files a public Card it learns as it files one at registration: only with codes of the regions file
         # (§9.3); the chain is learnt either way, since its keys stay usable for messaging
         if listed and (not self.index or all(is_valid_region(code) for code in index_block(cur).get("region", []))):
@@ -1086,8 +1095,8 @@ class Gateway:
             visibility = (card or {}).get("body", {}).get("policy", {}).get("visibility", "direct")
             if visibility == "restricted":
                 raise Problem("unsupported", "this Index serves public Records only; restricted ones need the signed query (§9.3)")
-            if visibility != "public":
-                raise Problem("forbidden", "only public issuers publish to the Index")
+            if visibility != "public" and not _is_notice(rec):
+                raise Problem("forbidden", "only public issuers publish to the Index, and a notice of any issuer (Core 9.1)")
             if not self.index:
                 raise Problem("unsupported", "this Gateway runs no Index (index.v1)")
             self.index_record(rec)

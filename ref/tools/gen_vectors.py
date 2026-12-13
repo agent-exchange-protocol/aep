@@ -41,6 +41,7 @@ SEEDS = {
     "carol_enc": bytes([0x7B] * 32),
     "three_ephemeral": [bytes([0x54] * 32), bytes([0x55] * 32), bytes([0x56] * 32)],
     "corpus_card_sig": bytes([0x81] * 32),   # the public Card of notices.json's query corpus, a Card of its own
+    "corpus_direct_sig": bytes([0x82] * 32),   # the direct Card of that corpus, whose notice is found and it is not
 }
 IDS = {"alice_card": "01JC7A0000000000000000AC01", "bob_card": "01JC7B0000000000000000BC01", "alice_dev_deleg": "01JC7D0000000000000000DL01",
        "gw_card": "01JC7G0000000000000000GC01", "payload": "01JC7P0000000000000000PL01",
@@ -2054,6 +2055,8 @@ QUERY_LIST = [
     ("near beside a country's code, from Busan: the room's listing at Seoul is too far, whatever its scope", {"near": BUSAN, "region": "KR"}),
     ("a group that a Card matches by its capability's tag", {"tag": "repair|수리"}),
     ("direction alone, offer: a Record without a direction of its own is found by either", {"direction": "offer"}),
+    ("a direct issuer's notice is found by its tag, and its Card, which carries the same tag, is not", {"tag": "lantern"}),
+    ("a direct issuer's region: its notice and the world's, never its Card", {"region": "DE-BE"}),
 ]
 # Refused filters: each breaks one rule, of the key it names; without that key the filter is taken.
 QUERY_REFUSED = [
@@ -2119,6 +2122,14 @@ def query_vectors(A: str, an: SigningKey, B: str, b: SigningKey, t0: int, alice_
                       ttl=14 * 86400, summary="Seoul cyclists", ext={"index.v1": {"tags": ["bicycle", "자전거"], "region": ["KR-11"], "near": [SEOUL]}},
                       rid=_nid("QROOM"), iat=t0)
     corpus += [card, sign_record(room, B, "sig-1", b, signed_at=t0)]
+    # Core 9.1, Profiles 9.3: an issuer whose Card says `direct`, and its notice. The Card carries the notice's
+    # tag and region, so that the one filter that finds the notice would find the Card too if a `direct` Card were filed.
+    dk = SigningKey.from_seed(SEEDS["corpus_direct_sig"])
+    direct = make_card(dk, endpoints=copy.deepcopy(bob_card["body"]["endpoints"]), policy={"visibility": "direct", "contact": "open"},
+                       iat=t0, rid=_nid("QDCARD"), ext={"index.v1": {"tags": ["lantern"], "region": ["DE-BE"]}})
+    quiet = new_record(direct["issuer"], "payload", {"content_type": NOTICE_CT, "data": {"direction": "offer"}}, ttl=14 * 86400,
+                       summary="Paper lantern, handmade", ext={"index.v1": {"tags": ["lantern"], "region": ["DE-BE"]}}, rid=_nid("QDIRECT"), iat=t0)
+    corpus += [direct, sign_record(quiet, direct["issuer"], "sig-1", dk, signed_at=t0)]
     index = Gateway("https://index.example", "index.agent", seed=bytes([0x51] * 32))
     index.learn_chain(copy.deepcopy(alice_chain), now=t0)
     index.learn_chain([copy.deepcopy(bob_card)], now=t0)

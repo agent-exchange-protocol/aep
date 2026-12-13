@@ -3098,6 +3098,100 @@
       "val": "gmfy0E6WDV57SACAxi12WX-3a-kl0LSdQsfgyF7ACJ-KP28eE5l5-aVmwKmtR1dTPKK7csAcwyxDyqvEEKXHBQ"
      }
     ]
+   },
+   {
+    "id": "01JC7N00000000000000QDCARD",
+    "type": "agent_card",
+    "v": 1,
+    "issuer": "agent:z6MkwHB326M2m2sRrJnN9SQaRvt5pLcHXW1QuTCbAfvvFn1u",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "actor_type": "agent",
+     "keys": [
+      {
+       "kid": "sig-1",
+       "purpose": "sig",
+       "alg": "ed25519",
+       "pub": "-gE0epkeBK4PGm2B2yml6k7rWWX1d6ye-0TnsfL7sCg"
+      }
+     ],
+     "endpoints": [
+      {
+       "kind": "relay",
+       "gateway": "agent:z6MkuEUybFgDhSyrmvPMUbezRNH8hHdv8PYpg6PsTcrLXswS",
+       "url": "https://gw.example/v1"
+      }
+     ],
+     "supported": {
+      "v": [
+       1
+      ],
+      "suites": [
+       "ed25519"
+      ],
+      "content_types": [
+       "application/aep.message+json"
+      ]
+     },
+     "policy": {
+      "visibility": "direct",
+      "contact": "open"
+     }
+    },
+    "exp": "2026-12-07T12:00:00Z",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "lantern"
+      ],
+      "region": [
+       "DE-BE"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MkwHB326M2m2sRrJnN9SQaRvt5pLcHXW1QuTCbAfvvFn1u",
+      "kid": "sig-1",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "zEtgrrQAKckOBsoe_3Vu80a4slYTOyvTbpQZd5ZHo-mELLOMxMLdg3ux6I70Z_Sm9AnYZogOsmWbpVbXvuIfCA"
+     }
+    ]
+   },
+   {
+    "id": "01JC7N0000000000000QDIRECT",
+    "type": "payload",
+    "v": 1,
+    "issuer": "agent:z6MkwHB326M2m2sRrJnN9SQaRvt5pLcHXW1QuTCbAfvvFn1u",
+    "iat": "2026-11-07T12:00:00Z",
+    "body": {
+     "content_type": "application/aep.notice+json",
+     "data": {
+      "direction": "offer"
+     }
+    },
+    "exp": "2026-11-21T12:00:00Z",
+    "summary": "Paper lantern, handmade",
+    "ext": {
+     "index.v1": {
+      "tags": [
+       "lantern"
+      ],
+      "region": [
+       "DE-BE"
+      ]
+     }
+    },
+    "sigs": [
+     {
+      "actor": "agent:z6MkwHB326M2m2sRrJnN9SQaRvt5pLcHXW1QuTCbAfvvFn1u",
+      "kid": "sig-1",
+      "signed_at": "2026-11-07T12:00:00Z",
+      "alg": "ed25519",
+      "val": "nl_DDrAave4mmF5KLhx29KMgdXCJOEqL6LZPHVvkqrxlb4yHZCFVzNlSfOnjJdgREUDMsm8K6Bz3nhrZvb7pCg"
+     }
+    ]
    }
   ],
   "answers": [
@@ -3549,6 +3643,7 @@
     "case": "no filter: everything",
     "filter": {},
     "answer": [
+     "01JC7N0000000000000QDIRECT",
      "01JC7N000000000000000QROOM",
      "01JC7N000000000000000QCARD",
      "01JC7N00000000000000000Q45",
@@ -3965,6 +4060,7 @@
      "direction": "offer"
     },
     "answer": [
+     "01JC7N0000000000000QDIRECT",
      "01JC7N000000000000000QROOM",
      "01JC7N000000000000000QCARD",
      "01JC7N00000000000000000Q45",
@@ -4002,6 +4098,25 @@
      "01JC7N00000000000000000Q02",
      "01JC7N00000000000000000Q01",
      "01JC7N00000000000000000Q00"
+    ]
+   },
+   {
+    "case": "a direct issuer's notice is found by its tag, and its Card, which carries the same tag, is not",
+    "filter": {
+     "tag": "lantern"
+    },
+    "answer": [
+     "01JC7N0000000000000QDIRECT"
+    ]
+   },
+   {
+    "case": "a direct issuer's region: its notice and the world's, never its Card",
+    "filter": {
+     "region": "DE-BE"
+    },
+    "answer": [
+     "01JC7N0000000000000QDIRECT",
+     "01JC7N00000000000000000Q28"
     ]
    }
   ],

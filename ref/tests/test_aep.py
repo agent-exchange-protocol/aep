@@ -3107,6 +3107,40 @@ class TestGatewayFlows(Base):
         A.register(visibility="direct")                                             # no longer public: they leave with it
         self.assertEqual(listed(), [])
 
+    def test_a_direct_issuer_publishes_notices_and_nothing_else(self):
+        """Core 9.1, Profiles 9.2 and 9.3: a Gateway forwards a notice to its Index whatever its issuer's
+        visibility, and the Index answers a `direct` issuer's notice as a public one's; its Card and its other
+        Records are not filed, a new `direct` Card version keeps the notices, and public to direct keeps them."""
+        A = Agent(URL1, handle="lantern.one.agent")
+        A.register(visibility="direct")
+
+        def publish(rec):
+            sign_record(rec, A.id, A.kid, A.sig)
+            env = envmod.new_envelope(A.id, A.gw_id, rec, ttl=3600)
+            envmod.sign(env, A.kid, A.sig)
+            return _http("POST", f"{URL1}/v1/send", env)
+
+        def notice(title):
+            rec = new_record(A.id, "payload", {"content_type": "application/aep.notice+json", "data": {"direction": "offer"}},
+                             ttl=86400, summary=title)
+            rec["ext"] = {"index.v1": {"region": ["US-CA"], "tags": ["lamp"]}}
+            return rec
+
+        def found(flt):
+            return sorted(i["record"].get("summary") or i["record"]["type"] for i in self.gw1.query({"filter": flt})["items"])
+        self.assertTrue(publish(notice("A quiet lamp"))["accepted"])
+        other = new_record(A.id, "payload", {"content_type": "application/x-listing+json", "data": {"price": "1"}})
+        self.assertEqual(publish(other)["rejected"][0]["error"]["code"], "forbidden")
+        self.assertEqual(found({"issuer": A.id}), ["A quiet lamp"])
+        self.assertEqual(found({"type": "agent_card", "issuer": A.id}), [])
+        A.register(visibility="direct")                                             # a renewal keeps the notice
+        self.assertEqual(found({"issuer": A.id}), ["A quiet lamp"])
+        A.register(visibility="public")
+        self.assertTrue(publish(other)["accepted"])
+        self.assertEqual(len(found({"issuer": A.id})), 3)
+        A.register(visibility="direct")                                             # public to direct: the notice stays
+        self.assertEqual(found({"issuer": A.id}), ["A quiet lamp"])
+
     def test_a_late_lower_version_is_not_news(self):
         """§6.2: receivers ignore a lower v. A v1 that arrives after v2 is kept and is not handed on as a message."""
         A, B = self._agents("vesna", "wim")
