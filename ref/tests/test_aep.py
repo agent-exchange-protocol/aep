@@ -3140,6 +3140,10 @@ class TestGatewayFlows(Base):
         self.assertEqual(len(found({"issuer": A.id})), 3)
         A.register(visibility="direct")                                             # public to direct: the notice stays
         self.assertEqual(found({"issuer": A.id}), ["A quiet lamp"])
+        A.register(visibility="restricted")                                         # only its audience; this Index answers anyone
+        self.assertEqual(found({"issuer": A.id}), [])
+        A.register(visibility="direct")                                             # restricted to direct: none comes back
+        self.assertEqual(found({"issuer": A.id}), [])
 
     def test_a_late_lower_version_is_not_news(self):
         """§6.2: receivers ignore a lower v. A v1 that arrives after v2 is kept and is not handed on as a message."""

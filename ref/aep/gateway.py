@@ -830,10 +830,14 @@ class Gateway:
             del self.handles[h]              # dropping a handle is a Card version without it (§4.2)
         # the Card is listed while it says public, and what its Actor published is listed with it: a new version of
         # a public Card replaces the Card in the Index and leaves the Actor's other Records where they are; under
-        # `direct` its notices stay, and nothing else of it (§9.2, §9.3: a notice is published to be found)
-        listed = cur["body"].get("policy", {}).get("visibility") == "public"
+        # `direct` its notices stay, and nothing else of it (§9.2, §9.3: a notice is published to be found); under
+        # `restricted` they go too, since only its audience may find them and this Index answers anyone, and a later
+        # `direct` does not bring them back (§9.2)
+        vis = cur["body"].get("policy", {}).get("visibility", "direct")
+        listed = vis == "public"
         self.public = [r for r in self.public
-                       if r["issuer"] != actor or (r["type"] != "agent_card" and (listed or _is_notice(r)))]
+                       if r["issuer"] != actor
+                       or (r["type"] != "agent_card" and (listed or (vis == "direct" and _is_notice(r))))]
         # an Index files a public Card it learns as it files one at registration: only with codes of the regions file
         # (§9.3); the chain is learnt either way, since its keys stay usable for messaging
         if listed and (not self.index or all(is_valid_region(code) for code in index_block(cur).get("region", []))):
