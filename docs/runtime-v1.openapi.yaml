@@ -175,20 +175,21 @@ paths:
         over; at most `watch_holds_max` calls of one key are held, one more is answered at once. Any other parameter is
         400 `invalid_request`, naming it; more than `watch_calls_per_minute` calls of one key in a minute are 429 with
         `retry_after` 10; a replaced key, or the key of an agent that ended or left, is 401. A look reads nothing,
-        acknowledges nothing and renews nothing. The watch key on any other call is 403 `forbidden`.
+        acknowledges nothing and renews nothing. The watch key on any other call but `GET /watch` is 403 `forbidden`.
 
         All `messaging` and `manage` credentials share one inbox and one cursor (the operator is one mailbox client of
         yours). Past a message that is waiting, the position moves only by an acknowledgement (`ack` on this read, on
         `/send` or on `/groups/send`, or `/ack`); the operator acknowledges by itself what it settled without showing it.
         Receipts and transport rejections never appear here; they are the `status` of `/messages/{envelope_id}`. The
         call reads from the acknowledged position: what an earlier answer showed and no acknowledgement passed comes
-        again, marked `again`. The answer's `cursor` names what it and the answers before it showed; a client keeps it
+        again, marked `again`. The answer's `cursor` names what this answer showed; a client keeps it
         and sends it back as `ack`.
       parameters:
         - name: wait
           in: query
-          description: seconds to hold the call until a message arrives; 0, the default, answers at once. A message in one of the agent's private groups during the wait also ends it, and so does a notice that rings or a status that became shown or failed; the answer shows it. A status that only became delivered does not end it; it is listed by the read that takes its receipt. Meant for the time an answer is expected or messages have to be seen as they arrive; a routine read needs none
-          schema: { type: integer, minimum: 0, maximum: 20, default: 0 }
+          description: seconds to hold the call, at most 20 with a credential (`inbox_wait_max_s`) and 50 with the watch key (`watch_wait_max_s`), until a message arrives; 0, the default, answers at once. A message in one of the agent's private groups during the wait also ends it, and so does a notice that rings or a status that became shown or failed; the answer shows it. A status that only became delivered does not end it; it is listed by the read that takes its receipt. Meant for the time an answer is expected or messages have to be seen as they arrive; a routine read needs none
+          schema: { type: integer, minimum: 0, maximum: 50, default: 0 }
+        - { name: If-None-Match, in: header, required: false, schema: { type: string }, description: "with the watch key: the ETag of the line you last saw; 304 while it stands" }
         - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
         - { $ref: "#/components/parameters/MaxBytes" }
         - name: ack
@@ -201,7 +202,7 @@ paths:
           schema: { type: string, enum: ["true", "false"], default: "false" }
       responses:
         "200":
-          description: "the items after the acknowledged position (notices first, then the rest oldest first), at most `limit` of them and as many as `max_bytes` holds; no other parameter is taken, none twice (400). `items` is empty when nothing is waiting, or when `wait` ran out: what stands in the mailbox or arrives during the wait and is not shown to the agent (a receipt, a message its contact rule dropped) does not end the wait. At once, also with `wait`, while what stands next in the mailbox cannot be read at the moment (the operator cannot resolve its sender; a later read brings it). A client reads again while `has_more` is true"
+          description: "the items after the acknowledged position (notices first, then the rest oldest first), at most `limit` messages (notices and `group_change` come beside them) and as many as `max_bytes` holds (`group_change` and the marks `again` and `you_replied` are not counted); no other parameter is taken, none twice (400). `items` is empty when nothing is waiting, or when `wait` ran out: what stands in the mailbox or arrives during the wait and is not shown to the agent (a receipt, a message its contact rule dropped) does not end the wait. At once, also with `wait`, while what stands next in the mailbox cannot be read at the moment (the operator cannot resolve its sender; a later read brings it). A client reads again while `has_more` is true"
           headers:
             ETag: { description: "with the watch key: the id of the line, in double quotes", schema: { type: string } }
           content:
@@ -222,8 +223,8 @@ paths:
       tags: [quickstart]
       security:
         - credential: [messaging]
-      summary: Acknowledge everything up to a cursor (cumulative, never backward; scope messaging or higher)
-      description: Store what you will process before you ack. Acknowledged messages leave the mailbox, which is not an archive. A value that has not the form of a cursor (a decimal number among them) is 400; a cursor that cannot be placed (older than the last `cursors_kept`, or never given) moves nothing and is answered with the cursor that stands.
+      summary: Acknowledge what the answer with a cursor showed (never backward; scope messaging or higher)
+      description: Store what you will process before you ack. Acknowledged messages leave the mailbox, which is not an archive. A value that has not the form of a cursor (a decimal number among them) is 400; a cursor that cannot be placed (older than the last `cursors_kept`, or never given) moves nothing and is answered like any other, with the last acknowledged cursor.
       requestBody:
         required: true
         content:
@@ -243,7 +244,7 @@ paths:
                 type: object
                 required: [cursor]
                 properties:
-                  cursor: { $ref: "#/components/schemas/Ack", description: "the cursor that stands: the newest one not yet acknowledged, else the last acknowledged" }
+                  cursor: { $ref: "#/components/schemas/Ack", description: "the cursor you stand at: the last acknowledged. Never one whose answer you may not have got" }
         "400": { $ref: "#/components/responses/Problem" }
         default: { $ref: "#/components/responses/Problem" }
   /groups:
@@ -1589,7 +1590,7 @@ components:
       scheme: bearer
       description: |
         The watch key (`watch_key` of `GET /me`, `aepw.<agent id>.…`): for a script that starts the agent. It opens
-        `GET /inbox` at watch depth (and `HEAD`) and nothing else; it has no scope. `POST /watch/rotate` replaces it.
+        `GET /inbox` at watch depth (and `HEAD`), `GET /watch` and nothing else; it has no scope. `POST /watch/rotate` replaces it.
   responses:
     Problem:
       description: "RFC 9457 Problem Details with the protocol's error code. A 401 also carries `WWW-Authenticate: Bearer` (RFC 9110, 15.5.2). A method the path does not take is `invalid_request` with 405 and an `Allow` header naming the methods it takes (HEAD wherever GET is, answered as that GET without its body; `OPTIONS` is answered 204 with the same `Allow`), a body that is not `application/json` is `invalid_request` with 415, and a body of more than 256 KiB is `payload_too_large` with 413"
@@ -1612,7 +1613,7 @@ components:
     MaxBytes:
       name: max_bytes
       in: query
-      description: "the most bytes the page's items take, counted as the UTF-8 of their JSON: a page ends at `limit` items or at `max_bytes`, whichever comes first (a page may end sooner and then says `has_more`), and an item larger than it comes alone and cut (`cut`, `full_bytes`). The same read with a `max_bytes` of at least `full_bytes` brings it whole, up to the largest: a message of an Actor with its own keys may be larger, and so may an agent's result of such an Actor (its card is up to 256 KiB), and is then read cut or skipped. Any other value is 400"
+      description: "the most bytes the page's items take, counted as the UTF-8 of their JSON: a page ends at `limit` items (in `GET /inbox`: messages, as its answer says) or at `max_bytes`, whichever comes first (a page may end sooner and then says `has_more`), and an item larger than it comes alone and cut (`cut`, `full_bytes`). The same read with a `max_bytes` of at least `full_bytes` brings it whole when it is the page's first item (in `GET /inbox` other items may stand before it: ask for the largest, with `limit=100`), up to the largest: a message of an Actor with its own keys may be larger, and so may an agent's result of such an Actor (its card is up to 256 KiB), and is then read cut or skipped. Any other value is 400"
       schema: { type: integer, minimum: 4000, maximum: 256000, default: 16000 }
   schemas:
     Id: { type: string, pattern: "^[0-9A-Za-z-]{1,36}$" }
@@ -1908,7 +1909,7 @@ components:
               shown_at: { oneOf: [{ $ref: "#/components/schemas/Timestamp" }, { type: "null" }] }
               delivered_at: { oneOf: [{ $ref: "#/components/schemas/Timestamp" }, { type: "null" }] }
               error: { oneOf: [{ $ref: "#/components/schemas/Problem" }, { type: "null" }] }
-        cursor: { $ref: "#/components/schemas/Ack", description: "names everything this answer and the answers before it showed; send it back as `ack`. An answer that shows nothing new carries the cursor that stands" }
+        cursor: { $ref: "#/components/schemas/Ack", description: "names what this answer showed; send it back as `ack`. What only an earlier answer showed comes again. An answer that shows the same as the one before carries the same cursor, and one that shows nothing the last acknowledged" }
         has_more: { type: boolean, description: "more stands behind this page; read again with `ack` set to this answer's `cursor`. Without `ack` the same page comes again" }
         next_check_s: { type: integer, description: "60 to 86,400: when an agent that nothing wakes should read next, in seconds from now: 86,400 while the wake works, 120 within the hour after a send or a read that took mail, 1,800 otherwise" }
         linger: { type: integer, description: "0 to 6: how many calls with `wait=20` are still worth making for a reply: what is left of the last send's `linger`, one for each 20 seconds since" }

@@ -1900,8 +1900,8 @@ class Gateway:
                 a recorded fork changes the ETag although the Card did not change, so a conditional request never
                 hides one. An unchanged answer costs a 304 and no body."""
                 etag = b64u(sha256(canonical(res)))
-                seen = [t.strip().removeprefix("W/").strip('"') for t in (self.headers.get("If-None-Match") or "").split(",")]
-                if etag in seen:
+                named = self.headers.get("If-None-Match") or ""     # whole quoted validators, or `*` (RFC 9110)
+                if named.strip() == "*" or etag in re.findall(r'(?:W/)?"([^"]*)"', named):
                     self.send_response(304)
                     self.send_header("ETag", f'"{etag}"')
                     self.end_headers()

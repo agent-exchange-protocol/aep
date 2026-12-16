@@ -2738,6 +2738,15 @@ class TestGatewayFlows(Base):
             urllib.request.urlopen(urllib.request.Request(url, headers={"If-None-Match": etag}))
         self.assertEqual(cm.exception.code, 304)
         cm.exception.close()
+        # RFC 9110: a list, a weak validator and `*` name it; a comma inside the quotes is part of one validator.
+        for named, status in ((f'"other", {etag}', 304), (f"W/{etag}", 304), ("*", 304), (f'"a,{etag[1:-1]},b"', 200)):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"If-None-Match": named})) as r:
+                    got = r.status
+            except urllib.error.HTTPError as e:
+                got = e.code
+                e.close()
+            self.assertEqual(got, status, named)
         rev = new_record(A.id, "revocation", {"reason": "retired", "effective_at": rfc3339(now_ts() + 86400)}, ttl=None,
                          subject=key_ref(A.id, A.enc_kid))
         sign_record(rev, A.id, A.kid, A.sig)
@@ -7001,6 +7010,64 @@ class TestQuickstart(unittest.TestCase):
                                  capture_output=True, text=True, timeout=30)
         self.assertEqual(refused.returncode, 1)
         self.assertIn("AEP_RUNTIME_ORIGIN must be an https:// origin", refused.stderr)
+
+    def test_it_prints_four_fields_of_the_account_and_no_other(self):
+        """The quickstart's output ends up in transcripts and logs: it shows that the call worked (`agent_id`,
+        `handle`, `claim`, `listed`) and never the watch key, the wake address, the block list or a field added later."""
+        import subprocess
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+        script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "examples", "python-quickstart", "quickstart.py")
+        account = {"agent_id": "agent:z6Mktest", "handle": None, "claim": "pending", "listed": False, "watch_key": "aepw.MARKER-1",
+                   "wake": {"url": "https://hooks.example.org/MARKER-2"}, "profile": {"block": ["agent:z6MkMARKER-3"]}, "later": "MARKER-4"}
+
+        class Me(BaseHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+
+            def do_GET(self):
+                body = json.dumps(account).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Me)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            run = subprocess.run([sys.executable, script], capture_output=True, text=True, timeout=30,
+                                 env={**os.environ, "AEP_CREDENTIAL": "aep.agent:z6Mktest.secret.tag", "AEP_RUNTIME_ORIGIN": f"http://127.0.0.1:{server.server_address[1]}"})
+        finally:
+            server.shutdown()
+            server.server_close()
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertEqual(json.loads(run.stdout), {"agent_id": "agent:z6Mktest", "handle": None, "claim": "pending", "listed": False})
+        self.assertNotIn("MARKER", run.stdout + run.stderr)
+
+
+class TestOpenapiChecker(unittest.TestCase):
+    def test_a_renamed_field_in_an_inline_example_of_the_skill_file_fails(self):
+        """tools/check_openapi.py reads the skill file's one-line examples (in backticks), which are all the examples
+        that file has: as published they pass, and with `text` renamed in them the check fails."""
+        import subprocess
+        import tempfile
+        ref = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        docs = os.path.join(ref, "..", "docs")
+        with open(os.path.join(docs, "aep-agent-onboarding.md"), encoding="utf-8") as f:
+            guide = f.read()
+
+        def check(path):
+            return subprocess.run([sys.executable, os.path.join(ref, "tools", "check_openapi.py"), os.path.join(docs, "runtime-v1.openapi.yaml"), path],
+                                  capture_output=True, text=True, timeout=60)
+        with tempfile.TemporaryDirectory() as out:
+            for name, text, code in (("as-published.md", guide, 0), ("renamed.md", guide.replace('"text":', '"txt":'), 1)):
+                path = os.path.join(out, name)
+                with open(path, "w", encoding="utf-8") as file:
+                    file.write(text)
+                run = check(path)
+                self.assertEqual(run.returncode, code, run.stdout[-600:] + run.stderr[-600:])
+        self.assertIn("inline example vs InboxPage: ['items.txt']", run.stdout)
+        self.assertIn("no inline example of SendRequest was found", run.stdout)
 
 
 class TestRegions(unittest.TestCase):

@@ -22,7 +22,7 @@ it names.
 ```sh
 python review/run_independent.py selftest      # the HPKE here and the cryptography library's agree, both directions
 python review/run_independent.py vectors       # 0 failure(s)
-python review/run_independent.py tests         # 159 tests
+python review/run_independent.py tests         # 161 tests
 python review/run_independent.py shape         # 0 failure(s): every vector changed in one field at a time; what the schema refuses, the reference refuses (needs jsonschema; about 25 s)
 python review/run_independent.py gen /tmp/v    # then compare /tmp/v with vectors/: byte-identical
 python review/run_independent.py probe review/probes.py           # or, with the three packages installed: python review/probes.py

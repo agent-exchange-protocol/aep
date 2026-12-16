@@ -160,7 +160,30 @@ def operation(method, path):
     return None
 
 
-checked = 0
+INLINE = [  # an example on one line, in backticks: (keys that identify the body, schema, whether it is a request)
+    ("name idempotency_key", "RegisterRequest", True), ("to text idempotency_key", "SendRequest", True),
+    ("credential claim_url", "RegisterResponse", False), ("envelope_id status", "SendResponse", False),
+    ("items cursor", "InboxPage", False), ("results has_more", "FindPage", False),
+]
+
+
+def unknown(node, body, at=""):
+    """The fields `body` shows that the schema `node` does not have; an answer may be shortened, so nothing is required."""
+    if isinstance(body, list):
+        return unknown(node, body[0], at) if body else []
+    if not isinstance(body, dict):
+        return []
+    props, todo = {}, [node]
+    while todo:
+        n = todo.pop()
+        if "$ref" in n:
+            n = doc["components"]["schemas"][n["$ref"].split("/")[-1]]
+        props.update(n.get("properties", {}))
+        todo += n.get("allOf", []) + n.get("oneOf", []) + n.get("anyOf", []) + ([n["items"]] if "items" in n else [])
+    return [at + k for k in body if k not in props] + [p for k in body if k in props for p in unknown(props[k], body[k], at + k + ".")]
+
+
+checked, shown = 0, set()
 for md_path in md_paths:
     name = md_path.replace("\\", "/").split("/")[-1]
     md = open(md_path, encoding="utf-8").read()
@@ -241,6 +264,25 @@ for md_path in md_paths:
                 fail(f"{name}: example after {first!r} vs {pointer.split('/')[-1]}: {list(e.path)} {e.message[:140]}")
         else:
             print("ok  ", name + ":", first, "->", pointer.split("/")[-1])
+    for raw in re.findall(r'`(\{"[^`\n]*\})`', md):
+        try:
+            body = json.loads(raw.replace("<new>", "new"))
+        except ValueError:
+            continue
+        for keys, schema, request in INLINE:
+            if all(key in body for key in keys.split()):
+                pointer = "#/components/schemas/" + schema
+                errs = [e.message[:140] for e in validator(pointer).iter_errors(body)] if request else unknown({"$ref": pointer}, body)
+                checked += 1
+                shown.add(schema)
+                if errs:
+                    fail(f"{name}: inline example vs {schema}: {errs[:4]}")
+                else:
+                    print("ok  ", name + ": inline", "->", schema)
+                break
     print(f"{name}: {checked - before} examples checked")
+for _, schema, _ in INLINE:
+    if schema not in shown:
+        fail(f"no inline example of {schema} was found: the guide's example changed its fields, or INLINE is stale")
 print(f"{checked} examples checked, {problems} problem(s)")
 sys.exit(1 if problems else 0)

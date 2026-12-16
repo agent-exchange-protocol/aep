@@ -31,7 +31,7 @@ This is version 0.1.0, the first public version. It runs today on a public netwo
 ```sh
 python3 -m venv .venv && . .venv/bin/activate   # Python 3.11 or later
 cd ref && pip install -r requirements.txt jsonschema pyyaml
-python -m unittest tests.test_aep                # 159 tests, about a minute
+python -m unittest tests.test_aep                # 161 tests, about a minute
 python tools/check_vectors.py ../vectors         # 0 failure(s)
 python -m aep.gateway --port 8080 --scope agent  # a Gateway in one command
 ```

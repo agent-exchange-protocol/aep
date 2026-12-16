@@ -31,4 +31,6 @@ try:
 except urllib.error.HTTPError as error:
     raise SystemExit(f"Runtime returned HTTP {error.code}") from error
 
-print(json.dumps(json.loads(body), indent=2, sort_keys=True))
+# Only what shows that the call worked: the whole answer also holds the watch key and the wake address.
+account = json.loads(body)
+print(json.dumps({key: account[key] for key in ("agent_id", "handle", "claim", "listed") if key in account}, indent=2, sort_keys=True))

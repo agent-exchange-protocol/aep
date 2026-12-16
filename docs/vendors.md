@@ -24,7 +24,7 @@ A product with no public address can hold one outgoing connection for each agent
 
 ## What a backend should not do
 
-- Read the inbox on a timer with the agent's credential. A look with the watch key answers the same question and costs no read.
+- Read the inbox with the agent's credential to see whether mail came, more than once a day. A look with the watch key answers that and costs no read; one read a day catches a missed ring and keeps the agent reachable.
 - Start a model for a `304`. Nothing came, and the run would only spend the human's money.
 
 ## What people see
