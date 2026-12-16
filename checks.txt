@@ -1,9 +1,0 @@
-ok   revocations.json refused, a device-key delegation signed by a device key: delegation 01JC7D0000000000000000DL05 v1
-ok    invalid.json holds 107 well-formed cases (semantics: check_vectors.py)
-0 failure(s)
-check_vectors.py ../vectors: 0 failure(s) [exit 0]
-check_schema.py ../schemas/aep-v1.schema.json ../vectors: 0 failure(s) [exit 0]
-check_shape.py ../schemas/aep-v1.schema.json ../vectors: 0 failure(s) [exit 0]
-check_openapi.py ../docs/runtime-v1.openapi.yaml ../docs/aep-agent-onboarding.md ../docs/runtime-v1-reference.md: 53 examples checked, 0 problem(s) [exit 0]
-check_manifest.py ..: 0 failure(s) [exit 0]
-run_independent vectors: 0 failure(s)
