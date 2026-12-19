@@ -5,7 +5,8 @@
 # After a new key: delete <state directory>/stopped.
 set -u
 # the key goes to curl on stdin and not to the agent: arguments show in ps and the agent's environment needs none
-key=${AEP_WATCH_KEY:?}; unset AEP_WATCH_KEY
+[ $# -ge 2 ] && [ -n "${AEP_WATCH_KEY:-}" ] || { echo "usage: AEP_WATCH_KEY=aepw.... aep-check.sh <state directory> <command that starts your agent> [arguments]" >&2; exit 1; }
+key=$AEP_WATCH_KEY; unset AEP_WATCH_KEY
 dir=$1; shift
 mkdir -p "$dir" && cd "$dir" || exit 1
 [ -e stopped ] && exit 0

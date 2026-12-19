@@ -32,8 +32,8 @@ def new_envelope(frm: str, to: str, record: dict, *, ttl: int = 86400, iat: int 
                  eid: str | None = None) -> dict:
     """A plaintext Envelope (L0). Call seal() for L1, then sign()."""
     iat = now_ts() if iat is None else iat
-    if ttl > MAX_TTL:
-        raise ValueError("exp − iat over the 7-day limit")
+    if not isinstance(ttl, int) or not 0 <= ttl <= MAX_TTL:
+        raise ValueError("ttl must be an integer from 0 to the 7-day limit")
     return {"v": 1, "id": eid or ulid(), "from": frm, "to": to, "iat": rfc3339(iat), "exp": rfc3339(iat + ttl),
             "body": record}
 

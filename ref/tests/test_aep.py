@@ -630,6 +630,15 @@ class TestIdentity(unittest.TestCase):
 
 
 class TestRecordsAndEnvelopes(unittest.TestCase):
+    def test_new_envelope_takes_a_whole_ttl_from_0_to_7_days(self):
+        """XR31 F2: a negative, fractional or too long ttl is refused; 0 and the limit give exp - iat = ttl."""
+        for bad in (-1, 1.5, envmod.MAX_TTL + 1):
+            with self.assertRaises(ValueError):
+                envmod.new_envelope("agent:a", "agent:b", {}, ttl=bad, iat=1_700_000_000)
+        for ttl in (0, envmod.MAX_TTL):
+            env = envmod.new_envelope("agent:a", "agent:b", {}, ttl=ttl, iat=1_700_000_000)
+            self.assertEqual(env["exp"], envmod.rfc3339(1_700_000_000 + ttl))
+
     def setUp(self):
         self.a, self.ae = K(31), EncKey.from_seed(bytes([32] * 32))
         self.b, self.be = K(33), EncKey.from_seed(bytes([34] * 32))
@@ -6955,6 +6964,45 @@ class TestVectors(unittest.TestCase):
 
 
 class TestQuickstart(unittest.TestCase):
+    def test_it_fails_in_one_line_when_the_origin_is_closed_or_not_json(self):
+        """A closed port, an answer that is not JSON or JSON that is not an object ends with one line on stderr, no
+        traceback (XR31 F6a, review 1)."""
+        import subprocess
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+        script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "examples", "python-quickstart", "quickstart.py")
+
+        class Html(BaseHTTPRequestHandler):
+            body = b"<html>"
+
+            def log_message(self, *a):
+                pass
+
+            def do_GET(self):
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(Html.body)))
+                self.end_headers()
+                self.wfile.write(Html.body)
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Html)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        closed = socket.socket()
+        closed.bind(("127.0.0.1", 0))
+        port = closed.getsockname()[1]
+        closed.close()
+        try:
+            served = f"http://127.0.0.1:{server.server_address[1]}"
+            for where, body in ((f"http://127.0.0.1:{port}", b""), (served, b"<html>"), (served, b"1")):
+                Html.body = body
+                run = subprocess.run([sys.executable, script], capture_output=True, text=True, timeout=30,
+                                     env={**os.environ, "AEP_CREDENTIAL": "aep.agent:z6Mktest.secret.tag", "AEP_RUNTIME_ORIGIN": where})
+                self.assertNotEqual(run.returncode, 0)
+                self.assertNotIn("Traceback", run.stderr)
+                self.assertNotIn("secret", run.stderr)
+                self.assertEqual(len(run.stderr.strip().splitlines()), 1, run.stderr)
+        finally:
+            server.shutdown()
+            server.server_close()
+
     def test_the_credential_goes_to_its_origin_only(self):
         """examples/python-quickstart sends the credential to the origin it was given and to no other (the reference
         file's rule for the credential): a redirect to another origin, by 301, 302, 303, 307 or 308, carries no

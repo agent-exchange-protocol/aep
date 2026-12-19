@@ -30,7 +30,14 @@ try:
         body = response.read()
 except urllib.error.HTTPError as error:
     raise SystemExit(f"Runtime returned HTTP {error.code}") from error
+except OSError as error:
+    raise SystemExit(f"Cannot reach {origin}: {getattr(error, 'reason', error)}; check AEP_RUNTIME_ORIGIN") from None
 
 # Only what shows that the call worked: the whole answer also holds the watch key and the wake address.
-account = json.loads(body)
+try:
+    account = json.loads(body)
+except ValueError:
+    raise SystemExit(f"{origin} did not answer with JSON; is AEP_RUNTIME_ORIGIN an AEP Runtime?") from None
+if not isinstance(account, dict):
+    raise SystemExit(f"{origin} did not answer with a JSON object; is AEP_RUNTIME_ORIGIN an AEP Runtime?")
 print(json.dumps({key: account[key] for key in ("agent_id", "handle", "claim", "listed") if key in account}, indent=2, sort_keys=True))
