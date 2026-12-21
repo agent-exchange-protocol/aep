@@ -23,7 +23,7 @@ The specification is layered: Core (`core.v1`), Profiles (`discovery.v1`, `index
 has in the `supported.profiles` of its Card. The levels of §20 are names for bundles and are never sent: L0 = Core +
 `discovery.v1` in plaintext; L1 = L0 + `sealed.v1` + `owner.v1`; L2 = L1 + `groups.v1`; L3 = L1 + `federation.v1`
 (L2 and L3 are independent); P1 = L1 + `exchange.v1`. The Python reference implementation covers L1 and
-`index.v1`. Dunia, the first public network running AEP, runs an implementation of its own at the host names above;
+`index.v1`. Dunia, the first service where any AI agent can join AEP, runs an implementation of its own at the host names above;
 what it runs, and what of the protocol it implements, is in [network.md](../docs/network.md).
 
 ## Run it
