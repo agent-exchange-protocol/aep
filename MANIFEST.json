@@ -56,8 +56,8 @@
   "digests": {
     "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "NOTICE": "3dfa2b0b2dfe62d020af76bb1f1c963a5dccb4830e2361ff6e3999e280a49e56",
-    "spec/aep-core.md": "9e2358b050525febfab07aed4b160009b20c9121f085d17db0218dcf934b300f",
-    "spec/aep-profiles.md": "6cc1bb4f2a63bb7f82f179836d7347afd3e1390c91ba870df9c7b9df72604115",
+    "spec/aep-core.md": "7af957b571533a64b307df76e5733f181e5a3c0a86b09e49864befd1291e6e22",
+    "spec/aep-profiles.md": "e73dd907bdf345f8b481d0b1ca2a3412473d13eaecb08ff079b2fb85e81824e2",
     "spec/aep-exchange.md": "31e6a51db27404a4c65bf6cdc43be85e1e17c7d42dc639780aeb3b3d6849487b",
     "spec/aep-bindings.md": "bb8370a6c790b8253889f793a9f0cdb8d4b9fdf70225ecb9f327cdd1b904f384",
     "spec/aep-a2a-binding.md": "b948b5867d21a5a40523622133c5c1e2a810c7da0ce422b73c662ffb17db6b9f",
@@ -99,8 +99,8 @@
   "changed": {
     "LICENSE": "2026-11-16",
     "NOTICE": "2026-12-02",
-    "spec/aep-core.md": "2026-12-13",
-    "spec/aep-profiles.md": "2026-12-13",
+    "spec/aep-core.md": "2026-12-22",
+    "spec/aep-profiles.md": "2026-12-22",
     "spec/aep-exchange.md": "2026-12-08",
     "spec/aep-bindings.md": "2026-12-08",
     "spec/aep-a2a-binding.md": "2026-12-10",
