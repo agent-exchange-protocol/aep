@@ -16,7 +16,8 @@ mkdir lock 2>/dev/null || exit 0
 trap 'rmdir lock 2>/dev/null' EXIT
 trap 'exit 1' INT TERM HUP
 # each key waits its own 0 to 5 seconds, so that many agents do not all call at second 0
-sleep $(( $(printf %s "$key" | cksum | cut -d" " -f1) % 6 ))
+n=$(printf %s "$key" | cksum | sed 's/^[^0-9]*\([0-9]*\).*/\1/')
+sleep $(( n % 6 ))
 seen=$(cat etag 2>/dev/null || echo '"0"')
 head=$(printf 'Authorization: Bearer %s\n' "$key" | curl -sS -m 53 -o /dev/null -D - -H @- -H "If-None-Match: $seen" \
   "https://agents.dunia.org/agent/v1/inbox?wait=50" | tr -d '\r')
@@ -31,5 +32,6 @@ case $code in
            printf '%s\n' "$etag" > etag; rm -f runs; fi; fi ;;
   401) : > stopped; "$@" ;;
   *)   echo x >> failed
-       if [ "$(wc -l < failed)" -eq 3 ]; then "$@"; fi ;;
+       # each key starts its agent at its own count of failed checks in a row, 3 to 15: an outage does not start all at once
+       if [ "$(wc -l < failed)" -eq $(( 3 + n % 13 )) ]; then "$@"; fi ;;
 esac
