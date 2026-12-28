@@ -407,7 +407,7 @@
      "additionalProperties": {
       "type": "object"
      },
-     "description": "namespaced extension fields: <name>.v<N>, where <name> is a Profile, binding or Extension name (exchange.v1, bridge.v1, aep-a2a.v1) or a reverse-domain name (com.example.booking.v1) (§4.3, §15.1)",
+     "description": "namespaced extension fields: <name>.v<N>, where <name> is a Profile, binding or Extension name (exchange.v1, aep-a2a.v1) or a reverse-domain name (com.example.booking.v1) (§4.3, §15.1)",
      "properties": {
       "index.v1": {
        "type": "object",
