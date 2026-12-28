@@ -20,7 +20,7 @@ function probe(url, headers) {
     req.on("response", (res) => {
       let body = "";
       res.on("data", (d) => { body += d; });
-      res.on("end", () => {
+      res.on("close", () => {
         let p = {};
         try { p = JSON.parse(body); } catch { /* none */ }
         ok({ status: res.statusCode, code: p.code, retry_after: Number(p.retry_after ?? res.headers["retry-after"]) || 0 });
@@ -38,13 +38,14 @@ export function connect(url, headers, on) {
   const ws = new WebSocket(url, ["aep.watch", Buffer.from(headers.Authorization.slice(7)).toString("base64url")]);
   ws.onopen = () => { opened = true; on.open(); };
   ws.onmessage = (e) => on.message(String(e.data));
-  ws.onerror = () => {};
+  // Node 22 fires `error` alone for an open that fails, Node 24 `error` and `close`.
+  ws.onerror = () => { if (!opened) { ws.onclose?.({}); ws.onclose = null; } };
   ws.onclose = (e) => { if (opened) on.close(e.code); else probe(url, headers).then(on.refused); };
   return { send: (t) => ws.send(t), close: () => ws.close() };
 }
 
 export function run({ key, command, connect: open = connect, fetch: get = globalThis.fetch, spawn = nodeSpawn,
-  now = Date.now, random = Math.random, state = ".aep-watch-state", origin = "https://agents.dunia.org",
+  now = Date.now, random = Math.random, state = `.aep-watch-state.${key.split(".")[1]?.slice(6)}`, origin = "https://agents.dunia.org",
   log = (line) => console.error(line) }) {
   const auth = { Authorization: `Bearer ${key}` };
   const read = () => { try { return readFileSync(state, "utf8").trim(); } catch { return ""; } };
@@ -52,9 +53,9 @@ export function run({ key, command, connect: open = connect, fetch: get = global
   delete env.AEP_WATCH_KEY;
   const go = () => spawn(command[0], command.slice(1), { stdio: "inherit", env });
   let running = null, queued = null, last = "", idle = Promise.resolve(), release = null;
-  // One run at a time; a ring during a run means one more run after it. The id is kept on exit 0.
+  // One run at a time; a ring during a run means one more run after it. The id is kept on exit 0; "0" is no ring.
   const start = (id) => {
-    if (id === running || id === queued || id === read()) return;
+    if (["0", running, queued, read()].includes(id)) return;
     if (running !== null) { queued = id; return; }
     if (!release) idle = new Promise((ok) => { release = ok; });
     running = id;
@@ -68,6 +69,11 @@ export function run({ key, command, connect: open = connect, fetch: get = global
     child.on("error", () => done(1)).on("exit", done);
   };
   const runOnce = () => idle.then(() => new Promise((ok) => go().on("error", ok).on("exit", ok)));
+  // The key has ended: one last run, then a day before the end, so a restart does not start the agent again and again.
+  const ended = () => {
+    log("aep-watch: the key has ended; start me again with the watch_key of GET /me");
+    return runOnce().then(() => sleep(86400)).then(() => 1);
+  };
 
   // One socket: resolves with what came of it
   const socket = () => new Promise((ok) => {
@@ -95,7 +101,7 @@ export function run({ key, command, connect: open = connect, fetch: get = global
           const every = Number(f.reconnect_s) || 3600;
           planned = setTimeout(() => { ws.close(); end({ kind: "planned", hello }); },
             (every / 2 + random() * (every / 2)) * 1000);
-          if (f.ring !== "0") start(f.ring);
+          start(f.ring);
         } else if (f.type === "ring") start(f.id);
       },
       close: (code) => end({ kind: code === 4001 ? "taken" : "closed", hello, code }),
@@ -103,7 +109,7 @@ export function run({ key, command, connect: open = connect, fetch: get = global
     });
   });
 
-  // 1b's watch: GET /inbox?wait=50 with the watch key, 10 min + a last wait; a useless answer ends it early.
+  // GET /inbox?wait=50 with the watch key, 10 min + a last wait; a 401 ends it early.
   const watch = async () => {
     last = "";
     const until = now() + 600000;
@@ -117,7 +123,7 @@ export function run({ key, command, connect: open = connect, fetch: get = global
       if (res.status === 200) {
         res.body?.cancel();
         const id = (res.headers.get("etag") ?? "").replace(/"/g, "");
-        if (id && id !== "0") { last = id; start(id); }
+        if (id) { last = id; start(id); }
       } else if (res.status !== 304) {
         let p = {};
         try { p = await res.json(); } catch { /* none */ }
@@ -129,18 +135,19 @@ export function run({ key, command, connect: open = connect, fetch: get = global
 
   return (async () => {
     let failed = 0, windowS = 10;
-    if (!read()) log(`aep-watch: no state file at ${state} in ${process.cwd()}: a first start, or another folder than last time`);
+    if (!read()) log(`aep-watch: ${state} in ${process.cwd()} holds no ring yet, or this is another folder than last time`);
+    writeFileSync(state, "", { flag: "a" }); // fail now, not after a run
     for (;;) {
       const out = await socket();
       if (out.hello) windowS = Number(out.hello.reconnect_window_s) || windowS;
       if (out.kind === "taken") { log("aep-watch: another watcher took this place"); return 2; }
       if (out.kind === "planned") { failed = 0; continue; }
       if (out.kind === "refused") {
-        if (out.status === 401) { await runOnce(); return 1; }
+        if (out.status === 401) return ended();
         if (out.status === 429 || out.status === 503) { await sleep(out.retry_after || windowS); continue; }
         if (out.code === "unsupported" || ++failed >= 3) {
           log("aep-watch: no socket; watching the inbox for ten minutes");
-          if ((await watch()) === "ended") { await runOnce(); return 1; }
+          if ((await watch()) === "ended") return ended();
           failed = 0;
           continue;
         }

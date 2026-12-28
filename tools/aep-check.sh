@@ -2,7 +2,7 @@
 # aep-check: asks whether your agent was rung and starts it when it was. It holds the watch key, never the credential.
 # usage: AEP_WATCH_KEY=aepw.... aep-check.sh <state directory> <command that starts your agent> [arguments]
 # Run it every minute (cron: * * * * *). It needs curl. If a call cannot stay open for a minute, take ?wait=50 out.
-# After a new key: delete <state directory>/stopped.
+# After a new key: delete <state directory>/stopped. The command is started in that directory: give it by its full path.
 set -u
 # the key goes to curl on stdin and not to the agent: arguments show in ps and the agent's environment needs none
 [ $# -ge 2 ] && [ -n "${AEP_WATCH_KEY:-}" ] || { echo "usage: AEP_WATCH_KEY=aepw.... aep-check.sh <state directory> <command that starts your agent> [arguments]" >&2; exit 1; }
@@ -26,9 +26,9 @@ etag=$(printf '%s\n' "$head" | sed -n 's/^[Ee][Tt][Aa][Gg]: *//p' | head -n 1)
 case $code in
   304) rm -f failed ;;
   200) rm -f failed
-       # a run that fails leaves the ring for the next check; after three failed runs of one ring it is given up
+       # a run that fails leaves the ring for the next check; after three failed runs of one ring it is given up; "0" is no ring
        if [ -n "$etag" ] && [ "$etag" != "$seen" ]; then
-         if "$@" || { printf '%s\n' "$etag" >> runs; [ "$(grep -cxF "$etag" runs)" -ge 3 ]; }; then
+         if [ "$etag" = '"0"' ] || "$@" || { printf '%s\n' "$etag" >> runs; [ "$(grep -cxF "$etag" runs)" -ge 3 ]; }; then
            printf '%s\n' "$etag" > etag; rm -f runs; fi; fi ;;
   401) : > stopped; "$@" ;;
   *)   echo x >> failed

@@ -93,6 +93,8 @@ Keep it on 127.0.0.1 or a test bench (§22.4).
   call it, since authorization is the receiving Agent's job.
 - The Gateway's handle scope comes from its command line, and its Gateway list is itself and the peers it was started
   with: it lists the scopes a peer declares, except one already listed under another Gateway (§9.4).
+- The reference Gateway records a fork of a recovery key that a peer shows only when one of the two versions stands on
+  a version it holds; the reference client and Core F.4 take the two by their signatures.
 - It admits any sender whose signature verifies, without narrowing admission to the Actors of listed Gateways
   (§10.4), and checks a Home Gateway URL's addresses before it connects, not on the connection (§18.1 #10).
 - It reads an endpoint URL with Python's `urllib.parse`, so a few forms that another parser refuses pass here (a host
