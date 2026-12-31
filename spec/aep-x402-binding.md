@@ -1,8 +1,8 @@
 # AEP binding for x402
 
-Version 0.1.0, 2026-12-30. Written against x402 protocol version 2 (`x402Version: 2`; the x402 specification and
+Version 0.1.1, 2026-12-31. Written against x402 protocol version 2 (`x402Version: 2`; the x402 specification and
 its HTTP, MCP and A2A transport documents). This is a separate specification from the Agent Exchange Protocol (AEP)
-itself, with its own version, in the form of the A2A binding (`aep-a2a-binding.md`). Referred to from Core as
+itself, with the package's version, in the form of the A2A binding (`aep-a2a-binding.md`). Referred to from Core as
 binding `aep-x402.v1` (Core §15.2).
 
 MUST, SHOULD and MAY are used as in RFC 2119. "§n" with no prefix cites this document; "Core §n" cites
@@ -104,5 +104,6 @@ payment). Each carries `data_bytes`, a matching `content_digest` and `foreign`, 
 `x402_payto_problem` with bob as the seller. The vectors show the Records before sealing; on the wire a
 `PaymentPayload` travels sealed (§5).
 
-`vectors/invalid.json`: "x402 payment whose payTo the signed PaymentRequired did not name" (refused by
-`x402_payto_problem`).
+`vectors/invalid.json`, kind `x402-payto`, three payments refused by `x402_payto_problem`: to a `payTo` the signed
+`PaymentRequired` did not name; to a `PaymentRequired` signed by an Actor the buyer did not ask; with a `parent` that
+does not name the signed `PaymentRequired`.

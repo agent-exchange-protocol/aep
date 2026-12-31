@@ -1,4 +1,4 @@
-# Agent Exchange Protocol 0.1.0 · Bindings: Relay Session and optional transports
+# Agent Exchange Protocol 0.1.1 · Bindings: Relay Session and optional transports
 
 <!-- part of the AEP specification; see aep-core.md, "Documents" -->
 
@@ -25,5 +25,5 @@ The Agent opens an outbound connection (QUIC or a TLS stream) to a Gateway and u
 
 ### 10.6 Optional bindings
 
-The HTTP binding (§10.4) is the MTI transport at every level; the Relay Session (§10.2) and any binding to another transport are optional, and Envelope and Record semantics are unchanged. Such a binding layers on top of an existing network and leaves it in place.
+The HTTP binding (§10.4) is the MTI transport at every level; the Relay Session (§10.2) and any binding to another transport are optional, and Envelope and Record semantics are unchanged. Such a binding layers on top of an existing network and leaves it in place. The bindings to [A2A](aep-a2a-binding.md), [UCP and AP2](aep-ucp-binding.md) and [x402](aep-x402-binding.md), whose messages travel inside AEP (§15.2), are documents of their own.
 

@@ -1,9 +1,9 @@
 # AEP binding for UCP and AP2
 
-Version 0.1.0, 2026-12-30. Written against the Universal Commerce Protocol (UCP) release `2026-08-25` (ucp.dev,
+Version 0.1.1, 2026-12-31. Written against the Universal Commerce Protocol (UCP) release `2026-08-25` (ucp.dev,
 the checkout, order and AP2 mandates pages) and the Agent Payments Protocol (AP2) `0.2.0` (its CHANGELOG entry of
 2026-04-28: Checkout Mandate, Payment Mandate, Checkout Receipt, Payment Receipt). This is a separate specification
-from the Agent Exchange Protocol (AEP) itself, with its own version, in the form of the A2A binding
+from the Agent Exchange Protocol (AEP) itself, with the package's version, in the form of the A2A binding
 (`aep-a2a-binding.md`). Referred to from Core as bindings `aep-ucp.v1` and `aep-ap2.v1` (Core §15.2).
 
 MUST, SHOULD and MAY are used as in RFC 2119. "§n" with no prefix cites this document; "Core §n" cites

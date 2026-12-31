@@ -1,4 +1,4 @@
-# Agent Exchange Protocol 0.1.0 · Profiles: discovery, index, direct, groups, sealed, owner, federation
+# Agent Exchange Protocol 0.1.1 · Profiles: discovery, index, direct, groups, sealed, owner, federation
 
 <!-- part of the AEP specification; see aep-core.md, "Documents" -->
 
@@ -31,9 +31,9 @@ A handle is a readable name for an Actor: `@alice.agent`, `@alice.acme.agent`. I
 
 `policy.audience` lists the Actor IDs allowed to `query` a restricted Card. `policy.rate_limit` is the integer number of unsolicited Envelopes per sender per day the Actor asks its Gateway to accept; the Gateway enforces it as metadata policy. An Envelope is unsolicited when its sender is neither the Actor's Owner nor on the allow list the Actor set at its Gateway; a Gateway cannot tell a reply from a first contact, so a reply counts like any other Envelope. `policy.contact` is the only contact setting a Card publishes. Allow and block lists never appear in a published Record: the Agent sets them at its Gateway with a signed policy request (`POST /v1/policy`, §10.4). The Gateway drops Envelopes from blocked senders with `forbidden` before they reach the mailbox and accepts allowed senders regardless of `contact`; a blocked sender learns nothing beyond the error, and the contact graph stays between the Agent and its Gateway.
 
-- Discovery covers Cards: who an Actor is (ID, handles, `actor_type`), what it offers (`capabilities[]`, by name), what it speaks (`supported`) and how to reach it (`endpoints`, `policy.contact`). How a capability is invoked, and anything that changes by the hour (availability, price), is a Profile matter: `exchange.v1` adds invocation details per capability and `listing` Records (§14.0). Dynamic state ("available now") is no part of it: the exchange Profile uses `signal{intent: available}`; other Profiles use their own types.
+- Discovery covers Cards: who an Actor is (ID, handles, `actor_type`), what it offers (`capabilities[]`, by name), what it speaks (`supported`) and how to reach it (`endpoints`, `policy.contact`). How a capability is invoked, and anything that changes by the hour (availability, price), is a Profile matter: `exchange.v1` adds invocation details per capability and `listing` Records (§14.0). Dynamic state ("available now") goes into a notice (§9.3).
 - An Index holds signed Records that were published to be found, and nothing else: credentials, private keys and agent-internal state MUST NOT be indexed, and an Index never searches encrypted bodies. Private search over encrypted Records is left to a Profile.
-- Default visibility separates what is offered from what is negotiated. Cards and listings may be public. A buyer's budget, personal constraints and detailed request are private by default: a `signal` published to an Index omits them unless disclosure is the point, as with a salary band in a job posting; proposals go only to the counterparty, and commands and approvals are always encrypted.
+- Default visibility separates what is offered from what is negotiated. Cards and listings may be public. A buyer's budget, personal constraints and detailed request are private by default: a Record published to an Index omits them unless disclosure is the point, as with a salary band in a job posting; proposals go only to the counterparty, and commands and approvals are always encrypted.
 
 ### 9.3 Lookup and introductions (Profile `discovery.v1`; `query` is `index.v1`)
 
@@ -209,5 +209,5 @@ On first contact two Gateways exchange and cache: Gateway ID and trust root, `su
 | `private` | An organization | Org ACL, private Directory and Index, optional egress |
 | `federated` | Public internet | Home-region authority, route leases, independent Indexes (below) |
 
-IDs persist across scopes. Closed-network material MUST NOT be exposed without an explicit federation policy. Large deployments use a Home Directory and independent Indexes: between Indexes a result's identity is `issuer/id@v`, and nothing else is shared or promised, no order, no cursor and no `since` (§9.3); a client that merges answers from more than one Index keeps, for one `issuer/id`, the entry of the highest `v`. This is deliberately less than "Regional Indexes built incrementally from the event log" and "summary/top-K federation" promised, since neither defines anything an implementation can be held to; large Contexts keep one room log plus per-member cursors instead of replicating ciphertext.
+IDs persist across scopes. Closed-network material MUST NOT be exposed without an explicit federation policy. Large deployments use a Home Directory and independent Indexes: between Indexes a result's identity is `issuer/id@v`, and nothing else is shared or promised, no order, no cursor and no `since` (§9.3); a client that merges answers from more than one Index keeps, for one `issuer/id`, the entry of the highest `v`. Large Contexts keep one room log plus per-member cursors instead of replicating ciphertext.
 

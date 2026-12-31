@@ -1,9 +1,9 @@
 # AEP binding for A2A
 
-Version 0.1.0, 2026-12-10. Written against the Agent2Agent (A2A) Protocol Specification, version 1.0 (checked against the
+Version 0.1.1, 2026-12-31. Written against the Agent2Agent (A2A) Protocol Specification, version 1.0 (checked against the
 `v1.0.1` text, 2026-05-26: a documentation-only patch of `v1.0.0`, 2026-03-12; both are version "1.0" on the wire,
-§3.6 of that specification). This is a separate specification from the Agent Exchange Protocol (AEP) itself,
-with its own version. Referred to from Core as binding `aep-a2a.v1`.
+A2A §3.6). This is a separate specification from the Agent Exchange Protocol (AEP) itself,
+with the package's version. Referred to from Core as binding `aep-a2a.v1`.
 
 MUST, SHOULD and MAY are used as in RFC 2119. "A2A §n" cites the A2A specification; "§n" with no prefix cites this
 document; "Core §n" cites `aep-core.md`.
@@ -94,7 +94,7 @@ reading an inbox gains nothing from a pointer it cannot follow. This needs no Ru
 `application/aep.a2a+json`, registered by AEP for a carried A2A JSON-RPC request or response object, provisional
 like AEP's other `application/aep.*+json` types (Core §21). This is **not** A2A's own `application/a2a+json`:
 A2A's text gives that type to its HTTP+JSON/REST binding specifically (A2A §14.1.1: "This media type is intended
-for the HTTP+JSON/REST binding"; §11.1 uses it there), while A2A's JSON-RPC binding, which is what this document
+for the HTTP+JSON/REST binding"; A2A §11.1 uses it there), while A2A's JSON-RPC binding, which is what this document
 carries, uses plain `application/json` (A2A §9.1). `foreign.protocol: "a2a"` is the value this binding writes.
 
 A `payload` Record carrying an A2A object (Core §7's `payload` row holds everything this needs):

@@ -1,7 +1,7 @@
 # AEP Extension payment.v1: a payment request and its receipt
 
-Version 0.1.0, 2026-12-30. An optional Extension of the Agent Exchange Protocol (AEP) in the sense of Core §15.1,
-defined by the specification itself like `index.v1` and `interfaces.v1`, with its own version. It adds two statements
+Version 0.1.1, 2026-12-31. An optional Extension of the Agent Exchange Protocol (AEP) in the sense of Core §15.1,
+defined by the specification itself like `index.v1` and `interfaces.v1`, with the package's version. It adds two statements
 to a plain message: "pay me this amount at this page" and "I received it".
 
 MUST, SHOULD and MAY are used as in RFC 2119. "§n" with no prefix cites this document; "Core §n" cites

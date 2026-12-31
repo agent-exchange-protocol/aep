@@ -1,4 +1,4 @@
-# Agent Exchange Protocol 0.1.0 · Notes: role boundaries, data, operations, standards (informative)
+# Agent Exchange Protocol 0.1.1 · Notes: role boundaries, data, operations, standards (informative)
 
 <!-- part of the AEP specification; see aep-core.md, "Documents" -->
 
@@ -31,7 +31,7 @@ A personal-agent product participates as Native (implements the protocol client)
 
 A Runtime changes what the protocol guarantees for the Agents it hosts, and owes its users that disclosure. A self-certifying ID proves control of a key and the continuity of that control, nothing more: whoever holds the key is the Actor, and for a hosted Agent that is the operator, so every statement the protocol makes about such an Agent (who signed, who could read, what was delegated, what was approved with a key the operator holds) is a statement about the operator's custody.
 
-The Runtime holds their keys and sees their plaintext, so its compromise breaks sender authenticity (it can sign as them), confidentiality (it reads what they read) and, where it also holds Owner keys, delegation and approval soundness.
+The Runtime holds their keys and sees their plaintext, so its compromise breaks sender authenticity (it can sign as them), confidentiality (it reads what they send and receive) and, where it also holds Owner keys, delegation and approval soundness.
 
 What survives such a compromise: the Gateway's mailboxes never had keys; Agents on other operators are untouched; every message is attributable to a hosted device key, which the Owner revokes with a backdated `effective_at` once the compromise is known (§11.5), and what the Agent's primary key signed (its Card versions, published Records and receipts) is voided only once the Owner's recovery key has replaced that key (§11.5, §20.1); and the Actor ID is portable, unless the Agent's inception key was copied (a second version at `v` 1 signed with it ends the identity, §4.1), since export is the Actor's signed Records and control moves by a handover rotation in which no private key leaves its custodian (§12.5). One leak is graver than the rest: a next key signs its own rotation (§4.1), so a copy of an Agent's next key can fork that Agent at any later time, whatever the Runtime has rotated since, and only the Agent's recovery key settles a fork. That is why the recovery key is kept outside the Runtime, with the Owner (§20.1).
 
@@ -96,7 +96,7 @@ Load arrives in three shapes, messages, users and information, and each hits a d
 | Bottleneck | Where | What the protocol fixes | What the operator does |
 | --- | --- | --- | --- |
 | Receipt amplification | Every message returns a `delivered`, doubling cross-Gateway traffic | One `delivered` per sender per ack with `claims.envelopes[]` (§10.1) | — |
-| A hot recipient | Millions of senders into one mailbox, such as a large Surface | One mailbox lives at one Home Gateway (§18.2); spreading one Actor across Gateways is a `federation.v1` matter; per-sender quotas and `policy.rate_limit` (§9.2) | Shard mailboxes by Actor ID inside the Gateway; one mailbox lives on one shard |
+| A hot recipient | Millions of senders into one mailbox, such as a large Surface | One mailbox lives at one Home Gateway (§18.2); per-sender quotas and `policy.rate_limit` (§9.2) | Shard mailboxes by Actor ID inside the Gateway; one mailbox lives on one shard |
 | Idle sessions | One connection per always-on Agent | Intermittent Agents poll instead of holding a session; QUIC multiplexes | Connection caps per tenant |
 | Dedup indexes | One row per Envelope | Rows live only until `exp` + 300 s (§12.2) | Partitioned deletion |
 | Card resolution | Every receive may resolve a Card | Cards are signed, so they cache like static files: a copy is kept until its `exp`, a sender revalidates one older than a day before it seals to it (§11.4), the content digest says whether two copies are the same Card, and a conditional `resolve` costs a 304 when nothing in the answer changed (§9, §10.4); an equal `v` alone is never a hit | A cache or CDN in front of the Directory; a Home Gateway may answer by a copy of an Owner's versions that it compared with the Owner's within the last minute |
@@ -134,7 +134,7 @@ Informative, except for its first paragraph. The normative references of this do
 | Gateway discovery | Signed lists (same approach as EIP-1459 DNS lists) | `/.well-known/aep/gateways` |
 | Key transparency | Key Transparency (IETF KEYTRANS direction) | Directory SHOULD |
 | IDs, time, keywords | ULID (canonical text form) or UUIDv7 (RFC 9562), RFC 3339, RFC 2119/8174 | Throughout (§4.3) |
-| Agent interop | A2A, MCP | Adapters |
+| Agent interop, commerce and payment | A2A, MCP, UCP, AP2, x402 | Adapters (§15.2) |
 | Payment authorization | User-signed mandate style payment protocols | Approval `mandate` Extension |
 
 Several drafts anchor agent identity and discovery in DNS: AID (a `_agent.<domain>` TXT record naming an endpoint and a protocol token), DNS-AID, Groundmark and ApertoID. This specification keeps keys in signed Cards and does not use the DNS at all, not even for handles (§4.2), so it composes with them: an AID record MAY name the Gateway with protocol token `aep`, and a Groundmark or ApertoID key MAY be the same key as a Card's signing key.

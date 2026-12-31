@@ -100,7 +100,7 @@ Keep it on 127.0.0.1 or a test bench (§22.4).
 - It reads an endpoint URL with Python's `urllib.parse`, so a few forms that another parser refuses pass here (a host
   with a space, `256.1.1.1`) and a few it takes are refused here (an empty userinfo, a URL of more than 2,048
   characters).
-- The reference Index serves public Records only: a Record of an Actor whose Card says `visibility: restricted` is
+- The reference Index files no restricted Record: one of an Actor whose Card says `visibility: restricted` is
   answered `unsupported`, since the signed restricted query of §9.3 is not implemented.
 - The reference client has no check for `contact: invite` (§9.3), so it refuses to publish a Card that says `invite`.
 - The client resolves a Card again in full where a conditional request would do (§10.4). It asks only the first page
