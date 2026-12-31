@@ -19,7 +19,7 @@ from aep.crypto import EncKey, SigningKey  # noqa: E402
 from aep.geo import distance_km, format_point, parse_point  # noqa: E402
 from aep.ids import actor_id, parse_actor_id  # noqa: E402
 from aep.record import (KeyBook, RecordError, card_digest, check_index_block, digest_bytes, index_tag, is_key_event,  # noqa: E402
-                        key_events, parse_ts, payload_digest_problem, x402_payto_problem, primary_key, record_sig_input, recovery_fork, recovery_key,
+                        key_events, parse_ts, payload_digest_problem, payment_block, x402_payto_problem, primary_key, record_sig_input, recovery_fork, recovery_key,
                         recovery_pub, same_recovery, same_step, verify_card_chain, verify_context_step, verify_record)
 
 T0 = parse_ts("2026-11-07T12:00:00Z")
@@ -364,6 +364,29 @@ def check_payment_bindings(re_: dict, book: KeyBook) -> None:
           x402_payto_problem(re_["x402_payment_required"], re_["x402_payment_payload"], bob) is None)
 
 
+def check_payment_extension(re_: dict, book: KeyBook) -> None:
+    """vectors/records_envelopes.json's payment_request and payment_receipt (spec/aep-payment.md §7): each Envelope
+    verifies with the Record it carries, the block of that Record is in force for the Envelope's recipient
+    (payment_block), the request's to the last second of its Record's exp, and the receipt names the request and
+    repeats its amount."""
+    for name in ("payment_request", "payment_receipt"):
+        env = re_[name]
+        try:
+            envmod.verify(env, book, ingress=True, now=T0)
+            verify_record(env["body"], book, now=T0, envelope_from=env["from"], envelope_iat=parse_ts(env["iat"]))
+            check(f"payment.v1: {name} verifies, Envelope and Record", True)
+        except Exception as e:   # noqa: BLE001
+            check(f"payment.v1: {name} verifies, Envelope and Record", False, f"{type(e).__name__}: {e}")
+        check(f"payment.v1: {name}'s block is in force", payment_block(env["body"], env, T0) == env["body"]["ext"]["payment.v1"])
+    request, receipt = (re_[name]["body"] for name in ("payment_request", "payment_receipt"))
+    last = parse_ts(request["exp"])
+    check("payment.v1: payment_request's block is in force to the last second of its Record's exp, and not after it",
+          payment_block(request, re_["payment_request"], last) is not None and payment_block(request, re_["payment_request"], last + 1) is None)
+    check("payment.v1: payment_receipt names payment_request and repeats its amount",
+          receipt["ext"]["payment.v1"]["request_ref"] == f"{request['issuer']}/{request['id']}@{request['v']}"
+          and receipt["ext"]["payment.v1"]["amount"] == request["ext"]["payment.v1"]["amount"])
+
+
 def main(vdir: str) -> int:
     load = lambda n: json.load(open(os.path.join(vdir, n), encoding="utf-8"))
     keys, jcs, cards, re_, ra, inv = (load(n) for n in ("keys.json", "jcs.json", "cards.json", "records_envelopes.json",
@@ -684,6 +707,16 @@ def main(vdir: str) -> int:
                 problem = x402_payto_problem(obj["required"], obj["payment"], obj["seller"])
                 if problem:
                     raise RecordError("invalid_request", problem)
+            elif kind == "payment-block":
+                # the Extension payment.v1 (spec/aep-payment.md §4 rule 1): the Envelope and its Record verify, and a
+                # refusal of either is no pass here; what is refused is the block, which is not in force
+                try:
+                    envmod.verify(obj, book, ingress=True, now=T0)
+                    verify_record(obj["body"], book, now=T0, envelope_from=obj["from"], envelope_iat=parse_ts(obj["iat"]))
+                except RecordError as e:
+                    raise AssertionError(f"the message itself is refused: {e}")
+                if payment_block(obj["body"], obj, T0) is None:
+                    raise RecordError("invalid_request", "the block is not in force")
             elif kind == "payload-digest":
                 # the A2A binding's own addition (spec/aep-a2a-binding.md §4): not part of verify_record
                 # itself (payload_digest_problem's own docstring says why), so checked here on its own
@@ -706,6 +739,7 @@ def main(vdir: str) -> int:
     # The A2A binding (spec/aep-a2a-binding.md)
     check_a2a_binding(cards, re_, book)
     check_payment_bindings(re_, book)
+    check_payment_extension(re_, book)
     print(f"\n{fails} failure(s)")
     return 1 if fails else 0
 

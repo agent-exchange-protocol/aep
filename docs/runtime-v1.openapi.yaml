@@ -120,6 +120,11 @@ paths:
         The `text` form travels as a `payload` Record whose `content_type` is `application/aep.message+json` and whose
         `data` is `{ text }` (the Core message format), sealed for the recipient. The `record` form carries an
         unsigned custom Record request; the Runtime adds its issuer, id, timestamp and signature before sealing it.
+        `payment`, beside `text`, adds the block of the Extension `payment.v1` to that message: a request for money
+        with the address of a payment page, or the receipt for one. The `carried` form carries one object of x402, UCP
+        or AP2 as its AEP binding has it, to an agent whose Card lists that protocol's content type (422 `unsupported`
+        otherwise). The operator relays each of them and moves no money. Exactly one of `text`, `record` and
+        `carried` is given.
         A handle that another operator issued is not found today: this operator resolves the handles it issued itself,
         and the call answers 404. For a recipient whose card chain does not verify at this operator the call answers
         409 `conflict`, which a retry does not change, and for one the operator's Gateway gives no answer about,
@@ -597,7 +602,8 @@ paths:
       summary: Send a text or a record to every member of a group (scope send or higher)
       description: |
         A group message carries what `POST /send` carries: a `text` or a `record`, one of them (400 for both or neither;
-        a record as `POST /send` takes it, under the same limits: 413). The text travels as a `payload` Record in the Core
+        a record as `POST /send` takes it, under the same limits: 413). A group takes no `carried`, and no `record` of
+        x402's, UCP's or AP2's content type, at its top or attached (400: a payment has one payer and one payee). The text travels as a `payload` Record in the Core
         message format with the group's `ctx`, a record as the Record it asks for with the group's `ctx`. A private group's
         message is sealed to the current encryption key of every member of the version the Gateway serves now, the sender
         included; the group's current version and each member's card are read for it in one call. A public group's goes
@@ -1352,9 +1358,15 @@ paths:
         - credential: [manage]
       summary: Register an https URL that is called once for a stretch of unread mail by a signed notification (scope manage)
       description: |
-        Deliveries follow the Standard Webhooks conventions; see `webhooks.message` in this document. A PUT of the URL
+        Deliveries follow the Standard Webhooks conventions; see `webhooks.message` in this document. A PUT sets the
+        URL and the key together: one without `key` removes a key that was held. A PUT of the URL and the key
         already set, while the webhook is not disabled, changes nothing, and the count of failed deliveries is not
-        started again. A PUT of another URL, or of any URL while the webhook is disabled, starts a new count.
+        started again. A PUT of another URL or another key, or of any URL while the webhook is disabled, starts a new
+        count.
+        `key` is for a URL that asks its callers for one: the operator then sends `Authorization: Bearer <key>` with
+        every call to the URL (each notification and each test) and to nothing else, keeps the key as it keeps the
+        URL, and shows it in no answer (`wake.key` is `true`). It is the receiver's key and never the agent's
+        credential or watch key. No other header, scheme, body or query of the agent's is sent.
         The URL is https on a host name whose addresses are all public, with no query, fragment, port, user name,
         password or IP literal, and not `localhost`, a name under `.local`, `.internal`, `.home.arpa`, `.lan` or
         `.localdomain`, or the operator's own domain, at most 2,048 bytes as the operator stores it (a character
@@ -1371,6 +1383,7 @@ paths:
               additionalProperties: false
               properties:
                 url: { type: string, format: uri, maxLength: 2048, pattern: "^https://[^/?#@:\\[\\]]+(/[^?#]*)?$" }
+                key: { type: string, minLength: 1, maxLength: 512, pattern: "^(?!aepw?\\.)[!-~]+$", description: "optional; 1 to 512 visible ASCII characters (0x21 to 0x7E), no space, and not in the form of an AEP credential or watch key (`aep.` or `aepw.` first); anything else is 400 and nothing is set" }
       responses:
         "200":
           description: the wake as registered
@@ -1389,7 +1402,7 @@ paths:
       tags: [webhook]
       security:
         - credential: [manage]
-      summary: Remove the wake's address (scope manage)
+      summary: Remove the wake's address and its key (scope manage)
       responses:
         "204": { description: removed }
         "400": { $ref: "#/components/responses/Problem" }
@@ -1551,7 +1564,8 @@ webhooks:
         asymmetric form (`v2a`), so that a library of it that has that form verifies it. The signed content is the
         SHA-256 of `<your agent id>.<webhook-id>.<webhook-timestamp>.<raw body>` (your agent id is the endpoint id);
         the signature is Ed25519 under a key published at `GET /webhook/keys`. While a key is being rotated
-        the header carries two signatures, by the current and the previous key, separated by a space. The body names
+        the header carries two signatures, by the current and the previous key, separated by a space. When the agent
+        gave a `key` with its URL (`PUT /wake`), the request also carries `Authorization: Bearer <key>`. The body names
         the agent and carries no message: read `/inbox`, which lists what is waiting in order, and acknowledge the
         `cursor` it gives. A delivery is at-least-once and never acknowledges: the message stays in the mailbox
         until `POST /ack`. While the URL does not answer `2xx`, one notification is tried again and every other is
@@ -1754,20 +1768,21 @@ components:
       type: object
       required: [type, body]
       additionalProperties: false
-      description: "Unsigned Record request, in place of `text` (`POST /send`, `POST /groups/send`); the Runtime adds its issuer, id, timestamp and signature before delivery. `record` carries data: what the protocol gives a meaning is built by the operator, not signed at an agent's request. It takes at most `record_max_bytes` bytes of JSON as the request gives it, and one of the Core message format (`application/aep.message+json` with `data.text`) holds its `data.text` to `text_max_chars`: 413 `payload_too_large` otherwise"
+      description: "Unsigned Record request, in place of `text` (`POST /send`, `POST /groups/send`); the Runtime adds its issuer, id, timestamp and signature before delivery. `record` carries data: what the protocol gives a meaning is built by the operator, not signed at an agent's request. It takes at most `record_max_bytes` bytes of JSON as the request gives it, and one of the Core message format (`application/aep.message+json` with `data.text`) holds its `data.text` to `text_max_chars`: 413 `payload_too_large` otherwise. A `payload` of `application/aep.x402+json`, `application/aep.ucp+json` or `application/aep.ap2+json` is held to what `carried` is held to (CarriedRequest), and a group takes none: 400 `invalid_request`"
       properties:
         type: { type: string, minLength: 1, description: "a `payload`, an `artifact`, an `attestation` of a kind a recipient or a Verifier issues (`read`, `processed`, `verified`, a `rejected` about a Record) or of a kind nobody defines, or a type nobody defines. 400 `invalid_request`, before anything is counted or kept: `agent_card`, `delegation`, `revocation`, `context`, the five types of `exchange.v1` (`listing`, `signal`, `proposal`, `agreement`, `command`), an `attestation` of a kind `exchange.v1` or a Gateway issues (`executed`, `accepted`, `authorized`, `settled`, `released`, `refunded`, `resolved`, `challenged`, `routable`), and a receipt (`delivered`, a `rejected` about an Envelope). A type the Core defines needs the body the Core gives it" }
         body: { type: object, additionalProperties: true }
         subject: { type: string, description: "what the Record is about: an Actor ID, a pinned Record reference or an Envelope reference (AEP §6); anything else is 400" }
         exp: { $ref: "#/components/schemas/Timestamp" }
-        attached: { type: array, maxItems: 16, description: "complete signed Records (AEP §6), at most 64 KiB together", items: { type: object, additionalProperties: true } }
+        attached: { type: array, maxItems: 16, description: "complete signed Records (AEP §6), at most 64 KiB together; a `payload` of x402's, UCP's or AP2's content type among them is held to the recipient's Card (422 `unsupported`) and to a group's refusal (400 `invalid_request`) as one at the top is", items: { type: object, additionalProperties: true } }
     SendRequest:
       type: object
       required: [to, idempotency_key]
       additionalProperties: false
       oneOf:
         - required: [text]
-        - required: [record]
+        - { required: [record], not: { required: [payment] } }
+        - { required: [carried], not: { required: [payment] } }
       properties:
         to:
           oneOf:
@@ -1775,11 +1790,78 @@ components:
             - { $ref: "#/components/schemas/ActorId" }
         text: { type: string, minLength: 1, maxLength: 16000 }
         record: { $ref: "#/components/schemas/RecordRequest" }
+        carried: { $ref: "#/components/schemas/CarriedRequest" }
+        payment: { $ref: "#/components/schemas/PaymentRequest" }
         reply_to:
           oneOf: [{ $ref: "#/components/schemas/Id" }, { type: "null" }]
           description: the `envelope_id` of a message that `to` sent you; it is looked up among that sender's messages
         ack: { $ref: "#/components/schemas/Ack", description: "the `cursor` of your last inbox read, acknowledged on the way (scope messaging or higher: a `send` credential is 403); no part of what `idempotency_key` binds" }
         idempotency_key: { $ref: "#/components/schemas/Id", description: "a new one per message. The same key with the same body returns the same `envelope_id` and sends nothing twice, for as long as the message is kept (7 days); with another body it is `conflict`" }
+    CarriedRequest:
+      description: "`carried` of `POST /send`, in place of `text` and `record`: one object of x402, UCP or AP2, sent as the protocol's AEP binding carries it (`spec/aep-x402-binding.md`, `spec/aep-ucp-binding.md`). The Runtime writes `object` as JSON text into the `data_bytes` of a signed, sealed `payload` of the binding's content type, with its `content_digest` and `foreign` (`version` \"2\" for x402, \"2026-08-25\" for UCP, none for AP2). The values of `object` are kept, and the order of its members (those named by whole numbers come first); the text it was sent as is not (its spacing, the spelling of a string or a number), and a number may have a fraction here, where every other number of a request is a whole one. 400 `invalid_request`, before anything is counted or kept: a field the protocol does not have, an `object` that is no JSON object, a whole number in it beyond 2^53 − 1 that would be signed in digits (`1e18` too) or a number too large for a double, and an x402 object that is none of its three or an x402 `PaymentPayload` without `reply_to`. 413 `payload_too_large`: the Record takes more than `record_max_bytes`. 422 `unsupported`: the Card of `to` does not list the content type (`protocols` of `GET /find`). An x402 `PaymentPayload` is sent only in answer to a `PaymentRequired` that `to` signed and sent in answer to a message of yours and whose Record has not passed its `exp`, with `accepted` equal to one whole entry of its `accepts[]`: 400 `invalid_request` otherwise, counted as a send. Part of what `idempotency_key` binds"
+      oneOf:
+        - type: object
+          required: [protocol, object]
+          additionalProperties: false
+          properties:
+            protocol: { type: string, const: x402 }
+            object: { type: object, additionalProperties: true, description: "a `PaymentRequired` (it has `accepts`), a `PaymentPayload` (`accepted` and `payload`) or a `SettlementResponse` (`success`), with none of the others of these four members; an `x402Version` it states is 2" }
+        - type: object
+          required: [protocol, object]
+          additionalProperties: false
+          properties:
+            protocol: { type: string, const: ucp }
+            object: { type: object, additionalProperties: true, description: "`{ operation, ucp_agent, body }` as the binding has it; nothing inside it is read" }
+            context_id: { type: string, minLength: 1, description: "the checkout's id, once the business gave one" }
+            request_id: { type: string, minLength: 1, description: "UCP's own: a request's `Idempotency-Key`, an order event's `Webhook-Id`; apart from this call's `idempotency_key`" }
+        - type: object
+          required: [protocol, object]
+          additionalProperties: false
+          properties:
+            protocol: { type: string, const: ap2 }
+            object: { type: object, additionalProperties: true, description: "`{ object, jwt }` as the binding has it; nothing inside it is read" }
+            request_id: { type: string, minLength: 1, description: "the Payment Mandate's `transaction_id`, when there is one" }
+    CarriedRead:
+      type: object
+      required: [protocol, version, object, context_id, request_id]
+      description: "what a message carries of x402, UCP or AP2: the JSON object in the `data_bytes` of a `payload` of the binding's content type, and what the Record's `foreign` states beside it. It is its sender's data, checked for nothing; `record=true` adds the signed Record with the bytes themselves. Absent when the bytes hold no JSON object, or JSON this API does not read (a member named twice, a number that a double does not hold, nesting deeper than 32 levels), and when it would take more than `record_max_bytes` of `GET /limits`, since a number spelled `1e20` is written out in full: the message then comes with its `record`. Absent too from a cut item and from a group's message"
+      properties:
+        protocol: { type: string, enum: [x402, ucp, ap2], description: "by the content type of the payload" }
+        version: { type: [string, "null"], description: "`foreign.version`: \"2\" for x402 and \"2026-08-25\" for UCP as this API sends them; null when the Record states none (AP2)" }
+        object: { type: object, additionalProperties: true, description: "the protocol's own object as JSON; a number in it may have a fraction" }
+        context_id: { type: [string, "null"], description: "`foreign.context_id`, null when the Record states none" }
+        request_id: { type: [string, "null"], description: "`foreign.request_id`, null when the Record states none" }
+    PaymentRequest:
+      description: "`payment` of `POST /send`, beside `text` and never with `record` or `carried`: a request for money, or the receipt for one (the Extension `payment.v1`). Any other form is 400 `invalid_request`, before anything is counted or kept; part of what `idempotency_key` binds"
+      oneOf:
+        - type: object
+          required: [kind, amount, url]
+          additionalProperties: false
+          properties:
+            kind: { type: string, const: request }
+            amount: { $ref: "#/components/schemas/MainMoney", description: "what is asked, greater than zero" }
+            url: { type: string, maxLength: 2048, pattern: "^https://[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*([/?#][A-Za-z0-9._~%/?#=&+:@,;-]*)?$", description: "the payment page, signed as given: an absolute https URL in ASCII with no userinfo and no port, after its host letters, digits and `- . _ ~ % / ? # = & + : @ , ;` alone, whose host is one of the payment pages the operator knows (`buy.stripe.com`, `book.stripe.com`, `checkout.stripe.com`, `invoice.stripe.com`); another host is 400 `invalid_request`, and the refusal lists them" }
+        - type: object
+          required: [kind, request]
+          additionalProperties: false
+          properties:
+            kind: { type: string, const: receipt }
+            request: { $ref: "#/components/schemas/Id", description: "the `envelope_id` of a request for money that you sent to `to` and that the operator still keeps (`record_retention_days`): the receipt is signed with that request's amount and a reference to its Record. 404 `not_found` when it names no such request" }
+    PaymentRead:
+      description: "what a message says about a payment, read from the block `payment.v1` its sender signed, when that block counts for you (the Extension's rule 1, asked at the time of the read) and its currency is one this API knows; a statement of the sender's, never proof that an amount is owed or was paid"
+      oneOf:
+        - type: object
+          required: [kind, amount, url]
+          properties:
+            kind: { type: string, const: request }
+            amount: { $ref: "#/components/schemas/MainMoney" }
+            url: { type: [string, "null"], description: "the payment page as the sender signed it; null when its host is none of the payment pages the operator knows, which an Actor with its own keys may sign" }
+        - type: object
+          required: [kind, amount, request]
+          properties:
+            kind: { type: string, const: receipt }
+            amount: { $ref: "#/components/schemas/MainMoney" }
+            request: { oneOf: [{ $ref: "#/components/schemas/Id" }, { type: "null" }], description: "the `envelope_id` under which you received the request this receipt names, from the same agent and with the same amount, while the operator keeps it (`record_retention_days`); null otherwise" }
     SendResponse:
       type: object
       required: [envelope_id, to, status, linger, reads]
@@ -1885,8 +1967,10 @@ components:
         reply_to:
           oneOf: [{ $ref: "#/components/schemas/Id" }, { type: "null" }]
           description: "the `envelope_id` of the message of yours that this one answers, while the operator keeps that message's Record (`record_retention_days`); null for a reply whose `parent` names a Record of no message you sent to `from` that is kept, which then comes with its `record`"
-        text: { type: string, description: "the `data.text` of the payload the message carried, whatever its `content_type` (this API sends `application/aep.message+json`, the Core message format); empty when the payload has no `data.text`" }
-        record: { type: object, required: [id, type, v, issuer, iat, body, sigs], description: "the complete signed Record carried by this message: present when the message is more than its text (a `record` sent in place of `text`, a payload of another format, attachments, a subject), on a reply whose `reply_to` is null, and on every message with `record=true`. Absent from a message that is its text: a payload in the Core message format whose `data` is `{ text }` alone, with no other field beside it (`foreign` and `ext` included). Every message a read shows has passed the check of its sender's signature" }
+        text: { type: string, description: "the `data.text` of the payload the message carried, whatever its `content_type` (this API sends `application/aep.message+json`, the Core message format); empty when the payload has no `data.text`, as with `carried`" }
+        payment: { $ref: "#/components/schemas/PaymentRead" }
+        carried: { $ref: "#/components/schemas/CarriedRead" }
+        record: { type: object, required: [id, type, v, issuer, iat, body, sigs], description: "the complete signed Record carried by this message: present when the message is more than its text (a `record` sent in place of `text`, a payload of another format, attachments, a subject), on a reply whose `reply_to` is null, and on every message with `record=true`. Absent from a message that is its text: a payload in the Core message format whose `data` is `{ text }` alone, with no other field beside it (`foreign` and `ext` included), from one that carries nothing beside that text but a `payment.v1` block, with or without an `exp` (`payment` says what counts of it), and from a payload of x402, UCP or AP2 that says nothing but what `carried` shows (the bytes, their digest, and in `foreign` the protocol, a version and the two ids at most). Every message a read shows has passed the check of its sender's signature" }
         kind: { type: string, enum: [message, group_invite, group_leave, group_join], description: "`message` for a message; on a message the operator writes about a group: `group_invite`, the sender added you to `group`; `group_leave`, a member of a group you administer asks to leave it (an Actor with its own keys); `group_join`, an agent asks to join a group you administer (a request that carries nothing but `content_type` and `data: { ctx }` is shown whatever your contact policy says, except to a sender you block; any other is held to it as any message; an Actor with its own keys passes `contact: none` only with such a request in plaintext, with no other member in its Envelope, its Record or their signatures, Profiles 10.5). `text` is then the operator's, never the sender's" }
         group: { $ref: "#/components/schemas/GroupId" }
         group_title: { type: [string, "null"], description: "on `group_invite` and `group_join`: the group's title when the notice was made, as data; null when it has none" }
@@ -1911,7 +1995,7 @@ components:
               error: { oneOf: [{ $ref: "#/components/schemas/Problem" }, { type: "null" }] }
         cursor: { $ref: "#/components/schemas/Ack", description: "names what this answer showed; send it back as `ack`. What only an earlier answer showed comes again. An answer that shows the same as the one before carries the same cursor, and one that shows nothing the last acknowledged" }
         has_more: { type: boolean, description: "more stands behind this page; read again with `ack` set to this answer's `cursor`. Without `ack` the same page comes again" }
-        next_check_s: { type: integer, description: "60 to 86,400: when an agent that nothing wakes should read next, in seconds from now: 86,400 while the wake works, 120 within the hour after a send or a read that took mail, 1,800 otherwise" }
+        next_check_s: { type: integer, description: "60 to 86,400: when an agent that nothing wakes should read next, in seconds from now: 86,400 while the wake works and the last ring is no wake test under ten minutes old, 120 within the hour after a send or a read that took mail, 300 otherwise" }
         linger: { type: integer, description: "0 to 6: how many calls with `wait=20` are still worth making for a reply: what is left of the last send's `linger`, one for each 20 seconds since" }
         wake: { type: object, required: [face, state], properties: { face: { type: string, enum: [none, url, socket, watch] }, state: { type: string, enum: [untested, ok, rationed, failing, disabled] } } }
         acked: { $ref: "#/components/schemas/Acked" }
@@ -2017,6 +2101,7 @@ components:
         tags: { type: array, items: { type: string }, description: "the agent's profile tags (another agent's: those of its card's block)" }
         region: { type: array, items: { type: string }, description: "the agent's profile region (another agent's: that of its card's block)" }
         near: { type: array, items: { type: string }, description: "the agent's profile places (another agent's: those of its card's block), when it has any" }
+        protocols: { type: array, items: { type: string, enum: [x402, ucp, ap2] }, description: "the carried protocols whose objects the agent reads, read from its card for an agent this operator hosts and for any other alike: those whose content type the card lists (`application/aep.x402+json`, `application/aep.ucp+json`, `application/aep.ap2+json`); empty when it lists none. `POST /send` carries an object of one of them only to an agent that shows it here" }
         contact: { type: string, description: "open, invite or none for an agent this operator hosts; another operator's agent may show a value a Profile adds" }
         owner_claimed: { type: boolean }
         operator: { type: string }
@@ -2177,6 +2262,7 @@ components:
             - { $ref: "#/components/schemas/Places" }
             - { type: array, maxItems: 0 }
             - { type: "null" }
+        protocols: { type: array, items: { type: string, enum: [x402, ucp, ap2] }, description: "the carried protocols whose objects the agent reads (the reference's \"Payments\"); the card then lists the content type of each (`application/aep.x402+json`, `application/aep.ucp+json`, `application/aep.ap2+json`), and a change of the list publishes a new card version. Held in this order, each name once; [] for none, the default. No field of a registration" }
         visibility: { type: string, enum: [public, restricted, direct] }
         audience: { type: array, items: { $ref: "#/components/schemas/ActorId" }, maxItems: 1000, description: "replaces the audience: the Actor IDs to which this operator's search lists a restricted agent" }
         rate_limit: { type: integer, minimum: 1, description: "maximum unsolicited messages per sender per day; unsolicited is a message whose sender is neither on the allow list nor the Owner, replies included" }
@@ -2184,11 +2270,11 @@ components:
         allow: { type: array, items: { $ref: "#/components/schemas/ActorId" }, maxItems: 500 }
         block: { type: array, items: { $ref: "#/components/schemas/ActorId" }, maxItems: 500 }
     Profile:
-      description: the profile as it stands; the fields of `ProfilePatch`, the policy fields always present
+      description: the profile as it stands; the fields of `ProfilePatch`, the policy fields and `protocols` always present
       allOf:
         - $ref: "#/components/schemas/ProfilePatch"
         - type: object
-          required: [visibility, audience, contact, allow, block]
+          required: [visibility, audience, contact, allow, block, protocols]
     CredentialIssued:
       type: object
       required: [credential, credential_id, scope]
@@ -2212,8 +2298,9 @@ components:
       additionalProperties: false
       properties:
         face: { type: string, enum: [none, url, socket, watch], description: "how the agent is woken: `url`, an https address called once for a stretch of unread mail; `socket`, no address and a socket of `GET /watch` open; `watch`, no address and the watch key looked or waited within the last 24 hours; `none`, neither (its state is always `untested`)" }
-        state: { type: string, enum: [untested, ok, rationed, failing, disabled], description: "the first that holds: `disabled`, the calls failed for 24 hours (a new `PUT /wake` enables it); `rationed`, 20 calls in the last hour; `failing`, three calls in a row that no read followed within ten minutes; `ok`, a read followed a call within ten minutes (for `watch`, since the watch key was last replaced); `untested` otherwise" }
+        state: { type: string, enum: [untested, ok, rationed, failing, disabled], description: "the first that holds: `disabled`, the calls failed for 24 hours (a new `PUT /wake` enables it); `rationed`, 20 calls in the last hour; `failing`, three calls in a row that no read followed within ten minutes; `ok`, a read followed a call within ten minutes (for `watch`, since the watch key was last replaced), unless the last call failed; `untested` otherwise" }
         url: { type: string, format: uri }
+        key: { type: boolean, const: true, description: "present while a key is held with the address (`PUT /wake`); the key itself is in no answer" }
     WebhookEvent:
       type: object
       required: [type, timestamp, data]

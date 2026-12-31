@@ -1,5 +1,5 @@
 {
- "note": "record is signed by alice's current key sig-2 (the v3 rotation retired sig-1); record_by_retired_key_in_force is signed by sig-1 at T0 − 900 s, before that rotation, and stays valid (§11.5). record_by_device_key is signed by the device key dev-1 at the same moment, between v2, which enrolled it, and v3: it verifies for a verifier that holds only [v1, v3], from the valid_from on v3's entry. L0: plaintext body. L1: body = base64url(nonce ‖ ChaCha20-Poly1305(K, nonce, JCS(Record), aad)), aad = utf8(id) ‖ 0x00 ‖ utf8(from); K wrapped with HPKE base mode (DHKEM X25519, HKDF-SHA256, ChaCha20-Poly1305), info = utf8(id) ‖ 0x00 ‖ utf8(from) ‖ 0x00 ‖ utf8(to), empty aad. The ephemeral X25519 scalar is fixed here only to make ek reproducible. sealed_three is the record sealed once for alice, bob and carol (from alice, the sender among them) with L1's content key and nonce: one body and one wrap per recipient, each under its own info = utf8(id) ‖ 0x00 ‖ utf8(from) ‖ 0x00 ‖ utf8(to_i), the ephemeral scalars in the order of enc.recipients. It is the sealed body and enc only, with the id and from they are bound to, and no Envelope: one around it would name the room in ctx (groups.v1). carol's enc key is in keys.json and on none of her Cards. envelope_foreign_cosignature carries the record with a second entry in sigs[], bob's in a suite v1 does not have: a verifier drops that entry like one that does not verify, and the Envelope and its Record verify. record_pq_cosigned is bob's Record with two issuer entries, pq-1's in the reserved suite ml-dsa-65 (a placeholder value) and sig-1's in ed25519: verified against [bob_card, bob_card_pq] it stands on sig-1's entry alone, and the other is dropped (§6.2, §11.2). listing is a Record that says how it is found, in ext[\"index.v1\"] (Profiles §9.3): tags in NFKC_Casefold, in English and in Korean, and a region, ISO 3166-2 KR-26; a query with tag=자전거, with region=KR-26 or with region=KR finds it. room_listing is bob's listing of his room (Profiles §10.5): a payload of application/aep.room+json that names the room's context at its version and repeats its settings, with the room's title as summary and, like any Record, the block; it has no exp. context_chain is alice's room in three versions (Profiles §10.5: every controller acts): v1 by alice, who makes bob a controller beside her; v2 by bob, a controller of v1, which makes bob the only controller; v3 by bob, which takes alice out (epoch 2). Each version keeps alice as issuer and the room's id, carries the v of the one before + 1 and is signed by a controller of that one; a later version verifies only with the version before it (or as the room's Gateway serves it), not alone. context_chain_unread_members is a room whose v1 also carries controllers[] (alice alone) and predecessor, members the profile does not define and nothing reads; its roles make bob a controller, and his v2 follows it. a2a_request is alice's A2A SendMessage, a JSON-RPC request object carried byte for byte in data_bytes (the A2A binding, spec/aep-a2a-binding.md §4); a2a_status_update is bob's later StreamResponse (a statusUpdate), parent = a2a_request, foreign.task_id and context_id set. Each content_digest is SHA-256 of its own data_bytes. a2a_extension_request is alice's SendMessage with UCP's A2A extension in force, its URI in foreign.extensions (spec/aep-a2a-binding.md §4). ucp_complete_checkout, ucp_order_event and ap2_checkout_receipt are the UCP and AP2 binding's (spec/aep-ucp-binding.md §8); x402_payment_required, x402_payment_payload and x402_settlement the x402 binding's (spec/aep-x402-binding.md §8), the first two passing x402_payto_problem with bob as the seller.",
+ "note": "record is signed by alice's current key sig-2 (the v3 rotation retired sig-1); record_by_retired_key_in_force is signed by sig-1 at T0 − 900 s, before that rotation, and stays valid (§11.5). record_by_device_key is signed by the device key dev-1 at the same moment, between v2, which enrolled it, and v3: it verifies for a verifier that holds only [v1, v3], from the valid_from on v3's entry. L0: plaintext body. L1: body = base64url(nonce ‖ ChaCha20-Poly1305(K, nonce, JCS(Record), aad)), aad = utf8(id) ‖ 0x00 ‖ utf8(from); K wrapped with HPKE base mode (DHKEM X25519, HKDF-SHA256, ChaCha20-Poly1305), info = utf8(id) ‖ 0x00 ‖ utf8(from) ‖ 0x00 ‖ utf8(to), empty aad. The ephemeral X25519 scalar is fixed here only to make ek reproducible. sealed_three is the record sealed once for alice, bob and carol (from alice, the sender among them) with L1's content key and nonce: one body and one wrap per recipient, each under its own info = utf8(id) ‖ 0x00 ‖ utf8(from) ‖ 0x00 ‖ utf8(to_i), the ephemeral scalars in the order of enc.recipients. It is the sealed body and enc only, with the id and from they are bound to, and no Envelope: one around it would name the room in ctx (groups.v1). carol's enc key is in keys.json and on none of her Cards. envelope_foreign_cosignature carries the record with a second entry in sigs[], bob's in a suite v1 does not have: a verifier drops that entry like one that does not verify, and the Envelope and its Record verify. record_pq_cosigned is bob's Record with two issuer entries, pq-1's in the reserved suite ml-dsa-65 (a placeholder value) and sig-1's in ed25519: verified against [bob_card, bob_card_pq] it stands on sig-1's entry alone, and the other is dropped (§6.2, §11.2). listing is a Record that says how it is found, in ext[\"index.v1\"] (Profiles §9.3): tags in NFKC_Casefold, in English and in Korean, and a region, ISO 3166-2 KR-26; a query with tag=자전거, with region=KR-26 or with region=KR finds it. room_listing is bob's listing of his room (Profiles §10.5): a payload of application/aep.room+json that names the room's context at its version and repeats its settings, with the room's title as summary and, like any Record, the block; it has no exp. context_chain is alice's room in three versions (Profiles §10.5: every controller acts): v1 by alice, who makes bob a controller beside her; v2 by bob, a controller of v1, which makes bob the only controller; v3 by bob, which takes alice out (epoch 2). Each version keeps alice as issuer and the room's id, carries the v of the one before + 1 and is signed by a controller of that one; a later version verifies only with the version before it (or as the room's Gateway serves it), not alone. context_chain_unread_members is a room whose v1 also carries controllers[] (alice alone) and predecessor, members the profile does not define and nothing reads; its roles make bob a controller, and his v2 follows it. a2a_request is alice's A2A SendMessage, a JSON-RPC request object carried byte for byte in data_bytes (the A2A binding, spec/aep-a2a-binding.md §4); a2a_status_update is bob's later StreamResponse (a statusUpdate), parent = a2a_request, foreign.task_id and context_id set. Each content_digest is SHA-256 of its own data_bytes. a2a_extension_request is alice's SendMessage with UCP's A2A extension in force, its URI in foreign.extensions (spec/aep-a2a-binding.md §4). ucp_complete_checkout, ucp_order_event and ap2_checkout_receipt are the UCP and AP2 binding's (spec/aep-ucp-binding.md §8); x402_payment_required, x402_payment_payload and x402_settlement the x402 binding's (spec/aep-x402-binding.md §8), the first two passing x402_payto_problem with bob as the seller. payment_request and payment_receipt are the Extension payment.v1's (spec/aep-payment.md §7): two Envelopes from bob to alice, each with a plain message that carries the block in ext[\"payment.v1\"], the receipt a minute after the request and naming it in request_ref; both blocks are in force for alice (payment_block), the request's until its Record's exp, and the receipt's Record has no exp.",
  "listing": {
   "id": "01JC7S0000000000000000LS01",
   "type": "listing",
@@ -529,6 +529,99 @@
     "val": "csf09AMMIZTfzYX7u4s683eoJ0c1jV6B-q43N4Sfw-RUL67wk2Wp-sfX72wdaNCtf0d0F07bmERRyifr9R_NDA"
    }
   ]
+ },
+ "payment_request": {
+  "v": 1,
+  "id": "01JC7E0000000000000000EPY1",
+  "from": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+  "to": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+  "iat": "2026-11-07T12:00:00Z",
+  "exp": "2026-11-08T12:00:00Z",
+  "body": {
+   "id": "01JC7P0000000000000000PY01",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+   "iat": "2026-11-07T12:00:00Z",
+   "body": {
+    "content_type": "application/aep.message+json",
+    "data": {
+     "text": "Deposit of 40.00 USD for the table of four on Thursday 19:00. It is booked once the deposit is in."
+    }
+   },
+   "exp": "2026-11-14T12:00:00Z",
+   "ext": {
+    "payment.v1": {
+     "kind": "request",
+     "amount": {
+      "amount": "4000",
+      "currency": "USD"
+     },
+     "url": "https://buy.stripe.com/5kA3fY9Lq2mX8wE4gh"
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+     "kid": "sig-1",
+     "signed_at": "2026-11-07T12:00:00Z",
+     "alg": "ed25519",
+     "val": "cbC-liaxFaBtqqZPKSM2kNAANTvVEsgO5fylIRuzS5e1k6cnHHjFUtCySU_Dmhj8TYbj1dIamDAXqttKJ2f2Bw"
+    }
+   ]
+  },
+  "sig": {
+   "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+   "kid": "sig-1",
+   "alg": "ed25519",
+   "val": "ebGwrCnB_zzfXPnJpUukrylSyL_hqiMXZcI5MrGp8oJTaRd2c0TJeMLs3gB9Chh1pzRzkwKbnFkK2Qn5k8kqBQ"
+  }
+ },
+ "payment_receipt": {
+  "v": 1,
+  "id": "01JC7E0000000000000000EPY2",
+  "from": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+  "to": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+  "iat": "2026-11-07T12:01:00Z",
+  "exp": "2026-11-08T12:01:00Z",
+  "body": {
+   "id": "01JC7P0000000000000000PY02",
+   "type": "payload",
+   "v": 1,
+   "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+   "iat": "2026-11-07T12:01:00Z",
+   "body": {
+    "content_type": "application/aep.message+json",
+    "data": {
+     "text": "Deposit received, the table is booked."
+    }
+   },
+   "ext": {
+    "payment.v1": {
+     "kind": "receipt",
+     "amount": {
+      "amount": "4000",
+      "currency": "USD"
+     },
+     "request_ref": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2/01JC7P0000000000000000PY01@1"
+    }
+   },
+   "sigs": [
+    {
+     "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+     "kid": "sig-1",
+     "signed_at": "2026-11-07T12:01:00Z",
+     "alg": "ed25519",
+     "val": "m7a1mFqtoZUipQ_UhTUS-cr9awtL3gdbUhrC3G7meNo9VJRCwIugTeazeSUcsDmRaszqCPuZxrflnLObTB9HCg"
+    }
+   ]
+  },
+  "sig": {
+   "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+   "kid": "sig-1",
+   "alg": "ed25519",
+   "val": "AijHqnJ5JjNXBhpr-hWLYpkT1YHZbDbn1NXPkZSyWSG3Hj-AIG_g_CSzKutpJZmJnJfUq_Ula8MiqoHEJn5xBg"
+  }
  },
  "record": {
   "id": "01JC7P0000000000000000PL01",

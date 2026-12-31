@@ -35,6 +35,8 @@ The specification is one text in six documents. Section numbers run through all 
 | `aep-notes.md` | §17, §19, §22, Appendices B, D and E | informative |
 | `aep-examples.md` | Appendix A | informative |
 
+Beside the six, the Extension `payment.v1` (§15.1), a payment request and its receipt on a plain message, has a document of its own, `aep-payment.md`, which numbers its own sections.
+
 The hosted Runtime API (`runtime.v1`) is specified by `docs/runtime-v1-reference.md` and `docs/runtime-v1.openapi.yaml`; the file an Agent follows to join through it (§20.1) is `docs/aep-agent-onboarding.md`. A section that mixes layers stays whole in the document of its first layer: `enc` (`sealed.v1`) is in §5, the HPKE suite in §11.2, and the Owner parts of §9.1 and §11.1 are in Core.
 
 ### How to read
@@ -268,7 +270,7 @@ Actor IDs are self-certifying, derived from keys, and independent of Gateway, Di
 | `Record.id`, `Envelope.id`, `rid` | A string of 1 to 36 characters from `[0-9A-Za-z-]`, unique per issuer, that receivers treat as opaque and compare byte for byte, never normalizing case or form. Writers use a ULID in its canonical text form (26 characters of Crockford base32, upper case; RECOMMENDED) or a UUIDv7 (RFC 9562) in its canonical text form (36 characters, lower-case hexadecimal with hyphens); nothing in the protocol parses either. `Record.id` is stable across versions |
 | `ctx` | A pinned reference to a `context` Record, `issuer/id@v` (§5, §6); never a bare `id` |
 | `kid` | `agent_card.keys[].kid`: 1 to 64 characters, none of them `#`, `/` or whitespace, so that a key written `<actor id>#<kid>` reads one way and never as a Record reference (§11.5); unique within the Actor through all its versions: a primary key keeps its `kid`, and an entry under a `kid` that an earlier version listed is the same key of the same kind (Appendix F.2); a version that takes the place of one a Directory holds lists a primary or recovery key that stays listed under the `kid` it had (Appendix F.5). A new key SHOULD take a `kid` that is made with the key and cannot be known before a version lists it (§11.5) |
-| Extension namespace | Dotted lowercase labels ending in a version: a reverse domain for a vendor (`com.example.restaurant.v1`), a bare name for a Profile or binding this specification registers (`exchange.v1`, `aep-a2a.v1`); `ext` keys, `profile` and `supported.profiles[]` all use it |
+| Extension namespace | Dotted lowercase labels ending in a version: a reverse domain for a vendor (`com.example.restaurant.v1`), a bare name for a Profile, a binding or an Extension this specification registers (`exchange.v1`, `aep-a2a.v1`, `payment.v1`); `ext` keys, `profile` and `supported.profiles[]` all use it |
 
 Paths such as `https://gw.example/v1/actors/{id}` in the HTTP binding (§10.4) are routing, not identity.
 
@@ -772,6 +774,8 @@ Extensions widen Records; adapters connect outward. Neither changes Core semanti
 - Location: `Record.ext["<namespace>"]`. Declaration: `agent_card.supported.extensions[] { ns, required (boolean), schema_digest }`.
 - Unknown required extensions are rejected with `unsupported`; unknown optional ones are ignored (MUST).
 - Schemas are pinned by digest in the registry. Fetching schemas from URLs at runtime is prohibited (MUST NOT).
+
+One Extension is defined by this specification in a document of its own: `payment.v1`, an optional block on a plain message that carries a payment request or its receipt (`spec/aep-payment.md`).
 
 ### 15.2 Adapters
 

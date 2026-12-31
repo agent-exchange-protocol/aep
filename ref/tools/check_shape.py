@@ -91,6 +91,7 @@ def main(schema_path: str, vdir: str) -> int:
                 ("RoomListing", r["room_listing"]),
                 ("ResolveResponse", {"card": c["alice_chain"][2], "key_events": c["alice_chain"][:1],
                                      "delegations": [c["alice_device_delegation"]], "revocations": [q["revocation"]]})]
+    objects += [("PaymentBlock", r[name]["body"]["ext"]["payment.v1"]) for name in ("payment_request", "payment_receipt")]
     n = differ = shaped = loose = 0
     for kind, obj in objects:
         validator = full(kind)

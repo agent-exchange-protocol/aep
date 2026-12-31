@@ -122,3 +122,5 @@ The protocol never moves money. `agreement.payment` names the rail, the payment 
 
 UCP and AP2 sit one layer above a rail. UCP is a checkout protocol: product discovery, cart, taxes, shipping and order, with payment handed to its own PSP through a payment handler's token, or through an AP2 mandate when both sides negotiate UCP's AP2 extension, so it chooses a rail rather than being one. When a deal runs on UCP, the whole checkout rides in `payload` in place of the `exchange.v1` flow, the AP2 mandate, where one is used, stands in for the one-shot approval, the payment Actor is the PSP adapter UCP uses, and that adapter closes the exchange with the same `settled`, `released` and `refunded` attestations, whether the money moved over Stripe, a card network or a stablecoin. Retail checkout with carts, taxes and shipping is better carried that way than modeled in `exchange.v1`.
 
+A request for money that names a payment page and has no agreement behind it is not this Profile's: it rides a plain message as the Extension `payment.v1`, and so does the payee's receipt (`aep-payment.md`).
+

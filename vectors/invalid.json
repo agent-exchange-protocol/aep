@@ -1,5 +1,5 @@
 {
- "note": "Each object MUST be rejected with expected_error when verified at T0 = 2026-11-07T12:00:00Z (requests at T0 + 60 s) against the Cards in cards.json.",
+ "note": "Each object MUST be rejected with expected_error when verified at T0 = 2026-11-07T12:00:00Z (requests at T0 + 60 s) against the Cards in cards.json. A case of kind payment-block is an Envelope that verifies together with its Record: what is rejected is the block in ext[\"payment.v1\"] alone, which is not in force (spec/aep-payment.md §4, rule 1). A reader ignores that block and keeps the message; expected_error names the fault of the block, its form, and is no answer to the Envelope or to the Record.",
  "cases": [
   {
    "name": "record signed under the envelope tag",
@@ -8319,6 +8319,164 @@
    },
    "expected_error": "invalid_request",
    "note": "the PaymentPayload's parent names the PaymentRequired it pays (x402_payto_problem, spec/aep-x402-binding.md §4)"
+  },
+  {
+   "name": "payment request whose url is not https",
+   "kind": "payment-block",
+   "object": {
+    "v": 1,
+    "id": "01JD0E0000000000000000PB01",
+    "from": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "to": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "exp": "2026-11-08T12:00:00Z",
+    "body": {
+     "id": "01JD0P0000000000000000PB01",
+     "type": "payload",
+     "v": 1,
+     "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+     "iat": "2026-11-07T12:00:00Z",
+     "body": {
+      "content_type": "application/aep.message+json",
+      "data": {
+       "text": "Deposit of 40.00 USD for the table of four on Thursday 19:00. It is booked once the deposit is in."
+      }
+     },
+     "exp": "2026-11-14T12:00:00Z",
+     "ext": {
+      "payment.v1": {
+       "kind": "request",
+       "amount": {
+        "amount": "4000",
+        "currency": "USD"
+       },
+       "url": "http://buy.stripe.com/5kA3fY9Lq2mX8wE4gh"
+      }
+     },
+     "sigs": [
+      {
+       "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T12:00:00Z",
+       "alg": "ed25519",
+       "val": "BcoH-GxpCx26ammDOpAGlNSdFQNMEhtjuMhldqlOV5T6QstiGBLelgz58WnTbbNlnguiWlSV7SAbdVc_pZZPCA"
+      }
+     ]
+    },
+    "sig": {
+     "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+     "kid": "sig-1",
+     "alg": "ed25519",
+     "val": "YWk75CuteFDBpzx3NjRZFNqsl-mi5oD49er3-rUDNst1v9yHlEonJPDuqBSlIF7IyD87GghGXm_6TUMK2ta7Aw"
+    }
+   },
+   "expected_error": "invalid_request",
+   "note": "the page of a request is an absolute https URL (payment_block, spec/aep-payment.md §2); the Envelope and its Record verify, the block is ignored and the message is read by its text"
+  },
+  {
+   "name": "payment request whose amount is zero",
+   "kind": "payment-block",
+   "object": {
+    "v": 1,
+    "id": "01JD0E0000000000000000PB02",
+    "from": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "to": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "exp": "2026-11-08T12:00:00Z",
+    "body": {
+     "id": "01JD0P0000000000000000PB02",
+     "type": "payload",
+     "v": 1,
+     "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+     "iat": "2026-11-07T12:00:00Z",
+     "body": {
+      "content_type": "application/aep.message+json",
+      "data": {
+       "text": "Nothing to pay for the table of four on Thursday 19:00."
+      }
+     },
+     "exp": "2026-11-14T12:00:00Z",
+     "ext": {
+      "payment.v1": {
+       "kind": "request",
+       "amount": {
+        "amount": "0",
+        "currency": "USD"
+       },
+       "url": "https://buy.stripe.com/5kA3fY9Lq2mX8wE4gh"
+      }
+     },
+     "sigs": [
+      {
+       "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T12:00:00Z",
+       "alg": "ed25519",
+       "val": "Qn4NtcY50V2V3fbZ7FVmeZ4ytVo-scZVUwMGM_6Frk_7LeAfkSjzp37LY9RtVSV71620qZ8kyGYPLbAnpmyGAw"
+      }
+     ]
+    },
+    "sig": {
+     "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+     "kid": "sig-1",
+     "alg": "ed25519",
+     "val": "rS_5Q2YK8UYROoY6TuQgLnGNSeOF5agd0mZ-PXTCRnLupV-KtkRgbIIK9hUIesHJakrnTzBpIYKTVFV3qNHwBw"
+    }
+   },
+   "expected_error": "invalid_request",
+   "note": "an amount is greater than zero, in minor units, with no sign and no leading zero (payment_block, spec/aep-payment.md §2)"
+  },
+  {
+   "name": "payment receipt whose request_ref names a Record of another issuer",
+   "kind": "payment-block",
+   "object": {
+    "v": 1,
+    "id": "01JD0E0000000000000000PB03",
+    "from": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+    "to": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S",
+    "iat": "2026-11-07T12:00:00Z",
+    "exp": "2026-11-08T12:00:00Z",
+    "body": {
+     "id": "01JD0P0000000000000000PB03",
+     "type": "payload",
+     "v": 1,
+     "issuer": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+     "iat": "2026-11-07T12:00:00Z",
+     "body": {
+      "content_type": "application/aep.message+json",
+      "data": {
+       "text": "Deposit received, the table is booked."
+      }
+     },
+     "ext": {
+      "payment.v1": {
+       "kind": "receipt",
+       "amount": {
+        "amount": "4000",
+        "currency": "USD"
+       },
+       "request_ref": "agent:z6MktULudTtAsAhRegYPiZ6631RV3viv12qd4GQF8z1xB22S/01JC7P0000000000000000PL01@1"
+      }
+     },
+     "sigs": [
+      {
+       "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+       "kid": "sig-1",
+       "signed_at": "2026-11-07T12:00:00Z",
+       "alg": "ed25519",
+       "val": "k95gBffV4brXbkJsLvaccRU6bywdjwbollClSub0SNbU33mpc3A6xfvQvfY6IcmanYT8mTqkCol_mmxN1px-BQ"
+      }
+     ]
+    },
+    "sig": {
+     "actor": "agent:z6MkodJHzY8Bn6PycRu3pon7V3vzfk12nbndWcBz2mxMAsa2",
+     "kid": "sig-1",
+     "alg": "ed25519",
+     "val": "gP6DQONM5t0W2gld_wLfTfpz7tY33AffKg4BGUtzFeoYcHuD1R5aOz15eVNQwSkpDokbhr4LEXhOdpcLXDAhBw"
+    }
+   },
+   "expected_error": "invalid_request",
+   "note": "a receipt names a request of its own issuer (payment_block, spec/aep-payment.md §3); here bob's receipt names alice's record"
   }
  ]
 }

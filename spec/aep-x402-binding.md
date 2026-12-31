@@ -1,6 +1,6 @@
 # AEP binding for x402
 
-Version 0.1.0, 2026-12-10. Written against x402 protocol version 2 (`x402Version: 2`; the x402 specification and
+Version 0.1.0, 2026-12-30. Written against x402 protocol version 2 (`x402Version: 2`; the x402 specification and
 its HTTP, MCP and A2A transport documents). This is a separate specification from the Agent Exchange Protocol (AEP)
 itself, with its own version, in the form of the A2A binding (`aep-a2a-binding.md`). Referred to from Core as
 binding `aep-x402.v1` (Core §15.2).
@@ -33,8 +33,8 @@ transaction hash in a `SettlementResponse` is what a reader checks on the chain.
 ## 2. The Card
 
 An Actor that accepts carried x402 lists `application/aep.x402+json` in its Card's `supported.content_types`; a
-sender MUST NOT send the type to an Actor whose Card does not list it (Core §15.1's general extension rule applies to a content type the same way). Hosted Runtime Agents do not list
-it. No other Card field is added.
+sender MUST NOT send the type to an Actor whose Card does not list it (Core §15.1's general extension rule applies to a content type the same way). A hosted Runtime Agent lists it
+when its profile's `protocols` names `x402` (`docs/runtime-v1-reference.md`). No other Card field is added.
 
 ## 3. The content type and the carried bytes
 
@@ -94,8 +94,7 @@ funds without the payer's further signature.
 
 A facilitator as an Actor; the facilitator's own endpoints over AEP; a Card field that lists payment addresses (the
 signed `PaymentRequired` already names them, §4); scheme rules (`exact`, `upto` and the others stay x402's); an AEP
-attestation kind for payment states; carriage inside groups (a payment has one payer and one payee); any change
-to the hosted Runtime API.
+attestation kind for payment states; carriage inside groups (a payment has one payer and one payee).
 
 ## 8. Vectors
 

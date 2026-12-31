@@ -930,6 +930,64 @@ def x402_payto_problem(required: dict, payment: dict, seller: str) -> str | None
     return None
 
 
+_PAYMENT_AMOUNT_RE = re.compile(r"[1-9][0-9]*")
+# matched on the address as the block has it, never on what a URL parser gives back: a parser drops ":443" and
+# lower-cases the host without saying so. A DNS name has no empty label, so none before, between or after its dots.
+# After the host: letters, digits and -._~%/?#=&+:@,; alone, so none of the characters that end an address and begin
+# a link where text is rendered (a bracket, a quote, a backtick, "<"): a reader hands the address on as it stands
+_PAYMENT_URL_RE = re.compile(r"https://[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*(?:[/?#][A-Za-z0-9._~%/?#=&+:@,;-]*)?")
+
+
+def payment_block(record: dict, envelope: dict, now: int) -> dict | None:
+    """The Extension payment.v1 (spec/aep-payment.md §4 rule 1): the block ext["payment.v1"] of `record` when it is
+    in force for the reader that `envelope` names in `to`, at that reader's clock `now`; None when it is not, and the
+    reader then reads the message as if the block were absent. `envelope` is the Envelope whose body the Record is,
+    opened if it was sealed. Both are verified first (envelope.verify, verify_record), and neither of those asks
+    this: no Record is refused for its block, so nothing is raised here, whatever the block holds.
+    The conditions stand in the rule's order: the form of §2 or §3 (exactly its fields; the amount above zero in
+    minor units; the address "https://", a host of labels of ASCII letters, digits and - with one . between them,
+    then nothing or a path, query or fragment of ASCII letters, digits and -._~%/?#=&+:@,; so no userinfo, no port,
+    no empty label, and no space, bracket, quote or backtick, 2,048 characters at most; a receipt's
+    request_ref pinned and of the Record's own issuer), a plain message, no ctx, not past exp, the Envelope from
+    the issuer to one Actor. The schema states the form as far as its patterns go (PaymentBlock); this function
+    does not read it."""
+    ext = record.get("ext") if isinstance(record, dict) else None
+    block = ext.get("payment.v1") if isinstance(ext, dict) else None
+    if not isinstance(block, dict) or not isinstance(envelope, dict):
+        return None
+    amount = block.get("amount")
+    if not isinstance(amount, dict) or set(amount) != {"amount", "currency"} \
+            or not isinstance(amount["amount"], str) or not _PAYMENT_AMOUNT_RE.fullmatch(amount["amount"]) \
+            or not isinstance(amount["currency"], str) or len(amount["currency"]) < 3:
+        return None
+    if block.get("kind") == "request":
+        url = block.get("url")
+        if set(block) != {"kind", "amount", "url"} or not isinstance(url, str) or len(url) > 2048 or not _PAYMENT_URL_RE.fullmatch(url):
+            return None
+    elif block.get("kind") == "receipt":
+        try:
+            named = parse_ref(block.get("request_ref"))[0]
+        except ValueError:
+            return None
+        if set(block) != {"kind", "amount", "request_ref"} or named != record.get("issuer"):
+            return None
+    else:
+        return None
+    body = record.get("body")
+    if record.get("type") != "payload" or not isinstance(body, dict) or body.get("content_type") != MESSAGE_CT:
+        return None
+    if "ctx" in record:
+        return None
+    try:
+        if "exp" in record and now > parse_ts(record["exp"]):
+            return None
+    except ValueError:
+        return None
+    if not isinstance(envelope.get("from"), str) or envelope["from"] != record.get("issuer") or not isinstance(envelope.get("to"), str):
+        return None
+    return block
+
+
 def check_handle(h) -> str:
     """A handle as handles[] carries it: lowercase labels, the last one `agent`, at most 253 characters; in scope `agent`
     a name of at least three characters with at least one letter, and no label that begins `xn--` (§4.2)."""

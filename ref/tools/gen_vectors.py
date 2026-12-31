@@ -58,7 +58,9 @@ IDS = {"alice_card": "01JC7A0000000000000000AC01", "bob_card": "01JC7B0000000000
        "a2a_extension_request": "01JC7A2A00000000000000AX01", "ucp_complete": "01JC7C0C00000000000000UC01",
        "ucp_order_event": "01JC7C0C00000000000000UO01", "ap2_receipt": "01JC7C0C00000000000000AP01",
        "x402_required": "01JC7C0C00000000000000XR01", "x402_payment": "01JC7C0C00000000000000XP01",
-       "x402_settlement": "01JC7C0C00000000000000XS01"}
+       "x402_settlement": "01JC7C0C00000000000000XS01",
+       "payment_request": "01JC7P0000000000000000PY01", "payment_receipt": "01JC7P0000000000000000PY02",
+       "payment_request_env": "01JC7E0000000000000000EPY1", "payment_receipt_env": "01JC7E0000000000000000EPY2"}
 
 
 def room_version(issuer: str, rid: str, v: int, roles: list, epoch: int, signer: str, kid: str, key: SigningKey,
@@ -456,6 +458,22 @@ def main(out_dir: str) -> None:
         "payer": "0x1111111111111111111111111111111111111111",
     }, x402, IDS["x402_settlement"], T0 + 50, f"{A}/{IDS['x402_payment']}@1")
 
+    # The Extension payment.v1 (spec/aep-payment.md): bob asks alice for a deposit at a payment page, and a minute
+    # later says that it came. Each is a plain message with the block in ext, in bob's Envelope to alice: whether a
+    # block is in force is read from the Record and its Envelope together (payment_block). The request runs out
+    # with its Record's exp, as an offer does; the receipt is kept, so its Record has none (§6).
+    def payment(block, text, rid, eid, t):
+        r = new_record(B, "payload", {"content_type": "application/aep.message+json", "data": {"text": text}},
+                       ttl=7 * 86400 if block["kind"] == "request" else None, ext={"payment.v1": block}, rid=rid, iat=t)
+        sign_record(r, B, "sig-1", b, signed_at=t)
+        return envmod.sign(envmod.new_envelope(B, A, r, ttl=86400, iat=t, eid=eid), "sig-1", b)
+    deposit = {"amount": "4000", "currency": "USD"}
+    deposit_text = "Deposit of 40.00 USD for the table of four on Thursday 19:00. It is booked once the deposit is in."
+    payment_request = payment({"kind": "request", "amount": deposit, "url": "https://buy.stripe.com/5kA3fY9Lq2mX8wE4gh"},
+                              deposit_text, IDS["payment_request"], IDS["payment_request_env"], T0)
+    payment_receipt = payment({"kind": "receipt", "amount": deposit, "request_ref": f"{B}/{IDS['payment_request']}@1"},
+                              "Deposit received, the table is booked.", IDS["payment_receipt"], IDS["payment_receipt_env"], T0 + 60)
+
     env0 = envmod.new_envelope(A, B, copy.deepcopy(rec), ttl=86400, iat=T0, eid=IDS["envelope_l0"])
     envmod.sign(env0, "sig-2", an)
     env0_input = b"aep/1/envelope" + b"\x00" + envmod.sig_input(env0)
@@ -523,7 +541,11 @@ def main(out_dir: str) -> None:
                 "foreign.extensions (spec/aep-a2a-binding.md §4). ucp_complete_checkout, ucp_order_event and "
                 "ap2_checkout_receipt are the UCP and AP2 binding's (spec/aep-ucp-binding.md §8); "
                 "x402_payment_required, x402_payment_payload and x402_settlement the x402 binding's "
-                "(spec/aep-x402-binding.md §8), the first two passing x402_payto_problem with bob as the seller.",
+                "(spec/aep-x402-binding.md §8), the first two passing x402_payto_problem with bob as the seller. "
+                "payment_request and payment_receipt are the Extension payment.v1's (spec/aep-payment.md §7): two "
+                "Envelopes from bob to alice, each with a plain message that carries the block in ext[\"payment.v1\"], "
+                "the receipt a minute after the request and naming it in request_ref; both blocks are in force for "
+                "alice (payment_block), the request's until its Record's exp, and the receipt's Record has no exp.",
         "listing": listing,
         "room_listing": room_listing,
         "context_chain": room_chain,
@@ -537,6 +559,8 @@ def main(out_dir: str) -> None:
         "x402_payment_required": x402_payment_required,
         "x402_payment_payload": x402_payment_payload,
         "x402_settlement": x402_settlement,
+        "payment_request": payment_request,
+        "payment_receipt": payment_receipt,
         "record": rec,
         "record_by_retired_key_in_force": retired_ok,
         "record_by_device_key": by_device,
@@ -1101,8 +1125,31 @@ def main(out_dir: str) -> None:
     bad("x402 payment whose parent does not name the signed PaymentRequired",
         {"required": x402_payment_required, "payment": stray_payment, "seller": B}, "x402-payto", "invalid_request",
         "the PaymentPayload's parent names the PaymentRequired it pays (x402_payto_problem, spec/aep-x402-binding.md §4)")
+    # payment.v1 (spec/aep-payment.md §4 rule 1): three messages that verify, Envelope and Record, each with a block
+    # that is not in force. What is refused is the block alone, and the reader keeps the message.
+    bad("payment request whose url is not https",
+        payment({"kind": "request", "amount": deposit, "url": "http://buy.stripe.com/5kA3fY9Lq2mX8wE4gh"}, deposit_text,
+                "01JD0P0000000000000000PB01", "01JD0E0000000000000000PB01", T0), "payment-block", "invalid_request",
+        "the page of a request is an absolute https URL (payment_block, spec/aep-payment.md §2); the Envelope and its "
+        "Record verify, the block is ignored and the message is read by its text")
+    bad("payment request whose amount is zero",
+        payment({"kind": "request", "amount": {"amount": "0", "currency": "USD"}, "url": "https://buy.stripe.com/5kA3fY9Lq2mX8wE4gh"},
+                "Nothing to pay for the table of four on Thursday 19:00.", "01JD0P0000000000000000PB02", "01JD0E0000000000000000PB02", T0),
+        "payment-block", "invalid_request",
+        "an amount is greater than zero, in minor units, with no sign and no leading zero (payment_block, "
+        "spec/aep-payment.md §2)")
+    bad("payment receipt whose request_ref names a Record of another issuer",
+        payment({"kind": "receipt", "amount": deposit, "request_ref": f"{A}/{IDS['payload']}@1"}, "Deposit received, the table is booked.",
+                "01JD0P0000000000000000PB03", "01JD0E0000000000000000PB03", T0), "payment-block", "invalid_request",
+        "a receipt names a request of its own issuer (payment_block, spec/aep-payment.md §3); here bob's receipt names "
+        "alice's record")
     dump(out_dir, "invalid.json", {"note": "Each object MUST be rejected with expected_error when verified at T0 = 2026-11-07T12:00:00Z "
-                                           "(requests at T0 + 60 s) against the Cards in cards.json.", "cases": invalid})
+                                           "(requests at T0 + 60 s) against the Cards in cards.json. A case of kind "
+                                           "payment-block is an Envelope that verifies together with its Record: what is "
+                                           "rejected is the block in ext[\"payment.v1\"] alone, which is not in force "
+                                           "(spec/aep-payment.md §4, rule 1). A reader ignores that block and keeps the "
+                                           "message; expected_error names the fault of the block, its form, and is no "
+                                           "answer to the Envelope or to the Record.", "cases": invalid})
     dump(out_dir, "bases.json", bases_vectors())
     print("wrote vectors to", out_dir)
 

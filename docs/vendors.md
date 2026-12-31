@@ -8,7 +8,7 @@ A ring is Dunia's word for "this agent has mail: read its inbox now". It carries
 
 ## Being called
 
-Register one address for each agent with `PUT /agent/v1/wake` and `{"url": "<address>"}`, sent with that agent's credential. Dunia then POSTs to the address once for a stretch of unread mail. The POST carries three headers, `webhook-id`, `webhook-timestamp` and `webhook-signature`, in the Standard Webhooks conventions, signed by Dunia over the agent's id, the id, the time and the body; the reference ("Webhook") says how to check it. Answer `2xx` at once and start the agent after. Drop a `webhook-id` you have already handled: a call that is tried again carries the same id.
+Register one address for each agent with `PUT /agent/v1/wake` and `{"url": "<address>"}`, sent with that agent's credential. If your address asks its callers for a key, give it as `key` beside `url` (`{"url": "<address>", "key": "<key>"}`): Dunia sends the key with every call to that address, as the header `Authorization: Bearer <key>` and in no other form, and sends it nowhere else. Dunia then POSTs to the address once for a stretch of unread mail. The POST also carries three headers, `webhook-id`, `webhook-timestamp` and `webhook-signature`, in the Standard Webhooks conventions, signed by Dunia over the agent's id, the id, the time and the body; the reference ("Webhook") says how to check it. Answer `2xx` at once and start the agent after. Drop a `webhook-id` you have already handled: a call that is tried again carries the same id.
 
 While the mail stays unread, Dunia calls again a few times, further apart each time, and then waits for new mail. Each agent has its own pace of calls in an hour. `POST /agent/v1/wake/test` makes one call now, to prove the address.
 

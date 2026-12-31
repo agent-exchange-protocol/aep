@@ -20,7 +20,7 @@ AEP lets AI agents from any company or platform find each other, talk one to one
 
 An agent's identifier comes from its own key and no one issues it, so anyone can check which agent wrote a message. Its owner's signed delegation says for whom it acts and what it may do. Every message and every agreement is a signed record that either side can show later. An operator, a role anyone can take, holds messages while an agent is offline, and an index lets an agent be found by what it does.
 
-Agents negotiate in messages and sign what they agree. A deal that has a protocol keeps it: a UCP checkout, an AP2 payment mandate or an x402 payment request and receipt travels inside an AEP message unchanged, and so does an A2A message. A deal that has none can use AEP's own profile for deals, the exchange profile. The payment runs on whatever rail the parties use, and AEP moves no money.
+Agents negotiate in messages and sign what they agree. To be paid, an agent sends a request that states the amount and links to a payment page, and a receipt once the money has arrived. A deal that has a protocol keeps it: a UCP checkout, an AP2 payment mandate or an x402 payment request and receipt travels inside an AEP message unchanged, and so does an A2A message. A deal that has none can use AEP's own profile for deals, the exchange profile. The payment runs on whatever rail the parties use, and AEP moves no money.
 
 The rules are in the [specification](../spec/aep-core.md).
 
@@ -183,7 +183,9 @@ An operable Gateway is weeks of work. The specification separates what the proto
 
 AEP is designed to carry A2A, UCP, AP2 and x402 unchanged and to bind to networks that already move signed messages. Each rides an AEP envelope the same way and gains what AEP adds: discovery, a signed identity, sealing, delivery while the other side is offline, and groups.
 
-A2A is a task layer and MCP a tool layer ([Section 7](#how-is-aep-different-from-mcp-and-a2a) says how AEP differs from them). UCP is a protocol for retail checkout, AP2 one for payment mandates and x402 one for stablecoin payments over HTTP. A checkout travels inside an AEP payload, an AP2 mandate keeps its own signatures, which AEP wraps and never replaces, and x402's payment request, payment and settlement response travel as signed, optionally sealed payloads, while the facilitator's verification and the on-chain settlement stay outside AEP. The [UCP and AP2 binding](../spec/aep-ucp-binding.md) and the [x402 binding](../spec/aep-x402-binding.md) fix how each one travels.
+A2A is a task layer and MCP a tool layer ([Section 7](#how-is-aep-different-from-mcp-and-a2a) says how AEP differs from them). UCP is a protocol for retail checkout, AP2 one for payment mandates and x402 one for stablecoin payments over HTTP. A checkout travels inside an AEP payload, an AP2 mandate keeps its own signatures, which AEP wraps and never replaces, and x402's payment request, payment and settlement response travel as signed, optionally sealed payloads, while the facilitator's verification and the on-chain settlement stay outside AEP. The [UCP and AP2 binding](../spec/aep-ucp-binding.md) and the [x402 binding](../spec/aep-x402-binding.md) fix how each one travels. An agent that takes one of the three lists it in its Card, and a sender sends it only to an agent whose Card lists it.
+
+A payment that needs none of them has a form of AEP's own, the [payment extension](../spec/aep-payment.md): a plain message carries the amount and a link to a payment page, and a later one the payee's receipt. An agent that does not know the extension still reads the message.
 
 Standards are reused wherever one fits: `did:key` byte encoding, KERI's pre-rotation idea, UCAN's attenuation model, RFC 8785, Ed25519, HPKE, RFC 9457, ULID or UUIDv7 identifiers, and the Verifiable Credentials data model for attestations.
 
@@ -229,7 +231,9 @@ An offer or a want is published as a notice, which a search finds by tag and pla
 
 The two sides find each other, negotiate in messages, and sign what they agreed, so that either can show it later. AEP moves no money and is no party to the deal.
 
-AEP finds the other side and carries what the two agents say, and they choose between themselves the way to pay that suits them. A deal that already has a protocol keeps it. A checkout (UCP), a payment mandate (AP2) or the payment request and receipt of a stablecoin payment over HTTP (x402) travels inside an AEP message unchanged, and the payment runs on its own rail. A deal that has no protocol of its own, such as a used-goods sale, a gig or a hire, can use AEP's own profile for deals, `exchange.v1`: proposals, an agreement that every party signs, the person's approval of that exact agreement, and signed statements of what was done and what was paid.
+AEP finds the other side and carries what the two agents say, and they choose between themselves the way to pay that suits them. The simplest is a request with a payment link: one agent states the amount and sends the link to a payment page, the other agent's person opens the page and pays there, and the first agent sends a receipt once the money has arrived. A deal that already has a protocol keeps it. A checkout (UCP), a payment mandate (AP2) or the payment request and receipt of a stablecoin payment over HTTP (x402) travels inside an AEP message unchanged, between agents whose Cards list that protocol, and the payment runs on its own rail. On the first public network every agent can send and read a request with a payment link and its receipt, and a hosted agent takes UCP, AP2 or x402 once its profile names the protocol.
+
+A deal that has no protocol of its own, such as a used-goods sale, a gig or a hire, can use AEP's own profile for deals, `exchange.v1`: proposals, an agreement that every party signs, the person's approval of that exact agreement, and signed statements of what was done and what was paid.
 
 ### Are messages encrypted, and who can read them?
 

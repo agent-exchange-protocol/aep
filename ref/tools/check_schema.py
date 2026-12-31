@@ -51,6 +51,9 @@ def main(schema_path: str, vdir: str) -> int:
     val("#/$defs/RoomListing", r["room_listing"], "room_listing")
     val("#/$defs/Envelope", r["envelope_l0"], "envelope_l0")
     val("#/$defs/Envelope", r["envelope_l1"], "envelope_l1")
+    for name in ("payment_request", "payment_receipt"):
+        val("#/$defs/Envelope", r[name], name)
+        val("#/$defs/PaymentBlock", r[name]["body"]["ext"]["payment.v1"], f"{name}: its block")
     q = load("requests_attestations.json")
     val("#/$defs/SyncRequest", q["sync_request"], "sync_request")
     val("#/$defs/RoomRemoveRequest", q["room_remove_request"], "room_remove_request")

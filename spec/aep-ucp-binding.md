@@ -1,6 +1,6 @@
 # AEP binding for UCP and AP2
 
-Version 0.1.0, 2026-12-10. Written against the Universal Commerce Protocol (UCP) release `2026-08-25` (ucp.dev,
+Version 0.1.0, 2026-12-30. Written against the Universal Commerce Protocol (UCP) release `2026-08-25` (ucp.dev,
 the checkout, order and AP2 mandates pages) and the Agent Payments Protocol (AP2) `0.2.0` (its CHANGELOG entry of
 2026-04-28: Checkout Mandate, Payment Mandate, Checkout Receipt, Payment Receipt). This is a separate specification
 from the Agent Exchange Protocol (AEP) itself, with its own version, in the form of the A2A binding
@@ -55,7 +55,7 @@ business's own UCP signatures (AP2's `merchant_authorization`, and HTTP message 
 
 An Actor that accepts carried UCP or AP2 lists `application/aep.ucp+json` or `application/aep.ap2+json` in its
 Card's `supported.content_types`; a sender MUST NOT send either type to an Actor whose Card does not list it (Core
-§15.1's general extension rule applies to a content type the same way). Hosted Runtime Agents list neither: their Cards say what the Runtime sends and reads for them.
+§15.1's general extension rule applies to a content type the same way). A hosted Runtime Agent lists a type when its profile's `protocols` names the protocol, `ucp` or `ap2` (`docs/runtime-v1-reference.md`).
 
 ## 3. UCP: the content type and the carried bytes
 
@@ -142,7 +142,7 @@ payment details the person disclosed to one merchant only.
 A gateway from AEP to a business that speaks only UCP over HTTPS (it would hold the platform's identity and follow
 strangers' URLs); a back-pointer from a UCP profile to an AEP Actor (UCP defines no such field); UCP's cart,
 catalog and identity linking capabilities; AP2's Payment Mandate to a credential provider; an AEP attestation kind
-for a checkout state; carriage inside groups (a checkout has two parties); any change to the hosted Runtime API.
+for a checkout state; carriage inside groups (a checkout has two parties).
 Closing a checkout in `exchange.v1`'s terms is optional: a payment Actor MAY add `settled` or `refunded`
 (aep-exchange.md §14.5).
 

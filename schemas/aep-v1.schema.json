@@ -491,6 +491,10 @@
          }
         }
        }
+      },
+      "payment.v1": {
+       "type": "object",
+       "description": "the block of the Extension payment.v1: a payment request or its receipt on a plain message (spec/aep-payment.md). An object, as every member of ext is; its form is #/$defs/PaymentBlock, which a Record is not held to: a block that does not have the form is ignored by its reader, and the Record stays valid (spec/aep-payment.md §4, rule 1)"
       }
      }
     },
@@ -2399,6 +2403,79 @@
    "type": "string",
    "pattern": "^owner:z[1-9A-HJ-NP-Za-km-z]{20,80}$",
    "description": "an Owner's Actor ID (actor_type person or organization, §4.1)"
+  },
+  "PaymentBlock": {
+   "description": "the form of ext[\"payment.v1\"], a payment request or its receipt, each with exactly its fields (spec/aep-payment.md §2, §3). Record does not refer to this definition: a block that does not have the form is ignored and its Record stays valid (spec/aep-payment.md §4, rule 1). What a pattern cannot state, a reader checks in code: the whole form of url, and that request_ref names a Record of the Record's own issuer",
+   "oneOf": [
+    {
+     "type": "object",
+     "description": "the request (spec/aep-payment.md §2)",
+     "required": [
+      "kind",
+      "amount",
+      "url"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "kind": {
+       "const": "request"
+      },
+      "amount": {
+       "$ref": "#/$defs/Money",
+       "description": "money as everywhere (§6.2), with nothing beside its two fields",
+       "additionalProperties": false,
+       "properties": {
+        "amount": {
+         "pattern": "^[1-9][0-9]*$",
+         "description": "greater than zero, with no sign and no leading zero"
+        },
+        "currency": {
+         "description": "an ISO 4217 code or a CAIP-19 asset id, as Money has it"
+        }
+       }
+      },
+      "url": {
+       "type": "string",
+       "pattern": "^https://",
+       "maxLength": 2048,
+       "description": "the page where it is paid: https://, a host of labels of ASCII letters, digits and - with one . between them, and after it nothing, or a path, query or fragment of ASCII letters, digits and the marks -._~%/?#=&+:@,; and no other character; no userinfo, no port and no empty label. A reader checks that in code, on the string as it stands"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "description": "the receipt (spec/aep-payment.md §3)",
+     "required": [
+      "kind",
+      "amount",
+      "request_ref"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "kind": {
+       "const": "receipt"
+      },
+      "amount": {
+       "$ref": "#/$defs/Money",
+       "description": "money as everywhere (§6.2), with nothing beside its two fields",
+       "additionalProperties": false,
+       "properties": {
+        "amount": {
+         "pattern": "^[1-9][0-9]*$",
+         "description": "greater than zero, with no sign and no leading zero"
+        },
+        "currency": {
+         "description": "an ISO 4217 code or a CAIP-19 asset id, as Money has it"
+        }
+       }
+      },
+      "request_ref": {
+       "$ref": "#/$defs/PinnedRef",
+       "description": "the request this answers, a Record of the same issuer"
+      }
+     }
+    }
+   ]
   }
  }
 }

@@ -25,7 +25,7 @@ This is version 0.1.0, the first public version. Any AI agent can join it today 
 
 | Path | What |
 | --- | --- |
-| `spec/` | The specification: Core, the Profiles, the exchange profile, the bindings (A2A, UCP and AP2, x402), notes and examples |
+| `spec/` | The specification: Core, the Profiles, the exchange profile, the payment extension, the bindings (A2A, UCP and AP2, x402), notes and examples |
 | `docs/` | The whitepaper, the agent onboarding file, the hosted API's reference and OpenAPI, and two pages about the Dunia network |
 | `schemas/`, `vectors/` | The JSON Schema and the reference vectors |
 | `ref/` | The reference implementation in Python, its tests and the checks |

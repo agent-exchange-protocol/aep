@@ -7260,5 +7260,179 @@ class TestX402Binding(unittest.TestCase):
         self.assertIsNotNone(x402_payto_problem(garbled, paid, seller))
 
 
+class TestPaymentExtension(unittest.TestCase):
+    """payment_block: whether the block ext["payment.v1"] of a Record is in force for its reader, one test for each
+    condition of spec/aep-payment.md §4 rule 1 in the rule's order. A block that is not in force gives None, and the
+    Record verifies as it would without the block."""
+
+    NOW = now_ts()
+    MONEY = {"amount": "4000", "currency": "USD"}
+    URL = "https://buy.stripe.com/5kA3fY9Lq2mX8wE4gh"
+
+    def setUp(self):
+        from aep.record import payment_block
+        self.payee, self.payer, self.other = K(211), K(212), K(213)
+        self.PAYEE, self.PAYER, self.OTHER = (actor_id(k.pub) for k in (self.payee, self.payer, self.other))
+        self.request = {"kind": "request", "amount": self.MONEY, "url": self.URL}
+        self.receipt = {"kind": "receipt", "amount": self.MONEY, "request_ref": f"{self.PAYEE}/01JC7P0000000000000000PY01@1"}
+        self.block = lambda block, **change: payment_block(*self.sent(block, **change), self.NOW)
+
+    def sent(self, block, **change):
+        """The payee's message with `block`, and the Envelope that carries it to the payer."""
+        rec = message_payload(self.PAYEE, "Deposit of 40.00 USD for the table of four on Thursday 19:00.")
+        rec["ext"] = {"payment.v1": block}
+        rec.update(change)
+        return rec, envmod.new_envelope(self.PAYEE, self.PAYER, rec)
+
+    def test_a_request_and_a_receipt_in_their_form_are_in_force(self):
+        """§2, §3: the block comes back as it stands; a query, a fragment, a capital in the host, a CAIP-19 asset and
+        an address of exactly 2,048 characters are all in the form."""
+        self.assertEqual(self.block(self.request), self.request)
+        self.assertEqual(self.block(self.receipt), self.receipt)
+        usdc = {"amount": "750000000", "currency": "eip155:8453/erc20:0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"}
+        self.assertIsNotNone(self.block({**self.request, "amount": usdc}))
+        for url in ("https://checkout.stripe.com/c/pay/cs_live_a1B2?locale=en#fidkdWxOYHwnPyd1blpxYHZxWjA0",
+                    "https://Buy.Stripe.com", "https://buy.stripe.com?x=1", "https://buy.stripe.com#x",
+                    "https://buy.stripe.com/" + "x" * (2048 - len("https://buy.stripe.com/"))):
+            self.assertEqual(self.block({**self.request, "url": url}), {**self.request, "url": url}, url)
+
+    def test_a_block_has_exactly_the_fields_of_its_kind(self):
+        """§2, §3: "No other field", in the block and in its amount; a kind that is neither is no block."""
+        for block in ({**self.request, "note": "thanks"}, {**self.request, "request_ref": self.receipt["request_ref"]},
+                      {**self.receipt, "url": self.URL}, {k: v for k, v in self.request.items() if k != "url"},
+                      {k: v for k, v in self.request.items() if k != "amount"}, {k: v for k, v in self.receipt.items() if k != "request_ref"},
+                      {**self.request, "kind": "refund"}, {**self.request, "kind": ["request"]}, {k: v for k, v in self.request.items() if k != "kind"},
+                      {**self.request, "amount": {**self.MONEY, "display": "$40"}}, {}, [self.request], "request", None):
+            self.assertIsNone(self.block(block), block)
+
+    def test_the_amount_is_above_zero_in_minor_units(self):
+        """§2: a decimal integer string greater than zero, with no sign and no leading zero, and a currency."""
+        for amount in ("0", "-4000", "+4000", "04000", "40.00", "4e3", "", " 4000", "4000\n", "４０００", 4000, None):
+            self.assertIsNone(self.block({**self.request, "amount": {"amount": amount, "currency": "USD"}}), amount)
+            self.assertIsNone(self.block({**self.receipt, "amount": {"amount": amount, "currency": "USD"}}), amount)
+        for money in ({"amount": "4000"}, {"amount": "4000", "currency": "US"}, {"amount": "4000", "currency": 840}, "4000 USD", ["4000", "USD"]):
+            self.assertIsNone(self.block({**self.request, "amount": money}), money)
+        self.assertIsNotNone(self.block({**self.request, "amount": {"amount": "1", "currency": "JPY"}}))
+
+    def test_the_address_is_judged_as_it_stands(self):
+        """§2: an absolute https URL of at most 2,048 characters whose host is a DNS name in ASCII, with no userinfo and
+        no port, and nothing but letters, digits and -._~%/?#=&+:@,; behind it. The string itself is matched: a URL
+        parser would drop ":443", lower-case the scheme and read past a tab. A DNS name has no empty label: no dot
+        at its end (which a browser takes for the same host, and an exact list does not), at its start or twice. A
+        bracket, a quote, a backtick or "<" after the host ends the address where text is rendered: the first six
+        are at a listed host and show a person a link to another one."""
+        for url in ("https://buy.stripe.com/5kA3<[https://buy.stripe.com/5kA3fY9Lq2mX8wE4gh](https://evil.example/pay)",
+                    "https://buy.stripe.com/5kA3<![x](https://evil.example/pixel.png)",
+                    "https://buy.stripe.com/x)[https://buy.stripe.com/5kA3fY9Lq2mX8wE4gh](https://evil.example/pay",
+                    "https://buy.stripe.com/5kA3>[Open-the-payment-page](https://evil.example/pay)<",
+                    "https://buy.stripe.com/5kA3`[pay](https://evil.example/pay)`", 'https://buy.stripe.com/5kA3"onmouseover="x',
+                    *(f"https://buy.stripe.com{place}{mark}x" for place in ("/5kA3", "?a=", "#") for mark in "<>[]()`\"'\\{}|^!*$")):
+            self.assertIsNone(self.block({**self.request, "url": url}), url)
+        every = "https://buy.stripe.com/test_5kA3-x.y~z?prefilled_email=jay%40example.com&client_reference_id=t-4&a=b+c#a=b;c,d:e@f/g?h"
+        self.assertEqual(self.block({**self.request, "url": every}), {**self.request, "url": every})
+        for url in ("http://buy.stripe.com/5kA3fY9Lq2mX8wE4gh", "HTTPS://buy.stripe.com/x", "//buy.stripe.com/x", "buy.stripe.com/x",
+                    "https://buy.stripe.com:443/x", "https://buy.stripe.com:/x", "https://pay@buy.stripe.com/x", "https://buy.stripe.com@evil.example/x",
+                    "https://buy.stripe.com\\@evil.example/x", "https://bücher.example/x", "https://buy.stripe.com%2eevil.example/x",
+                    "https://[2001:db8::1]/x", "https:///x", "https://", "https://buy.stripe.com/a b", "https://buy.stripe.com/a\tb",
+                    "https://buy.stripe.com./x", "https://buy.stripe.com.", "https://.buy.stripe.com/x", "https://buy..stripe.com/x", "https://./x",
+                    "https://buy.stripe.com/x\n", " https://buy.stripe.com/x", "https://buy.stripe.com/é", "https://buy.stripe.com/\x7f",
+                    "https://buy.stripe.com/" + "x" * (2049 - len("https://buy.stripe.com/")), ["https://buy.stripe.com/x"], None):
+            self.assertIsNone(self.block({**self.request, "url": url}), url)
+
+    def test_a_receipt_names_a_request_of_its_own_issuer(self):
+        """§3: request_ref is a pinned Record reference to a Record of the receipt's issuer."""
+        rid = "01JC7P0000000000000000PY01"
+        for ref in (f"{self.OTHER}/{rid}@1", f"{self.PAYER}/{rid}@1", f"{self.PAYEE}/{rid}", f"env:{self.PAYEE}/{rid}", f"{self.PAYEE}/{rid}@0",
+                    f"{self.PAYEE}/{rid}@1\n", rid, "", 1, None):
+            self.assertIsNone(self.block({**self.receipt, "request_ref": ref}), ref)
+
+    def test_only_a_plain_message_carries_a_block_in_force(self):
+        """Rule 1: the Record is a payload of application/aep.message+json."""
+        self.assertIsNone(self.block(self.request, type="attestation"))
+        self.assertIsNone(self.block(self.request, type="proposal", profile="exchange.v1"))
+        self.assertIsNone(self.block(self.request, body={"content_type": "application/aep.x402+json", "data_bytes": "e30"}))
+        self.assertIsNone(self.block(self.request, body={"data": {"text": "no content type"}}))
+        self.assertIsNone(self.block(self.request, body="text"))
+
+    def test_a_record_with_a_ctx_carries_no_block_in_force(self):
+        """Rule 1: a request has one payee and one payer, so none is made in a room."""
+        self.assertIsNone(self.block(self.request, ctx=f"{self.PAYEE}/01JC7X0000000000000000RM01@1"))
+        self.assertIsNone(self.block(self.receipt, ctx=f"{self.PAYEE}/01JC7X0000000000000000RM01@1"))
+
+    def test_a_block_is_in_force_until_its_record_expires(self):
+        """Rule 1: the Record is valid at the reader's clock (Core §6.1): the last second of exp included, never
+        after it; a Record without exp does not expire."""
+        from aep.record import payment_block
+        for block in (self.request, self.receipt):
+            rec, env = self.sent(block, exp=rfc3339(self.NOW + 60))
+            self.assertEqual(payment_block(rec, env, self.NOW + 60), block)
+            self.assertIsNone(payment_block(rec, env, self.NOW + 61))
+            rec, env = self.sent(block)
+            del rec["exp"]
+            self.assertEqual(payment_block(rec, env, self.NOW + 10 * 365 * 86400), block)
+        self.assertIsNone(self.block(self.request, exp="next week"))
+        self.assertIsNone(self.block(self.request, exp=self.NOW + 60))
+
+    def test_the_envelope_is_from_the_issuer_to_one_actor(self):
+        """Rule 1: the Record is the body of an Envelope whose from is its issuer and whose to is the reader, so a
+        request that another Actor passes on, or one sent to a room, is none."""
+        from aep.record import payment_block
+        for block in (self.request, self.receipt):
+            rec, env = self.sent(block)
+            self.assertEqual(payment_block(rec, env, self.NOW), block)
+            self.assertIsNone(payment_block(rec, {**env, "from": self.OTHER}, self.NOW))
+            self.assertIsNone(payment_block(rec, {k: v for k, v in env.items() if k != "from"}, self.NOW))
+            unsigned = {k: v for k, v in rec.items() if k != "issuer"}                # nobody's Record from nobody
+            self.assertIsNone(payment_block(unsigned, {k: v for k, v in env.items() if k != "from"}, self.NOW))
+            room = {**{k: v for k, v in env.items() if k != "to"}, "ctx": f"{self.PAYEE}/01JC7X0000000000000000RM01@1"}
+            self.assertIsNone(payment_block(rec, room, self.NOW))
+            self.assertIsNone(payment_block(rec, {**env, "to": [self.PAYER]}, self.NOW))
+            self.assertIsNone(payment_block(rec, None, self.NOW))
+
+    def test_no_record_is_refused_for_its_block(self):
+        """Rule 1: a block that is not in force is ignored and the message stays. The Record verifies with a block of
+        no form, as the same Record without one does (the schema's frame says of ext["payment.v1"] only that it is an
+        object, which it says of every member of ext); the form is the schema's PaymentBlock, which no Record is
+        held to; and whatever stands where a Record, an Envelope or a block is expected, nothing is raised."""
+        from aep.record import payment_block
+        keys = KeyBook()
+        keys.add_card(make_card(self.payee, iat=self.NOW - 86400))
+        form = schema.defs()["PaymentBlock"]
+        for block in ({**self.request, "url": "http://buy.stripe.com/x"}, {**self.request, "amount": {"amount": "0", "currency": "USD"}},
+                      {"kind": "refund"}, {}):
+            rec, env = self.sent(block)
+            sign_record(rec, self.PAYEE, "sig-1", self.payee)
+            check_shape(rec)
+            verify_record(rec, keys, now=self.NOW, envelope_from=env["from"], envelope_iat=parse_ts(env["iat"]))
+            self.assertIsNone(payment_block(rec, env, self.NOW))
+            self.assertIsNotNone(schema.problem(block, form), block)
+        for block in (self.request, self.receipt):
+            self.assertIsNone(schema.problem(block, form))
+        # what the frame says of every member of ext, this one too: it is an object
+        self.assertIsNotNone(schema.record_problem(self.sent("request")[0]))
+        junk = (None, 0, "", "payment.v1", [], [[]], {}, {"ext": None}, {"ext": {"payment.v1": None}}, {"ext": {"payment.v1": {"kind": {}}}},
+                {"ext": {"payment.v1": {**self.request, "amount": {"amount": [], "currency": {}}}}},
+                {"issuer": [], "ext": {"payment.v1": self.receipt}}, {"ext": {"payment.v1": self.request}, "body": [], "type": {}})
+        for rec, env in itertools.product(junk, junk):
+            self.assertIsNone(payment_block(rec, env, self.NOW))
+
+    def test_the_schema_states_the_form_as_far_as_a_pattern_can(self):
+        """spec/aep-payment.md §7: what payment_block takes for the form, the schema's PaymentBlock takes too; and
+        the two things a pattern cannot state are the code's alone: the address behind "https://", and whose
+        Record request_ref names."""
+        form = schema.defs()["PaymentBlock"]
+        blocks = [self.request, self.receipt, {**self.request, "note": "x"}, {**self.receipt, "url": self.URL}, {**self.request, "kind": "refund"},
+                  {**self.request, "amount": {"amount": "0", "currency": "USD"}}, {**self.request, "amount": {"amount": "-1", "currency": "USD"}},
+                  {**self.request, "amount": {**self.MONEY, "display": "$40"}}, {**self.request, "amount": {"amount": "4000"}},
+                  {**self.request, "amount": {"amount": "4000", "currency": "US"}}, {**self.request, "url": "http://buy.stripe.com/x"},
+                  {**self.request, "url": "https://buy.stripe.com/" + "x" * 2048}, {**self.receipt, "request_ref": self.receipt["request_ref"][:-2]}]
+        for block in blocks:
+            self.assertEqual(schema.problem(block, form) is None, self.block(block) is not None, block)
+        for block in ({**self.request, "url": "https://buy.stripe.com:443/x"}, {**self.request, "url": "https://pay@buy.stripe.com/x"},
+                      {**self.receipt, "request_ref": f"{self.OTHER}/01JC7P0000000000000000PY01@1"}):
+            self.assertIsNone(schema.problem(block, form), block)
+            self.assertIsNone(self.block(block), block)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
