@@ -104,7 +104,7 @@ REQ = {  # (method, path suffix) -> pointer to the request schema
     ("POST", "/register"): "#/components/schemas/RegisterRequest",
     ("POST", "/send"): "#/components/schemas/SendRequest",
     ("POST", "/ack"): "#/paths/~1ack/post/requestBody/content/application~1json/schema",
-    ("PUT", "/webhook"): "#/paths/~1webhook/put/requestBody/content/application~1json/schema",
+    ("PUT", "/wake"): "#/paths/~1wake/put/requestBody/content/application~1json/schema",
     ("PATCH", "/profile"): "#/components/schemas/ProfilePatch",
     ("POST", "/credentials"): "#/paths/~1credentials/post/requestBody/content/application~1json/schema",
     ("POST", "/revoke"): "#/paths/~1credentials~1{credential_id}~1revoke/post/requestBody/content/application~1json/schema",
@@ -140,9 +140,10 @@ RESP = [  # responses in the order the file shows them: (first line pattern, key
     ("202", "envelope_id", "#/components/schemas/SendResponse"),
     ("200", "delivered_at", "#/components/schemas/MessageStatus"),
     ("200", "error", "#/components/schemas/MessageStatus"),   # a failed message's status
-    ("200", "messages", "#/components/schemas/InboxPage"),
+    ("200", "items", "#/components/schemas/InboxPage"),
     ("200", "results", "#/components/schemas/FindPage"),
     ("201", "credential_id", "#/components/schemas/CredentialIssued"),
+    ("201", "watch_key", "#/paths/~1watch~1rotate/post/responses/201/content/application~1json/schema"),
     ("200", "also_revoked", "#/paths/~1credentials~1{credential_id}~1revoke/post/responses/200/content/application~1json/schema"),
     ("200", "credentials", "#/paths/~1credentials/get/responses/200/content/application~1json/schema"),   # the list; the account has the key too and is matched above, by `claim`
     ("200", "registrations_per_hour", "#/paths/~1limits/get/responses/200/content/application~1json/schema"),
@@ -253,7 +254,10 @@ for md_path in md_paths:
                     pointer = ptr
                     break
         if pointer is None:
-            print("skip", name + ":", first)
+            if kind == "http":   # every example with a request or a status line has a row in REQ or RESP, or those are stale
+                fail(f"{name}: no schema for the example after {first!r}")
+            else:
+                print("skip", name + ":", first)
             continue
         errs = sorted(validator(pointer).iter_errors(body), key=lambda e: list(e.path))
         checked += 1

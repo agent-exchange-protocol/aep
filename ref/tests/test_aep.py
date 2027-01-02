@@ -1387,6 +1387,13 @@ class TestGatewayFlows(Base):
         self.assertEqual([r["type"] for _, r in again], ["_duplicate"])
         self.assertEqual(len(B.inbox), 1)
         B.ack()
+        # a repeat has its first answer whatever the recipient's policy says since; new mail is judged by it (§10.4, §12.2)
+        B.set_policy([], [A.id], 0)
+        self.assertEqual(_http("POST", f"{URL1}/v1/send", env)["accepted"], [env["id"]])
+        self.assertEqual(_http("POST", f"{URL1}/v1/send", other)["rejected"][0]["error"]["code"], "conflict")
+        with self.assertRaises(ClientError) as cm:
+            A.send_text(B.id, "new mail")
+        self.assertEqual(cm.exception.problem["code"], "forbidden")
 
     def test_6_problem_details(self):
         res = _http("POST", f"{URL1}/v1/send", {"v": 1, "id": "x", "from": "nobody"})
@@ -1552,6 +1559,12 @@ class TestGatewayFlows(Base):
         A.ack()
         A.ack("0")                                                           # never moves backward
         self.assertEqual(self.gw1.mailboxes[A.id].acks[A.kid], 1)
+        # a limit outside 1 to 100 is clamped, not refused (§10.1): a negative one brings one of the two Envelopes held
+        # (-2, so that a Gateway which cuts its page with the number as it came brings none)
+        B.send_text(A.id, "one", encrypt=False)
+        B.send_text(A.id, "two", encrypt=False)
+        below = A._request("POST /v1/mailbox/sync", {"cursor": "1", "limit": -2})
+        self.assertEqual(len(_http("POST", f"{URL1}/v1/mailbox/sync", below)["envelopes"]), 1)
 
     def test_16_cursor_recovery(self):
         """§20 test 16, one device: a fresh client with the same key resumes from the last acked cursor."""
@@ -3774,6 +3787,24 @@ class TestGatewayFlows(Base):
         self.gw2.learn_chain([copy.deepcopy(first)])
         self.assertTrue(self.gw2._learn_revocation(copy.deepcopy(rev)))
         self.assertEqual((message(self.gw2, who, r2.id, dk, "dev-1", [first, forged]), [c["v"] for c in self.gw2.chains[who]]), ("unauthorized", [1]))
+        # the holder's own throwaway Actor names a Home of the holder's, and that Home answers the question about the
+        # throwaway with the other Actor's version, as the Card it serves or as a fork it reports: what a Home says of
+        # one Actor brings in no version of another, which only that Actor's own Home Gateway serves (§10.4)
+        fake, real = "http://127.0.0.1:9/v1", urllib.request.OpenerDirector.open
+        for n, answer in enumerate((lambda own: {"card": forged, "key_events": [first]}, lambda own: {"card": own, "conflict": {"v": 2, "versions": [forged, forged]}})):
+            tk = K(160 + 3 * n)
+            own = make_card(tk, next_key_hash=H(K(161 + 3 * n)), recovery_key_hash=H(K(162 + 3 * n)), endpoints=[{"kind": "relay", "gateway": GW_X, "url": fake}], iat=now - 10)
+            served = json.dumps(answer(own)).encode()
+
+            def opened(opener, url, *a, served=served, **kw):
+                return io.BytesIO(served) if isinstance(url, str) and url.startswith(fake) else real(opener, url, *a, **kw)
+            with mock.patch.object(urllib.request.OpenerDirector, "open", opened):
+                self.assertEqual(message(self.gw2, actor_id(tk.pub), r2.id, tk, "sig-1", [own]), "accepted")
+            self.assertEqual([c["v"] for c in self.gw2.chains[who]], [1])
+            # and the same answer from a listed Gateway, asked about the throwaway for a lookup
+            with mock.patch.object(urllib.request.OpenerDirector, "open", opened), mock.patch.object(self.gw2, "peers", [fake[:-3]]):
+                self.gw2.resolve_remote(actor_id(tk.pub))
+            self.assertEqual([c["v"] for c in self.gw2.chains[who]], [1])
         # a Gateway that took the version before it held the revocation: its Home Gateway does not serve it
         self.gw3.learn_chain(copy.deepcopy([first, forged]))
         self.assertTrue(self.gw3._learn_revocation(copy.deepcopy(rev)))
@@ -6529,7 +6560,8 @@ class TestFindable(unittest.TestCase):
         filed("payload", {"content_type": "application/aep.room+json",
                           "data": {"ctx": f"{A}/01JC7X0000000000000000RM09@1", "read": "public", "write": "members", "join": "open"}},
               "Seoul jobs room", {"tags": ["job"]}, answer="invalid_request")
-        room = filed("payload", {"content_type": "application/aep.message+json", "data": {"text": "jobs around Seoul"}},
+        room = filed("payload", {"content_type": "application/aep.message+json", "data": {"text": "jobs around Seoul"},
+                                 "": {"amount": "450000", "currency": "KRW"}},   # no price an Index reads (§9.3)
                      "Seoul jobs", {"tags": ["job"]})
 
         def ask(flt, **more):
@@ -7104,8 +7136,8 @@ class TestOpenapiChecker(unittest.TestCase):
         with open(os.path.join(docs, "aep-agent-onboarding.md"), encoding="utf-8") as f:
             guide = f.read()
 
-        def check(path):
-            return subprocess.run([sys.executable, os.path.join(ref, "tools", "check_openapi.py"), os.path.join(docs, "runtime-v1.openapi.yaml"), path],
+        def check(*paths):
+            return subprocess.run([sys.executable, os.path.join(ref, "tools", "check_openapi.py"), os.path.join(docs, "runtime-v1.openapi.yaml"), *paths],
                                   capture_output=True, text=True, timeout=60)
         with tempfile.TemporaryDirectory() as out:
             for name, text, code in (("as-published.md", guide, 0), ("renamed.md", guide.replace('"text":', '"txt":'), 1)):
@@ -7116,6 +7148,21 @@ class TestOpenapiChecker(unittest.TestCase):
                 self.assertEqual(run.returncode, code, run.stdout[-600:] + run.stderr[-600:])
         self.assertIn("inline example vs InboxPage: ['items.txt']", run.stdout)
         self.assertIn("no inline example of SendRequest was found", run.stdout)
+        # The reference's examples with a request or a status line, read beside the skill file as the gate reads them:
+        # the inbox read's is held to InboxPage, and one that no row of REQ or RESP names is a failure, not a skip (two
+        # renames of the contract left rows that matched nothing, and the check went on saying 0 problems).
+        with open(os.path.join(docs, "runtime-v1-reference.md"), encoding="utf-8") as f:
+            reference = f.read()
+        with tempfile.TemporaryDirectory() as out:
+            for name, text, said in (("as-published.md", reference, " 0 problem(s)"),
+                                     ("typed.md", reference.replace('"next_check_s": 120,', '"next_check_s": "120",'), "vs InboxPage: ['next_check_s']"),
+                                     ("unnamed.md", reference.replace('{ "watch_key": "aepw', '{ "watch_kee": "aepw'), "no schema for the example after '201 Created'")):
+                path = os.path.join(out, name)
+                with open(path, "w", encoding="utf-8") as file:
+                    file.write(text)
+                run = check(os.path.join(docs, "aep-agent-onboarding.md"), path)
+                self.assertEqual(run.returncode, 0 if name == "as-published.md" else 1, run.stdout[-600:] + run.stderr[-600:])
+                self.assertIn(said, run.stdout)
 
 
 class TestRegions(unittest.TestCase):

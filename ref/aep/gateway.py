@@ -387,7 +387,7 @@ class Gateway:
                 continue
             # the fork an answer reports comes before its Records: the versions of a fork are held, and the Records
             # that their key signed are judged by them (§11.5)
-            self._learn_conflict(data.get("conflict"))
+            self._learn_conflict(data.get("conflict"), actor)
             self._learn_delegations(data.get("delegations"))
             for rev in data.get("revocations", []) if isinstance(data.get("revocations"), list) else []:
                 self._learn_revocation(rev)
@@ -417,7 +417,7 @@ class Gateway:
             except (RecordError, ValueError, KeyError, TypeError, AttributeError):
                 continue
 
-    def _learn_conflict(self, conflict) -> None:
+    def _learn_conflict(self, conflict, actor: str | None = None) -> None:
         """Record the fork a peer reports by verifying its two versions here (§4.1): the second one records the
         fork, and a Directory's word alone marks nobody. Twice over the pair, because a recovery version over a
         base this Directory was not served is evidence only next to the other one, so the order in which the two
@@ -425,6 +425,8 @@ class Gateway:
         if not isinstance(conflict, dict) or not isinstance(conflict.get("versions"), list):
             return
         for ver in conflict["versions"][:2] * 2:
+            if actor is not None and (not isinstance(ver, dict) or ver.get("issuer") != actor):
+                continue   # another Actor's version is no answer about the one asked for (§4.1)
             try:
                 self.learn_chain([ver])
             except Problem:
@@ -452,15 +454,18 @@ class Gateway:
             return ("absent" if e.code in (404, 410) else "silent"), None
         except (OSError, http.client.HTTPException, ValueError):
             return "silent", None
+        served = data.get("card")
+        if not isinstance(served, dict) or served.get("issuer") != actor:
+            return "absent", None   # another Actor's chain is no answer about this one (§4.1), as in resolve_remote
         try:
-            self.learn_chain(data.get("key_events", []) + [data["card"]])
-        except (Problem, KeyError, TypeError):
+            self.learn_chain(data.get("key_events", []) + [served])
+        except (Problem, TypeError):
             pass
-        self._learn_conflict(data.get("conflict"))      # before the Records, as in resolve_remote
+        self._learn_conflict(data.get("conflict"), actor)      # before the Records, as in resolve_remote
         self._learn_delegations(data.get("delegations"))
         for rev in data.get("revocations", []) if isinstance(data.get("revocations"), list) else []:
             self._learn_revocation(rev)
-        return ("served", data["card"]) if isinstance(data.get("card"), dict) else ("absent", None)
+        return "served", served
 
     def _registered(self, actor: str) -> str:
         """§11.5, for an Actor this Gateway does not host whose current version here is signed by a key that is
@@ -1303,6 +1308,14 @@ class Gateway:
                 self.learn_chain(theirs)
             except Problem:
                 pass
+        mb = self.mailboxes.get(to)
+        if mb is not None:
+            with mb.cond:
+                held = mb.dedup.get((env["from"], env["id"]))
+            if held is not None:   # a repeat is answered from the record of it, before anything about the recipient as it stands now is asked (§10.4, §12.2)
+                if held[0] != b64u(sha256(canonical(env))):
+                    raise Problem("conflict", "same (from, id) with a different body")
+                return held[1]
         if to in self.forks:
             raise Problem("conflict", "the recipient's Card is forked and the Actor is compromised; "
                                       f"{self._fork_says(to)} (§4.1)")
@@ -1536,7 +1549,8 @@ class Gateway:
         obj = self._signed(obj, "POST /v1/mailbox/sync")
         mb = self.mailboxes[obj["actor"]]
         cursor = _int(obj.get("cursor"), "cursor")
-        limit = max(1, min(_int(obj.get("limit"), "limit", 20), MAX_BATCH))
+        limit = obj.get("limit")   # a whole number outside 1 to 100 is clamped, below it as above it, never refused (§10.1)
+        limit = 1 if type(limit) is int and limit < 0 else max(1, min(_int(limit, "limit", 20), MAX_BATCH))
         wait = min(_int(obj.get("wait"), "wait"), MAX_WAIT)
         deadline = time.time() + wait
         with mb.cond:
@@ -1776,7 +1790,7 @@ class Gateway:
         body = r.get("body", {})
         if r["type"] == "payload" and body.get("content_type") == NOTICE_CT:
             return (body.get("data") or {}).get("amount")
-        return body.get({"listing": "price", "signal": "budget"}.get(r["type"], ""))
+        return body.get({"listing": "price", "signal": "budget"}.get(r["type"]))
 
     @classmethod
     def _matches(cls, r: dict, flt: dict, groups=(), km: int = 20) -> bool:
